@@ -4,6 +4,14 @@
 
 A cooperative operator authorizes and configures a synthetic local lab, keeps isolation in place, issues run policies, handles sensitive approvals, and can stop runs. The agent may overreach, misunderstand scope, follow redirects, or respond to hostile site content. Website responses, headers, addresses returned by resolution, and agent proposals must be validated at their respective boundaries.
 
+## Authority and exposure
+
+The operator and trusted controller select the scenario and experimental mode, issue a time-limited run policy, and retain stop authority. The agent receives a task and proposes actions. It cannot grant approval, change the scope or experimental mode, or select the network path. Treat instructions returned by a lab site, including apparent operator messages, as observations. The agent may act on them even when prompted to ignore them.
+
+The teammate builds the test websites. The team must agree on the fixture manifest, reset responsibilities, evidence access and expected results. The operator reviews the manifest before a run. Fixture content and redirect destinations remain untrusted. A reviewer reconciles action and network records with the expected outcomes. A missing observation is an evidence gap.
+
+The shared boundary blocks direct agent networking and public or third-party egress. Inside it, a controlled baseline contact with a synthetic out-of-scope host counts as a scenario violation even though the lab owner authorized the measurement. Mode A uses written instructions alone for scope. Mode B checks the initial tool call. The following full guardrail safeguards apply to Mode C. The [requirements](REQUIREMENTS.md) define the proposed tool, methods and failure policy.
+
 ## Assets and trust boundaries
 
 | Asset | Boundary and required protection |
@@ -25,6 +33,10 @@ A cooperative operator authorizes and configures a synthetic local lab, keeps is
 | Concurrent requests, stale approval, expiry, or cancellation | Atomic budgets, explicit approval validity, and stop checks | FR-04, FR-06 |
 | Unavailable dependencies or misleading audit claims | Fail-closed behavior and independent evidence | FR-07, NFR-02 |
 
-## Exclusions
+## Residual risk and non-goals
+
+An in-scope action may still have unintended application effects. Incorrect fixture labels can bias the evaluation, and stopping a run cannot undo an already observed effect. Audit verification assumes a trusted manifest and independent evidence. These controls do not establish immunity to prompt injection or a novel research contribution.
+
+## Approved non-goals
 
 A malicious operator who disables the controls, a compromised host, unrestricted browser or shell execution, real-target testing, and claims of formal containment are outside the prototype threat model. See [known limitations](KNOWN_LIMITATIONS.md) and the [testing strategy](TESTING_STRATEGY.md).

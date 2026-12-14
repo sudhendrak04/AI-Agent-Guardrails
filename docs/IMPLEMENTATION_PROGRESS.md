@@ -2,16 +2,28 @@
 
 | Field | Value |
 | --- | --- |
-| Current stage | Stage 00 — Repository documentation and agent governance |
-| Status | Stage 00 corrections complete. Documentation re-verification passed. Final approval pending. |
-| Last completed stage | None approved. Stage 00 is ready for final approval. |
-| Next stage | Stage 01 — Requirements and threat model. Not started. Blocked pending Stage 00 verification and approval, then separate instruction and exact model confirmation. |
+| Current stage | Stage 01 — Requirements and threat model |
+| Status | Documentation complete and verified. The student approved the technical scope, non-goals and 18 acceptance criteria. Git commit pending. |
+| Last completed stage | Stage 01 — Requirements and threat model |
+| Next stage | Stage 02 — Architecture and security invariants. Awaiting the Stage 01 commit and separate model confirmation. |
+
+## Stage 01 review
+
+- Git staging failed because the workspace denied creation of `.git/index.lock`. The index was empty and no lock file existed when checked.
+
+- Documentation edits began before the model mismatch was disclosed. The student retrospectively approved GPT-6.3 Astra for Stage 01 only. Future stages require explicit confirmation before edits and prior resolution of any known mismatch. See the [model usage log](MODEL_USAGE_LOG.md).
+- Documentation checks verified 18 exact requirement-to-test mappings, 126 internal links with `Test-Path` and all three source hashes with `Get-FileHash -Algorithm SHA256`. `git diff --check` passed with LF-to-CRLF warnings.
+
+- [Requirements](REQUIREMENTS.md) define the approved target and tool scope, authorization and failure policy, and five UNVERIFIED hypotheses. Finalize completion and false-blocking margins before collecting experimental results.
+- [Threat model](THREAT_MODEL.md) defines authority, trust boundaries, exclusions and residual risks.
+- [Acceptance criteria](acceptance-criteria.md) map each requirement to a planned test and list the student decisions. Runtime tests and experiments remain unrun.
+- `git log -1 --oneline` confirmed the baseline. The initial `git switch -c stage-01-requirements` failed with permission denied on the branch reflog. During review, `git branch --list` and `git --no-optional-locks status --short --branch --untracked-files=all` confirmed the current branch is `stage-01-requirements`.
 
 ## Stage 00 completed tasks
 
 - Read the three original Markdown sources and applied the prescribed authority order.
 - Received exact model confirmation and separate approval for the documentation plan.
-- Inspected the workspace and found only the three original Markdown files. Git is not initialized.
+- Initial inspection found only the three original Markdown files before Git initialization.
 - Added governance, roadmap, research, test, and evidence documents. Recorded unresolved interface and lab ownership decisions.
 - Verified the Stage 00 file inventory, internal links, source hashes, stage order and model settings, traceability IDs, confirmation template, and empty evidence tables.
 
@@ -48,22 +60,11 @@
 | Measurable security acceptance criteria | PASS. Reviewed policy, URL, destination, concurrency, audit, and isolation criteria against planned evidence. |
 | Internal references | PASS. The read-only PowerShell check resolved all 109 internal links and checked the inventory, requirement IDs, and scenario IDs. |
 | Original documents | PASS. PowerShell `Get-FileHash -Algorithm SHA256` matched all three original source hashes. Research questions and the empty results file were preserved. |
-| Implementation status | PASS. Documentation corrections are verified. Stage 00 awaits final approval and Stage 01 has not started. |
+| Implementation status | PASS. The review recorded the pending approval at that time. The baseline commit followed. |
 
 ## Open decisions and later dependencies
 
-- Stage 02 reviews method and approval contracts, redirect budget accounting, in-flight stop semantics, audit failure handling, and optional provider connectivity. See the [decision log](DECISION_LOG.md).
+- Stage 02 must define the three authorization outcomes and define and test in-flight stop handling. Reservation reconciliation, HTTPS, audit failures and optional provider connectivity remain open. See the [decision log](DECISION_LOG.md).
 - The teammate's lab, scenario ground truth, and seed/reset ownership are pending. A verified isolated environment is required for integration evidence.
 - Stage 10 must approve the evaluation protocol, including comparisons, optional monitoring, trial counts, and analysis.
-- Git initialization remains outside Stage 00 and is a prerequisite before Stage 01. A dedicated security reporting address is also pending.
-
-## Stage 00 — Documentation and Repository Preparation
-
-Status: Documentation verified; Git baseline pending.
-
-- Documentation creation: Complete
-- Documentation corrections: Complete
-- Final verification: Passed
-- Git initialization: Complete
-- Git baseline commit: Pending
-- Stage 01: Not started
+- A dedicated security reporting address is pending.

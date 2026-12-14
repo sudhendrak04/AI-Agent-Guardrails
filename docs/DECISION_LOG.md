@@ -39,10 +39,11 @@
 ## ADR-005 — Action, budget, and stop contracts
 
 - **Date** — 2026-12-14.
-- **Status** — Open for Stage 02, with enforcement checks in Stages 05, 07, and 08.
-- **Context** — The specification's draft types use GET/HEAD and a boolean decision. The guide adds controlled POST and approvals. Charging redirect hops and cancellation of requests already in flight remain underspecified.
+- **Status** — Stage 01 requirements approved. Interface design and in-flight behavior remain open for Stage 02.
+- **Context** — The specification's draft uses GET/HEAD and a boolean decision. The guide adds controlled POST and approvals.
 - **Alternatives** — Version the action and decision types or extend the first approved contract. Charge per proposed action or per outbound request. Define stop semantics for new and in-flight work separately.
-- **Chosen approach** — Preserve default deny and make approval a distinct decision in the proposed interface. Defer method expansion, budget units, cancellation semantics, and required audit-failure handling to contract review.
+- **Chosen approach** — Start with GET/HEAD. Keep POST disabled until separately approved. Count each outbound HTTP request including every redirect hop and track proposals separately. Emergency stop must immediately deny new actions.
+- **Stage 02 work** — Define the three explicit outcomes `ALLOW`, `DENY` and `REQUIRE_APPROVAL` and the approval lifecycle. Define and test stop behavior for reserved, dispatched and partially completed requests. Specify reservation reconciliation, mandatory audit-failure handling and HTTPS scope.
 - **Trade-offs** — Budgeting per outbound request better reflects network effects and complicates multi-hop accounting. Stronger cancellation can reduce effects after stop and depends on executor behavior.
 
 ## ADR-006 — Optional LLM connectivity
@@ -52,7 +53,7 @@
 - **Context** — The guide allows a disabled-by-default external adapter. NFR-01 requires agent isolation and local-only test traffic.
 - **Alternatives** — Use only the deterministic mock, use a local model, or isolate a separately approved provider path outside the agent boundary.
 - **Chosen approach** — Default to the deterministic mock. Defer any external provider route pending an explicit design and verified isolation and data handling.
-- **Trade-offs** — The mock supports reproducibility. Evidence from mock-only runs has limited applicability to live-model behavior.
+- **Trade-offs** — The mock supports reproducibility. Claims about AI-agent behavior require a controlled actual LLM evaluation with recorded model, settings, scenarios and limitations. External connectivity remains optional.
 
 ## ADR-007 — Security acceptance evidence
 

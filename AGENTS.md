@@ -5,7 +5,7 @@
 1. Read this file, [IMPLEMENTATION_PROGRESS.md](docs/IMPLEMENTATION_PROGRESS.md), and [IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 2. Inspect the relevant [architecture](docs/ARCHITECTURE.md) and [requirements](docs/REQUIREMENTS.md). Identify the last completed stage, unmet completion checks, and unresolved blockers.
 3. Read the prescribed model and reasoning effort in the implementation plan. Use the template below and wait for the exact reply `CONFIRMED` before executing stage work. These startup reads are for orientation.
-4. If the prescribed model is unavailable, obtain approval for a named substitute and then obtain the exact confirmation for that stage. Record the user's selection or confirmation as such. Claim an active model or a model switch only when there is direct evidence.
+4. Before any stage edits, compare available runtime evidence with the confirmed model and effort. If either conflicts, stop and disclose the mismatch before editing. If a substitute is needed, obtain explicit approval naming it for this stage only, then request a fresh `CONFIRMED` for that selection. Prior exceptions never carry forward. Record user confirmation separately from runtime evidence and mark unknown settings unverified.
 5. Work on one stage at a time. Confirmation applies only to the named stage and current session. When resuming a stage in a new session, obtain confirmation again. Honor any additional approval the stage requires before writing or changing the design.
 6. At the end, report changes, decisions, commands and outcomes, invariants checked, unresolved issues, and the manual completion check. Record verification failures and keep incomplete criteria open. Stop and wait for a separate instruction before opening the next stage.
 

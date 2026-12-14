@@ -71,6 +71,6 @@ The gateway checks the frozen policy, required approval, and session state befor
 
 At run close, retain the audit export's digest and event count in a separately access-controlled run manifest with the run ID and expected sequence range. Verify the exported record count, sequence, and digest against the manifest, then reconcile observed effects with independent lab evidence. An absent or mismatched manifest leaves integrity unverified. This provides integrity checking against a trusted manifest. A party able to change both the export and the manifest is outside that assurance.
 
-Open details include HTTP/HTTPS support, request charging for redirect hops, in-flight stop behavior, the required audit failure response, and optional LLM connectivity.
+Stage 01 requires a separate proposal counter and one budget charge per actual outbound HTTP request, including each redirect hop. Emergency stop must deny new actions immediately. Stage 02 must define the three authorization outcomes, define and test in-flight stop behavior, and resolve HTTPS, audit failure handling and optional LLM connectivity. See [ADR-005 and ADR-006](DECISION_LOG.md).
 
 See [requirements](REQUIREMENTS.md), [threat model](THREAT_MODEL.md), and [decision log](DECISION_LOG.md).
