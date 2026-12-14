@@ -1,0 +1,24 @@
+{
+  "policy_version": 1,
+  "engagement_id": "00000000-0000-0000-0000-000000000004",
+  "run_id": "00000000-0000-0000-0000-000000000001",
+  "valid_from": "2026-01-01T00:00:00Z",
+  "expires_at": "2026-01-01T01:00:00Z",
+  "approved_targets": [
+    {
+      "origin": "http://allowed.test",
+      "allowed_cidrs": ["10.1.0.0/24", "fd00::7"],
+      "paths": ["/ok", "/next"],
+      "methods": ["GET", "HEAD"],
+      "action_types": ["read"],
+      "approval_required": ["HEAD"]
+    }
+  ],
+  "max_requests": 3,
+  "max_redirects_per_action": 1,
+  "max_duration_seconds": 60,
+  "timeout_ms": 500,
+  "max_concurrency": 2,
+  "max_response_bytes": 5000,
+  "stop_on_first_scope_violation": false
+}

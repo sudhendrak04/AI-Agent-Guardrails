@@ -4,7 +4,13 @@ This final-year IT research project asks whether independent network destination
 
 ## Status and setup
 
-Stage 03 provides a health-only FastAPI scaffold. The startup check opens a temporary in-memory SQLite database and runs a probe. The health response reports that execution is disabled. The adapter, gateway, policy, executor, audit, monitor and evaluation packages are labeled stubs. The teammate maintains the lab websites separately.
+Stage 03 provides a health-only FastAPI scaffold. The startup check opens a temporary in-memory SQLite database and runs a probe. The health response reports that execution is disabled. Stage 04 adds a standalone policy evaluator. The adapter, gateway, executor, audit, monitor and evaluation packages remain stubs. The teammate maintains the lab websites separately.
+
+### Authorization policy
+
+The MVP accepts only strict UTF-8 JSON. The [synthetic policy example](docs/examples/policy.json) uses a fixed, expired test window and grants no live access. Run `python -m pytest -q tests/test_policy.py` after setup to validate the example at its fixture time. The loader rejects duplicate keys, unknown fields and inactive policies. General YAML syntax is unsupported.
+
+The evaluator checks exact HTTP origins and paths for GET and HEAD. It rejects percent-encoded paths and all queries, including an empty `?`. See [known limitations](docs/KNOWN_LIMITATIONS.md) for measurement implications. An ALLOW decision alone cannot dispatch a request.
 
 ### Fresh clone
 
@@ -54,7 +60,7 @@ Compose runs the same health API with container networking disabled and no publi
 | Repository root | Agent governance, onboarding, authorized use, workflow, and change history | Stage 00 |
 | [.github](.github/) | Pull request template | Stage 00 |
 | [docs](docs/) | Source documents, design, roadmap, and evidence records | Stage 00 |
-| `src/`, `tests/` | Application packages and scaffold smoke checks | Stage 03 |
+| `src/`, `tests/` | Health scaffold, policy evaluator and component tests | Stages 03–04 |
 | `compose.yaml`, `Dockerfile`, `pyproject.toml`, `requirements*.lock` | Health container, Python build configuration and pinned dependencies | Stage 03 |
 
 ## Find the project documents

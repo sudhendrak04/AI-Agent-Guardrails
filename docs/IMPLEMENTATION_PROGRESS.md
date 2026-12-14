@@ -2,14 +2,59 @@
 
 | Field | Value |
 | --- | --- |
-| Current stage | Stage 03 — Repository scaffold and development environment |
-| Status | Stage 03 locally approved. Local acceptance checks passed. Same-revision GitHub Actions CI is pending. |
-| Last completed stage | Stage 02 — Architecture and security invariants, commit `0181e8b` |
-| Next stage | Stage 04 has not started. It awaits same-revision CI verification for T18 and separate authorization. |
+| Current stage | Stage 04 — Scope and authorization policy |
+| Status | Conditionally approved on `stage-04-policy`. Local Stage 04 checks passed. Awaiting final commit approval. |
+| Last completed stage | Stage 03 — Repository scaffold and development environment, commit `9c431ae` |
+| Next stage | Stage 05 is blocked pending Stage 04 approval and separate authorization. |
+
+## Stage 04 policy verification
+
+### Conditional approval review
+
+Python 3.13.12 in the repository virtual environment passed all local checks after the format and URL test updates. The implementation and Stage 02 contracts were unchanged. The three original document hashes matched the baseline.
+
+| Command | Result |
+| --- | --- |
+| `python -m ruff check .` | Passed |
+| `python -m ruff format --check .` | 18 files already formatted |
+| `python -m mypy` | 18 files, no issues |
+| `python -m pytest -q` | 96 passed, including eight Stage 03 regressions |
+| `python -m pytest -q tests/test_policy.py` | 88 passed, included in the full suite |
+| `git diff --check` | Passed for tracked changes |
+
+Reviewed negative cases and per-hop address rechecks. The strict UTF-8 JSON example loads at its fixture time. Tests distinguish unauthorized targets, malformed or ambiguous inputs, and legitimate forms excluded by the MVP. See [measurement limitations](KNOWN_LIMITATIONS.md). Policy checks rely on trusted snapshots and address sets. They cannot dispatch requests. Actual broker enforcement, isolation, concurrent budget reservation and reconciliation remain UNVERIFIED.
+
+### Initial integrated branch review
+
+The operator created the branch at `9c431ae`. All ten patch sections matched the isolated files. `git apply --check --whitespace=error .venv/stage04-review/stage04.patch` passed before application. The three existing Stage 03 closure edits were retained. All three research source SHA-256 hashes matched the baseline.
+
+From the repository root, `.\.venv\Scripts\python.exe` (3.13.12) imported the repository's `src/guardrails/policy` package.
+
+| Command | Observed result |
+| --- | --- |
+| `python -m ruff check .` and `python -m ruff format --check .` | Passed, 18 files formatted correctly. |
+| `python -m mypy` | Initial cache assertion, `Cannot find module for numpy.ndarray`. Full `python -m mypy --no-incremental --cache-dir .venv/mypy-stage04` passed all 18 files. Refreshing the default cache with `python -m mypy --no-incremental` and rerunning `python -m mypy` both passed. |
+| `python -m pytest -q` | 89 passed. The following two runs repeat subsets. |
+| `python -m pytest -q tests/test_policy.py` | 81 passed. |
+| `python -m pytest -q tests/test_config.py tests/test_health.py` | 8 passed, including startup, SQLite probe, health response and disabled execution. |
+| `git diff --check` | Passed for tracked changes. New files were covered by the patch whitespace check. |
+
+Manual negative-case review and supplemental in-process checks used synthetic inputs. T01 covered a frozen decision after a file change and rejection on reload. T02 covered equivalent origins and independent scope denials. T03 covered new address sets and each redirect at the evaluator boundary. T04 and T06 covered stop, expiry, disjoint budget snapshots and approval holds. Identical inputs produced identical decisions at the gateway, broker and redirect. The broker must supply authentic prior history and fresh complete answers. Runtime dispatch, concurrency, approval consumption and network evidence remain outstanding. No Stage 04 CI run was verified.
+
+### Preliminary isolated checks
+
+The sandbox denied branch creation. A temporary copy under `.venv/stage04-review` used the project's Python 3.13.12 environment with PYTHONPATH set to its copied src directory. The initial 84 tests passed. Mypy identified mixed-family subnet typing and an unused suppression. After correcting these and adding five cases, the following checks passed in that copy.
+
+- `python -m ruff check --no-respect-gitignore src tests` passed.
+- `python -m ruff format --no-respect-gitignore --check src tests` found 18 formatted files.
+- `python -m mypy` passed for 18 files.
+- `python -m pytest -q --tb=short` passed 89 tests, including 81 policy cases.
+
+Manual review covered invalid policies, URL ambiguity, changed and mixed address sets, relative redirects, second-hop rechecks, stop, expiration, budget exhaustion and denial before approval. T01–T03 have component evidence only. The evaluator performs no I/O. Actual resolution, address pinning, containment, atomic reservations, approval consumption and durable auditing remain UNVERIFIED. The health scaffold still disables execution.
 
 ## Stage 03 verification
 
-The work is on `stage-03-implementation`. The [changelog](../CHANGELOG.md) lists changes by file. [ADR-010](DECISION_LOG.md) records the scaffold boundaries. The [setup guide](../README.md) contains the end-to-end commands.
+GitHub `main` and `stage-03-implementation` both point to [`9c431ae`](https://github.com/sudhendrak04/AI-Agent-Guardrails/commit/9c431ae48bf1ec3e1483fb127352e1190f8ac9d4). The [changelog](../CHANGELOG.md) lists changes by file. [ADR-010](DECISION_LOG.md) records the scaffold boundaries. The [setup guide](../README.md) contains the end-to-end commands.
 
 | Command | Observed result |
 | --- | --- |
@@ -104,11 +149,18 @@ The student supplied the remaining runtime results from their normal Windows Pow
 | Fresh setup and locked dependencies | The reported no-cache build exercised the runtime lock and validation in the Python 3.12 container defined by the Dockerfile. The temporary clean Windows environment passed `pip check`. The populated Windows Python 3.13.12 environment passed the editable install and `pip check`. The runtime lock retains `sniffio==1.3.1` and the development lock inherits it. |
 | Lint, formatting, typing and tests | Ruff lint and formatting, full mypy and all eight pytest tests passed in the Windows Python 3.13.12 environment. |
 | API and Compose smoke | Native startup, health and shutdown passed. The manual verification covered an in-container health response, healthy Compose status, zero published ports and successful teardown. |
-| GitHub Actions (T18) | Pending on the same revision. The workflow defines the clean development install, lint, typing and tests on Linux for Python 3.12 and 3.13, with a Compose smoke job on Python 3.12. The local Docker result verifies the runtime path. Hosted CI results and the Linux development matrix remain pending. |
+| GitHub Actions (T18) | Passed on `9c431ae`. Both branches passed clean locked installation, `pip check`, Ruff, mypy and all eight pytest tests on Python 3.12 and 3.13. The Python 3.12 jobs also passed Compose health and teardown. |
 
-The student approved the implementation and local results. The same-revision CI result required by T18 remains pending. The single outbound probe establishes one blocked connection in the scaffold. Complete isolation and broker enforcement remain UNVERIFIED.
+The student approved the implementation and local results. The single outbound probe establishes one blocked connection in the scaffold. Complete isolation and broker enforcement remain UNVERIFIED.
 
 ### Stage 03 approval checks
+
+| GitHub Actions push run on `9c431ae` | Python 3.12 | Python 3.13 |
+| --- | --- | --- |
+| [`main` run 49238419942](https://github.com/sudhendrak04/AI-Agent-Guardrails/actions/runs/49238419942) | Passed, eight tests and Compose smoke | Passed, eight tests |
+| [`stage-03-implementation` run 49238420611](https://github.com/sudhendrak04/AI-Agent-Guardrails/actions/runs/49238420611) | Passed, eight tests and Compose smoke | Passed, eight tests |
+
+The GitHub workflow job logs show checkout of `9c431ae48bf1ec3e1483fb127352e1190f8ac9d4` on both branches. The committed workflow runs `pip install --no-deps --only-binary=:all: -r requirements-dev.lock`, editable install, `pip check`, Ruff lint and format checks, mypy and pytest. Python 3.12 additionally runs `docker compose config --quiet`, `docker compose up --build --wait --wait-timeout 60` and `docker compose down`. The successful runs satisfy the Stage 03 setup, lint, type and smoke gate.
 
 - On `stage-03-implementation`, reran Ruff lint and formatting, all eight pytest tests, and `pip check` in the pinned Windows virtual environment. All passed.
 - The default mypy run stopped on an incremental-cache assertion resolving `numpy.ndarray`. A full run with `python -m mypy --no-incremental --cache-dir .venv/mypy-stage03` passed all 14 files.

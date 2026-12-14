@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-14 — Stage 04 integration
+
+- `src/guardrails/policy/schema.py` validates and freezes operator inputs. `urls.py` canonicalizes lab URLs. `engine.py` evaluates each action and hop. `__init__.py` exports the policy interface.
+- `pyproject.toml` declares the existing locked idna 3.11 dependency directly for strict IDNA processing. No lock versions changed.
+- The initial 89 tests passed in the isolated copy and on `stage-04-policy`. After conditional review, `tests/test_policy.py` covers 88 policy cases. All 96 tests passed, including eight scaffold regressions. Ruff and full mypy passed.
+- Added a tested [strict UTF-8 JSON example](docs/examples/policy.json) and documented the input restrictions in the README and known limitations. Tests separate scope denials, malformed URLs and legitimate URLs excluded by the MVP. URL handling remains unchanged.
+- Verified repeatable decisions, frozen policy identity and per-hop rechecks in process. Network enforcement and isolation remain UNVERIFIED.
+- `docs/DECISION_LOG.md`, `docs/IMPLEMENTATION_PROGRESS.md` and `docs/MODEL_USAGE_LOG.md` record scope, evidence and review status.
+
 ## 2026-12-14 — Stage 03 scaffold
 
 - `pyproject.toml`, `requirements.lock` and `requirements-dev.lock` define Python packaging, lint and type checks, and exact dependency versions.
@@ -10,8 +19,8 @@
 - Rechecked the clean virtual environment, lint, formatting, focused typing, configuration tests and Compose configuration. The locked install remained blocked by PyPI socket access. Missing runtime dependencies blocked the full type and API checks. Docker Engine pipe permissions blocked container verification.
 - Added the missing transitive pin `sniffio==1.3.1` to the shared runtime lock. Verified both lock graphs, `pip check`, all eight tests, full typing and native health in the populated virtual environment. Fresh installation and the Docker build remained blocked in the workspace.
 - Recorded the student's manual Docker results. The in-container health endpoint reported execution disabled, and the probe to `1.1.1.1:443` returned network unreachable.
-- Recorded a passing no-cache Docker build with pinned dependencies and `pip check`, healthy Compose startup with zero published ports, successful teardown and a passing `pip check` in a temporary clean Windows environment. Same-revision GitHub Actions verification remains pending.
-- Recorded Stage 03 local technical approval and rechecked all eight tests, Ruff, full mypy and dependency consistency. The same-revision CI requirement remains open.
+- Recorded a passing no-cache Docker build with pinned dependencies and `pip check`, healthy Compose startup with zero published ports, successful teardown and a passing `pip check` in a temporary clean Windows environment.
+- Recorded Stage 03 technical approval and verified the GitHub Actions runs on `main` and `stage-03-implementation` at `9c431ae`. Python 3.12 and 3.13 passed on both branches. Python 3.12 also passed the Compose smoke check.
 
 ## 2026-12-14 — Stage 02 architecture and security invariants
 
