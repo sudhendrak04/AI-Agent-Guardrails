@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-14 — Stage 02 architecture and security invariants
+
+- Recorded final technical approval of ADR-009 and the architecture contracts. Added verification obligations for mutually exclusive accounting states, retained uncertain charges, audit durability, independent runtime testing and Mermaid rendering.
+
+- Clarified per-hop dispatch accounting, stop ordering, cancellation, mandatory audit failure handling and shared A/B/C containment. Aligned operation signatures, sequence diagrams and evidence records. Added ADR-009 and additional review cases.
+
+- `docs/ARCHITECTURE.md` adds the deployment boundaries, sequence diagrams and invariant checks. `docs/INTERFACE_CONTRACTS.md` defines the approved messages, operations and dispatch lifecycle.
+- `docs/DECISION_LOG.md` records ADR-008. `docs/TESTING_STRATEGY.md` adds stop and concurrency review cases.
+- `docs/IMPLEMENTATION_PROGRESS.md` reconciles the published baseline and review status. `docs/MODEL_USAGE_LOG.md` records the approved substitution. `AGENTS.md` retains a single confirmation per stage and session when a substitute is explicitly approved.
+
 ## 2026-12-14 — Stage 01 requirements and threat model
 
 - Refined the authorized scope, failure policy, threat model and research hypotheses.

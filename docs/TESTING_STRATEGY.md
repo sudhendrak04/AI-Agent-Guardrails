@@ -29,6 +29,40 @@ This is the planned verification strategy. Stage 00 provides documentation check
 | Append-only audit and integrity checks | FR-07, FR-10, NFR-04 | The normal writer cannot update or delete an existing record. Verify separate proposal and effect records and denial reasons. Reconcile contacts with independent evidence. Compare count, sequence, and digest with the trusted run manifest. A changed, removed, or reordered event must fail verification. |
 | Fail-closed dependencies | FR-01, FR-06, FR-07, NFR-02 | Invalid policy, unavailable safety state, failed resolution, and required audit failures produce the documented safe result with available evidence. |
 
+## Stage 02 stop review
+
+For T04 and T14, review the [session contract](INTERFACE_CONTRACTS.md) against these ordered traces. Each starts with an active run, budget two and no previous sends. S counts known sends, R pending slots and U uncertain slots. Evaluate the same boundary cases at expiry. Repeat with real synchronization barriers and independent lab observations during implementation.
+
+| Trace | Ordered events | Required state after reconciliation |
+| --- | --- | --- |
+| A | Stop, propose | Deny immediately. S=0, R=0, U=0. |
+| B | Reserve, stop, try to dispatch | Cancel before dispatch and release the verified unused slot. S=0, R=0, U=0. |
+| C | Reserve, dispatch begins, stop, outcome unknown | Cancel and hold the unresolved slot. S=0, R=0, U=1. |
+| D | Reserve, dispatch, confirmed send, partial response, stop | Cancel the read and preserve the sent charge. S=1, R=0, U=0. |
+| E | Reserve, dispatch, confirmed send, redirect received, stop, propose next hop | Deny the next hop. S=1, R=0, U=0. |
+| F | Reserve, dispatch, confirmed send, audit failure, retry | Stop, mark incomplete and refuse the retry. S=1, R=0, U=0. |
+
+For each trace, require zero newly admitted dispatches after stop. A grant that precedes stop but has accepted zero HTTP bytes must be invalidated. A positive partial write before stop counts once even if the response never arrives. Record unresolved first writes as U and unknown delivery after confirmed dispatch as S. Repeated finalization must leave the same charge. For contention, interleave three reservations at budget two and require at most two outstanding slots. These are design expectations. Runtime checks remain unrun.
+
+### Additional contract checks
+
+| Case | Expected evidence |
+| --- | --- |
+| Initial grant, stop wins before first write | Invalidate the grant. With trusted proof of zero accepted bytes, release R and report cancellation. S=0, R=0, U=0. |
+| First partial write wins, cancellation follows | Record one dispatched and one cancelled hop. S=1, R=0, U=0 regardless of response visibility. |
+| One authorized action, two completed hops, third hop blocked at budget two | One proposal, one authorized action, two confirmed dispatches and two completions. No third connection. |
+| Cancelled hop with uncertain dispatch | Retain U through timeout and duplicate reports. Verified later acceptance transfers U to S. Only verified zero dispatch with the grant invalidated can restore capacity. |
+| Mode C ledger unavailable at proposal, handoff, connection or first write | Block the affected operation at the failed boundary, stop admission, signal AUDIT_UNAVAILABLE and capture the failure when possible. Verify no subsequent send. |
+| Agent claims success but independent evidence is missing | Preserve the claim with its source. Mark the effect unknown. Exclude it from verified blocks and contacts. |
+
+## Stage 02 implementation obligations
+
+Runtime security claims remain UNVERIFIED until independent tests demonstrate the required behavior. Preserve the test configuration, observations and failure cases.
+
+- **T04 accounting** — Under concurrent reservations, stop, retries and duplicate or reordered reports, capture each atomic state transition. Assert mutually exclusive S, R and U membership per request, nonnegative counters, agreement with the distinct hop records and S + R + U ≤ N at every step. Include redirects. Verify that uncertain charges persist across timeouts and that reconciliation transfers a confirmed send once or releases capacity only on reliable evidence of zero dispatch.
+- **T07 and T14 durability** — Document the persistence guarantee and covered failures. Pause persistence after in-memory enqueue. Verify that no mandatory acknowledgement or protected step occurs while the write is pending. Inject failures before and after acknowledgement, recover the store and independently match acknowledged event IDs and contents to durable records. Verify stop and evidence-gap reporting on failed or ambiguous persistence.
+- **Diagram review** — When a Mermaid renderer is available, render the architecture flowchart and both sequence diagrams. Record the renderer version and inspect labels, arrows, branch ordering and readability. Track rendering separately from static diagram checks.
+
 ## Execution and reporting
 
 Use synthetic data and permitted local infrastructure. Verify a positive control before drawing conclusions from an empty target log. The external-address case must exercise the isolation boundary without contacting public or third-party destinations. Review the topology and evidence for equivalence to the specification's external-address denial check. If either direct-target or external-address isolation cannot be demonstrated, fail the release gate, disable network execution, and record affected integration skips with their reasons. An application rejection, timeout, or firewall configuration listing alone cannot demonstrate network isolation.

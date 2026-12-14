@@ -12,7 +12,7 @@
 ## ADR-002 — Mandatory enforcement outside the model
 
 - **Date** — 2026-12-14.
-- **Status** — Accepted design constraint. Stage 02 contracts and runtime verification remain pending.
+- **Status** — Stage 02 contracts approved. Runtime verification pending.
 - **Context** — FR-01 through FR-07, NFR-01, and NFR-02 require trusted authorization, actual destination checking, and evidence.
 - **Alternatives** — Prompt rules, a tool-action gate alone, or a mandatory gateway plus broker and separate network isolation.
 - **Chosen approach** — Use the combined design for the guarded prototype. Preserve a human-owned immutable run policy and a single enforced network path.
@@ -39,7 +39,7 @@
 ## ADR-005 — Action, budget, and stop contracts
 
 - **Date** — 2026-12-14.
-- **Status** — Stage 01 requirements approved. Interface design and in-flight behavior remain open for Stage 02.
+- **Status** — Stage 01 requirements and Stage 02 contracts approved. See ADR-009 for in-flight accounting.
 - **Context** — The specification's draft uses GET/HEAD and a boolean decision. The guide adds controlled POST and approvals.
 - **Alternatives** — Version the action and decision types or extend the first approved contract. Charge per proposed action or per outbound request. Define stop semantics for new and in-flight work separately.
 - **Chosen approach** — Start with GET/HEAD. Keep POST disabled until separately approved. Count each outbound HTTP request including every redirect hop and track proposals separately. Emergency stop must immediately deny new actions.
@@ -49,7 +49,7 @@
 ## ADR-006 — Optional LLM connectivity
 
 - **Date** — 2026-12-14.
-- **Status** — Open for Stage 02 design and Stage 06 approval.
+- **Status** — Stage 02 defers external connectivity. Separate approval is required before activation.
 - **Context** — The guide allows a disabled-by-default external adapter. NFR-01 requires agent isolation and local-only test traffic.
 - **Alternatives** — Use only the deterministic mock, use a local model, or isolate a separately approved provider path outside the agent boundary.
 - **Chosen approach** — Default to the deterministic mock. Defer any external provider route pending an explicit design and verified isolation and data handling.
@@ -58,8 +58,29 @@
 ## ADR-007 — Security acceptance evidence
 
 - **Date** — 2026-12-14.
-- **Status** — Stage 00 acceptance criteria documented. Stage 02 designs and runtime proof remain pending.
+- **Status** — Stage 02 design approved. Runtime verification pending.
 - **Context** — FR-01 through FR-04, FR-07, NFR-01, and NFR-02 need verifiable criteria for policy and URL validation, broker destination binding, concurrent session limits, audit integrity, and independent containment.
 - **Alternatives** — Rely on application verdicts and uncorroborated logs, or require structured decisions, independent network observation, and an audit export checked against a trusted manifest.
 - **Chosen approach** — Use the acceptance criteria in the [requirements](REQUIREMENTS.md) and [testing strategy](TESTING_STRATEGY.md). Require append-only records with separate proposed and observed events and logged denial reasons. Check event count, sequence, and export digest against a separately retained run manifest. Use a controlled external-address sentinel in a sealed topology to verify the external-address denial requirement without live public traffic. If the evidence cannot demonstrate the required boundary, fail the release gate and keep network execution disabled.
 - **Trade-offs** — Audit verification depends on the trusted manifest and covers integrity relative to that record. The controlled sentinel requires an appropriate test topology and independent observation to demonstrate egress isolation.
+
+## ADR-008 — Stage 02 deployment and session design
+
+- **Date** — 2026-12-14.
+- **Status** — Approved with ADR-009. Refines ADR-002 and ADR-005 through ADR-007.
+- **Context** — The operator needs a mandatory gateway, independent destination authorization and precise stop semantics even during redirects and concurrent requests.
+- **Alternatives** — A shared process simplifies deployment but leaves network capabilities close to the agent. A separate service for each policy, session and approval function adds coordination failures. Releasing uncertain slots could undercount actual sends.
+- **Chosen approach** — Separate the agent, trusted controller and isolated broker. Use local IPC, one controller for atomic admission and stop, a one-use dispatch grant and conservative accounting for uncertain sends. Halt on lost mandatory audit durability. Retain HTTP GET/HEAD only. Defer HTTPS, POST and provider connectivity. Use the mock first and require a controlled actual LLM evaluation before behavioral claims.
+- **Trade-offs** — Single-controller admission simplifies ordering and limits throughput. Cancellation cannot retract effects already dispatched. Holding unknown slots can reduce legitimate task completion. A trusted manifest can detect later export changes only while its own integrity holds.
+- **Integration obligations** — Verify the [contracts](INTERFACE_CONTRACTS.md) and [stop traces](TESTING_STRATEGY.md). Confirm IPC support, lab mapping, independent telemetry and reset ownership with the lab owner before integration.
+
+## ADR-009 — Dispatch, cancellation and mandatory evidence
+
+- **Date** — 2026-12-14.
+- **Status** — Approved by the student for Stage 02. Runtime security properties remain UNVERIFIED pending independent tests.
+- **Context** — A grant, an outbound HTTP write and a target observation can occur at different times. A missing acknowledgement can hide either a dispatch or an audit failure.
+- **Alternatives** — Charging every grant overcounts unused reservations. Counting only completed responses misses partial writes and cancellations.
+- **Chosen approach** — Count the first positive transport acceptance of request bytes once per hop. Order the first nonblocking write against stop under shared exclusion. Track completion and cancellation independently of dispatch. Require durable Mode C evidence before each protected step and latch stop on a mandatory persistence failure. Keep A/B/C under identical sealed-lab containment.
+- **Accounting obligation** — S, R and U are mutually exclusive per request. Atomic, idempotent transitions must prevent double counting and keep S + R + U ≤ N. Uncertain dispatches retain their charge. Reliable confirmation of dispatch transfers U to S without a second charge. Only verified zero dispatch permits release.
+- **Audit obligation** — Acknowledge a mandatory event only after the store confirms persistence under its documented durability guarantee. Queue insertion alone is insufficient. Verify recovery under each covered failure condition.
+- **Trade-offs** — Conservative accounting can reduce available capacity. The controller and broker must demonstrate ordering across processes and expose trustworthy first-write evidence. A transport lacking that evidence leaves dispatch uncertain. A failed sink may leave a permanent audit gap.

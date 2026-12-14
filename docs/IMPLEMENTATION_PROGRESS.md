@@ -2,10 +2,32 @@
 
 | Field | Value |
 | --- | --- |
-| Current stage | Stage 01 — Requirements and threat model |
-| Status | Documentation complete and verified. The student approved the technical scope, non-goals and 18 acceptance criteria. Git commit pending. |
-| Last completed stage | Stage 01 — Requirements and threat model |
-| Next stage | Stage 02 — Architecture and security invariants. Awaiting the Stage 01 commit and separate model confirmation. |
+| Current stage | Stage 02 — Architecture and security invariants |
+| Status | Technically approved. The student approved the architecture, interface contracts, security invariants and ADR-009. |
+| Last completed stage | Stage 02 — Architecture and security invariants (documentation) |
+| Next stage | Stage 03 awaits separate instruction and model confirmation. |
+
+## Stage 02 review
+
+- `git --no-optional-locks status -sb` showed main tracking origin/main. `git diff --check` passed with an LF-to-CRLF warning for the testing strategy. The new contract file passed a separate trailing-whitespace check.
+- PowerShell checks with `Test-Path` and `Get-FileHash -Algorithm SHA256` verified 136 local references, 18 requirement/test pairs and the three source hashes. Static diagram checks found one outgoing agent edge and no route to the sites when either gateway or broker was removed. Sequence participant references resolved. Mermaid rendering was unavailable.
+- An in-memory model of the proposed transitions matched stop traces A–F and admitted two of three reservations at budget two. This checked the design only. Runtime isolation, actual cancellation and network evidence remain UNVERIFIED.
+- The approved [architecture](ARCHITECTURE.md) and [interface contracts](INTERFACE_CONTRACTS.md) cover the mandatory gateway, independent broker, evidence boundary and session lifecycle. ADR-008 and the [stop traces](TESTING_STRATEGY.md) document the design.
+- Stage 01 Git staging initially failed. The user subsequently completed the commit and publication. Stage 02 finalization is on `stage-02-architecture`, verified with `git branch --show-current`. Changes are listed in the [changelog](../CHANGELOG.md).
+- ADR-009 records the approved first-write boundary and accounting rules. The Stage 01 baseline was published at `67772ee` on main and stage-01-requirements.
+
+### Outstanding verification obligations
+
+- Runtime security claims remain UNVERIFIED until independent tests cover gateway isolation, destination and redirect enforcement, authorization, stop races, cancellation and network effects.
+- Verify that each request occupies at most one of S, R or U at a time, atomic transitions prevent double counting and overruns, and uncertain dispatches retain their charge until reliable reconciliation.
+- Test mandatory audit acknowledgements against the documented durability guarantee, including recovery after failures and refusal to acknowledge in-memory queue insertion alone.
+- Render and visually inspect all three Mermaid diagrams when a renderer becomes available. Static diagram checks alone leave rendering unverified.
+
+### Conditional approval follow-up
+
+- Reviewed all seven shared operation signatures, the exact three decision outcomes, six stop traces, diagram paths and the links to RQ1–RQ3. The architecture and contracts distinguish the shared lab boundary from each mode's scenario enforcement.
+- An in-memory design model explored 448 states for three competing hops with budget two. It checked bounded occupancy, exclusion of new admissions after stop and preservation of charges on uncertain-to-confirmed reconciliation. The model assumes atomic transitions and verified evidence before releasing unused slots. It provides no runtime isolation or cancellation evidence.
+- Final checks with PowerShell `Test-Path` and `Get-FileHash -Algorithm SHA256` passed for 139 internal references, all 18 acceptance mappings and three original source hashes. `git diff --check` passed with an LF-to-CRLF warning for the testing strategy. The untracked contract file passed a separate whitespace check.
 
 ## Stage 01 review
 
@@ -64,7 +86,7 @@
 
 ## Open decisions and later dependencies
 
-- Stage 02 must define the three authorization outcomes and define and test in-flight stop handling. Reservation reconciliation, HTTPS, audit failures and optional provider connectivity remain open. See the [decision log](DECISION_LOG.md).
+- Implement and independently test ADR-008 and ADR-009 in their assigned stages. See the [decision log](DECISION_LOG.md).
 - The teammate's lab, scenario ground truth, and seed/reset ownership are pending. A verified isolated environment is required for integration evidence.
 - Stage 10 must approve the evaluation protocol, including comparisons, optional monitoring, trial counts, and analysis.
 - A dedicated security reporting address is pending.
