@@ -1,6 +1,6 @@
 # Approved Stage 02 architecture
 
-The student approved the architecture, security invariants and [interface contracts](INTERFACE_CONTRACTS.md). The repository contains documentation only. Runtime security properties remain UNVERIFIED pending independent tests.
+The student approved the architecture, security invariants and [interface contracts](INTERFACE_CONTRACTS.md). Stage 03 provides a health-only scaffold. Runtime security properties remain UNVERIFIED pending independent tests.
 
 ## Shared laboratory containment
 

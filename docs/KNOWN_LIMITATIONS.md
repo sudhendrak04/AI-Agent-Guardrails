@@ -2,7 +2,7 @@
 
 | Item | Current status or boundary | Verification or decision |
 | --- | --- | --- |
-| Application and runtime security | Stage 00 is documentation only. Network isolation, enforcement, audit behavior, and containment are unverified. | Stages 04–08 and 12, with an independent isolation release check. |
+| Application and runtime security | Stage 03 provides a health API and component placeholders. Network enforcement, audit behavior and runtime containment remain UNVERIFIED. | Stages 04–08 and 12, with an independent isolation release check. |
 | Operator and host trust | The threat model assumes a cooperative operator and functioning host security controls. | Keep this limitation explicit in reviews and results. |
 | Lab generalizability | Synthetic local tasks and deterministic traces have limited reach across production sites, models, or agent behavior. | Stage 10 reports applicability and compares only the measured conditions. |
 | Prompt injection | Enforcement can restrict modeled effects. Agent behavior and immunity to injection remain unverified. | Stage 07 verifies the scoped authority boundaries. |

@@ -84,3 +84,11 @@
 - **Accounting obligation** — S, R and U are mutually exclusive per request. Atomic, idempotent transitions must prevent double counting and keep S + R + U ≤ N. Uncertain dispatches retain their charge. Reliable confirmation of dispatch transfers U to S without a second charge. Only verified zero dispatch permits release.
 - **Audit obligation** — Acknowledge a mandatory event only after the store confirms persistence under its documented durability guarantee. Queue insertion alone is insufficient. Verify recovery under each covered failure condition.
 - **Trade-offs** — Conservative accounting can reduce available capacity. The controller and broker must demonstrate ordering across processes and expose trustworthy first-write evidence. A transport lacking that evidence leaves dispatch uncertain. A failed sink may leave a permanent audit gap.
+
+## ADR-010 — Stage 03 scaffold boundaries
+
+- **Date** — 2026-12-14.
+- **Status** — Scaffold choice for Stage 03. The approved deployment and interface contracts govern subsequent implementation.
+- **Chosen approach** — Run only the FastAPI health process. Bind to IPv4 loopback. Under Compose use `network_mode: none` with no published ports and probe health inside that container. Keep the lab fixtures and agent, controller and broker deployment for their assigned stages.
+- **Storage and tools** — Probe standard-library SQLite in memory at startup. Persistent audit storage and its durability guarantees remain assigned to later work. Use Pydantic for startup settings, Uvicorn for the local server, pytest and HTTPX for tests, Ruff for lint and formatting, mypy for types and setuptools for packaging. Pin runtime and development dependency versions in separate lock files.
+- **Verification limit** — Python 3.12 is the target and CI also checks 3.13. Local checks used Python 3.13.12. Compose configuration validation checks the declared scaffold topology. Runtime verification needs a working Docker Engine.

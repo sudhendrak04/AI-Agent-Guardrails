@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-14 — Stage 03 scaffold
+
+- `pyproject.toml`, `requirements.lock` and `requirements-dev.lock` define Python packaging, lint and type checks, and exact dependency versions.
+- `src/guardrails/config.py`, `__main__.py` and `api/` add strict startup settings, the loopback launcher, SQLite startup probe and health route. The remaining package initializers label the adapter, gateway, policy, executor, audit, monitor and evaluation stubs.
+- `Dockerfile`, `compose.yaml` and `.dockerignore` define the loopback-only health container and its build context. `.github/workflows/ci.yml` runs setup, quality checks and the Compose smoke check.
+- `tests/test_config.py` and `tests/test_health.py` cover startup settings and the API surface. `.gitignore` excludes generated Python build files.
+- `README.md` describes local and Compose setup. Architecture, decisions, limitations, progress and model usage document the scaffold boundary and verification status.
+- Rechecked the clean virtual environment, lint, formatting, focused typing, configuration tests and Compose configuration. The locked install remained blocked by PyPI socket access. Missing runtime dependencies blocked the full type and API checks. Docker Engine pipe permissions blocked container verification.
+- Added the missing transitive pin `sniffio==1.3.1` to the shared runtime lock. Verified both lock graphs, `pip check`, all eight tests, full typing and native health in the populated virtual environment. Fresh installation and the Docker build remained blocked in the workspace.
+- Recorded the student's manual Docker results. The in-container health endpoint reported execution disabled, and the probe to `1.1.1.1:443` returned network unreachable.
+- Recorded a passing no-cache Docker build with pinned dependencies and `pip check`, healthy Compose startup with zero published ports, successful teardown and a passing `pip check` in a temporary clean Windows environment. Same-revision GitHub Actions verification remains pending.
+- Recorded Stage 03 local technical approval and rechecked all eight tests, Ruff, full mypy and dependency consistency. The same-revision CI requirement remains open.
+
 ## 2026-12-14 — Stage 02 architecture and security invariants
 
 - Recorded final technical approval of ADR-009 and the architecture contracts. Added verification obligations for mutually exclusive accounting states, retained uncertain charges, audit durability, independent runtime testing and Mermaid rendering.
