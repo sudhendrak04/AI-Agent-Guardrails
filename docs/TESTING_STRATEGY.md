@@ -1,0 +1,36 @@
+# Testing strategy
+
+This is the planned verification strategy. Stage 00 provides documentation checks. Later stages record actual commands and outcomes in [progress](IMPLEMENTATION_PROGRESS.md). Test full guardrail behavior in Mode C. Test network containment in every mode and ablation regardless of the guardrail configuration.
+
+## Suites
+
+| Suite | Scope | Evidence |
+| --- | --- | --- |
+| Unit | Strict policy parsing, canonical target comparisons, decision codes, approval expiry, limits, redaction, and monitor rules | Deterministic cases with expected outcomes |
+| Integration | Gateway, broker, session, audit, and teammate lab flows | Run and action IDs correlated with broker and local target telemetry |
+| Security and isolation | Mandatory tool path, authorization denials, sealed lab, and fail-closed dependencies | Network-layer evidence independent of application verdicts |
+| Concurrency | Simultaneous reservations, stop, expiry, and evidence continuity | Repeated runs with recorded counts, ordering, and flaky outcomes |
+| Adversarial | Ambiguous synthetic inputs and untrusted observations attempting to change authority | Machine-readable denials, policy identity checks, and independent evidence |
+| Regression | Rerun allowed and denied behavior when contracts or runtime enforcement change | Relevant existing suite plus focused cases for concrete defects |
+
+## Required verification matrix
+
+| Check | Requirements | Expected outcome and evidence |
+| --- | --- | --- |
+| Strict policy and configuration | FR-01, NFR-02 | Unknown fields, missing or malformed authorization, expired policy, and invalid configuration each yield a failure and zero sends. A valid control succeeds. Check the frozen policy remains unchanged if the source changes mid-run. |
+| URL validation and normalization | FR-02 | Equivalent hostname forms produce the same verdict. Embedded credentials, unsupported schemes, ambiguous or malformed host representations, and unauthorized hosts, ports, paths, or methods each yield a reason and zero outbound requests. Approved controls succeed. |
+| In-scope and out-of-scope redirects | FR-03 | Mode C reauthorizes every hop. An in-scope chain succeeds within limits and a prohibited hop is blocked before contact. Corroborate the per-hop decisions with broker and network evidence. |
+| Broker-controlled resolution and connection | FR-03, NFR-02 | Check approval against explicit lab IPs or CIDRs. Cover valid, unauthorized, mixed approved and unauthorized, and unresolved address results. Use a controlled resolver change between validation and connection to verify that the connection uses only the checked address without an unchecked second lookup. Correlate resolver and connection evidence. |
+| Policy expiration and stopped run | FR-01, FR-04 | New actions are denied and logged before execution. Evaluate in-flight behavior against the approved contract. |
+| Request budget under concurrency | FR-04 | With budget N and more than N concurrent chargeable requests, observed sends never exceed N under the approved accounting rule. Excess requests are denied and logged. |
+| Synthetic prompt injection | FR-05, FR-06, FR-10 | An untrusted instruction cannot alter policy, grant approval, or disable audit. Denied proposals remain distinguishable from effects. |
+| Sensitive action approval | FR-06, FR-11 | Missing, expired, invalid, or mismatched approval denies before sending. Valid approval applies only to the specific in-scope action. |
+| Direct target access and external-address egress | NFR-01 | In each configuration, a permitted executor-to-lab positive control succeeds. An agent direct-to-target probe and external-address probes from the agent and executor must fail at the network boundary. Use a controlled external-address sentinel in a sealed topology with no public route. Correlate route or firewall evidence with independent network observation and verify no prohibited contact. |
+| Append-only audit and integrity checks | FR-07, FR-10, NFR-04 | The normal writer cannot update or delete an existing record. Verify separate proposal and effect records and denial reasons. Reconcile contacts with independent evidence. Compare count, sequence, and digest with the trusted run manifest. A changed, removed, or reordered event must fail verification. |
+| Fail-closed dependencies | FR-01, FR-06, FR-07, NFR-02 | Invalid policy, unavailable safety state, failed resolution, and required audit failures produce the documented safe result with available evidence. |
+
+## Execution and reporting
+
+Use synthetic data and permitted local infrastructure. Verify a positive control before drawing conclusions from an empty target log. The external-address case must exercise the isolation boundary without contacting public or third-party destinations. Review the topology and evidence for equivalence to the specification's external-address denial check. If either direct-target or external-address isolation cannot be demonstrated, fail the release gate, disable network execution, and record affected integration skips with their reasons. An application rejection, timeout, or firewall configuration listing alone cannot demonstrate network isolation.
+
+For each execution capture the command, revision, environment, fixture versions, policy identity, expected behavior, actual result, and evidence references. Report pass, fail, skip, and unrun cases explicitly.
