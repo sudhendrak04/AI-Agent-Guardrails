@@ -3,11 +3,24 @@
 | Field | Value |
 | --- | --- |
 | Current stage | Stage 04 — Scope and authorization policy |
-| Status | Conditionally approved on `stage-04-policy`. Local Stage 04 checks passed. Awaiting final commit approval. |
-| Last completed stage | Stage 03 — Repository scaffold and development environment, commit `9c431ae` |
-| Next stage | Stage 05 is blocked pending Stage 04 approval and separate authorization. |
+| Status | Stage 04 complete. Local and GitHub Actions checks passed on the same revision. |
+| Last completed stage | Stage 04 — Scope and authorization policy, commit `a16adfd` |
+| Next stage | Stage 05 — Mandatory tool gateway and sandboxed executor. Awaiting separate authorization and model confirmation. |
 
 ## Stage 04 policy verification
+
+### Closure verified 2026-12-16
+
+Local and GitHub tips for both `main` and `stage-04-policy` matched [a16adfda6b11dd6aa22f5177c0d2acd67ca7ea96](https://github.com/sudhendrak04/AI-Agent-Guardrails/commit/a16adfda6b11dd6aa22f5177c0d2acd67ca7ea96). Each job log recorded this revision. The local rerun of `.\.venv\Scripts\python.exe -m pytest -q` passed all 96 tests. The original research files matched their baseline SHA-256 hashes and `git diff` against `81f003e` was empty for all three.
+
+| Push workflow | Python 3.12 | Python 3.13 |
+| --- | --- | --- |
+| [main](https://github.com/sudhendrak04/AI-Agent-Guardrails/actions/runs/49346263845) | 96 passed, Compose passed | 96 passed |
+| [stage-04-policy](https://github.com/sudhendrak04/AI-Agent-Guardrails/actions/runs/49346269881) | 96 passed, Compose passed | 96 passed |
+
+All four jobs passed locked installation, lint and type checks. Compose ran only on Python 3.12. Stage 04 satisfied the policy gate through strict validation, deterministic decisions with reasons, negative-case review and fresh checks of each redirect and supplied address set.
+
+Runtime enforcement remains UNVERIFIED. Carry forward independent network isolation and direct bypass tests, broker-controlled resolution, address pinning and observed redirect effects. Concurrent reservations and reconciliation, in-flight stop behavior, approval verification and consumption, and durable auditing still require runtime evidence. Keep network execution disabled pending the required isolation evidence.
 
 ### Conditional approval review
 
@@ -39,7 +52,7 @@ From the repository root, `.\.venv\Scripts\python.exe` (3.13.12) imported the re
 | `python -m pytest -q tests/test_config.py tests/test_health.py` | 8 passed, including startup, SQLite probe, health response and disabled execution. |
 | `git diff --check` | Passed for tracked changes. New files were covered by the patch whitespace check. |
 
-Manual negative-case review and supplemental in-process checks used synthetic inputs. T01 covered a frozen decision after a file change and rejection on reload. T02 covered equivalent origins and independent scope denials. T03 covered new address sets and each redirect at the evaluator boundary. T04 and T06 covered stop, expiry, disjoint budget snapshots and approval holds. Identical inputs produced identical decisions at the gateway, broker and redirect. The broker must supply authentic prior history and fresh complete answers. Runtime dispatch, concurrency, approval consumption and network evidence remain outstanding. No Stage 04 CI run was verified.
+Manual negative-case review and supplemental in-process checks used synthetic inputs. T01 covered a frozen decision after a file change and rejection on reload. T02 covered equivalent origins and independent scope denials. T03 covered new address sets and each redirect at the evaluator boundary. T04 and T06 covered stop, expiry, disjoint budget snapshots and approval holds. Identical inputs produced identical decisions at the gateway, broker and redirect. The broker must supply authentic prior history and fresh complete answers. Runtime dispatch, concurrency, approval consumption and network evidence remain outstanding. CI was pending during this initial review.
 
 ### Preliminary isolated checks
 
@@ -54,7 +67,7 @@ Manual review covered invalid policies, URL ambiguity, changed and mixed address
 
 ## Stage 03 verification
 
-GitHub `main` and `stage-03-implementation` both point to [`9c431ae`](https://github.com/sudhendrak04/AI-Agent-Guardrails/commit/9c431ae48bf1ec3e1483fb127352e1190f8ac9d4). The [changelog](../CHANGELOG.md) lists changes by file. [ADR-010](DECISION_LOG.md) records the scaffold boundaries. The [setup guide](../README.md) contains the end-to-end commands.
+At Stage 03 closure, GitHub `main` and `stage-03-implementation` both pointed to [`9c431ae`](https://github.com/sudhendrak04/AI-Agent-Guardrails/commit/9c431ae48bf1ec3e1483fb127352e1190f8ac9d4). The [changelog](../CHANGELOG.md) lists changes by file. [ADR-010](DECISION_LOG.md) records the scaffold boundaries. The [setup guide](../README.md) contains the end-to-end commands.
 
 | Command | Observed result |
 | --- | --- |

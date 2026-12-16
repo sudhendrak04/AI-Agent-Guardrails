@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — Stage 04 closure
+
+- Verified matching local and GitHub branch tips at `a16adfd`. All 96 tests passed locally and on Python 3.12 and 3.13 in both [main](https://github.com/sudhendrak04/AI-Agent-Guardrails/actions/runs/49346263845) and [stage-04-policy](https://github.com/sudhendrak04/AI-Agent-Guardrails/actions/runs/49346269881) workflows.
+- Closed the policy component checks. The [progress log](docs/IMPLEMENTATION_PROGRESS.md) retains outstanding runtime verification obligations.
+
 ## 2026-12-14 — Stage 04 integration
 
 - `src/guardrails/policy/schema.py` validates and freezes operator inputs. `urls.py` canonicalizes lab URLs. `engine.py` evaluates each action and hop. `__init__.py` exports the policy interface.
