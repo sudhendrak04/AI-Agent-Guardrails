@@ -2,10 +2,35 @@
 
 | Field | Value |
 | --- | --- |
-| Current stage | Stage 07 — Prompt-injection handling and human approvals |
-| Status | Stage 07 offline implementation approved as an intermediate checkpoint. Stage 05B, Stage 06 and Stage 07 runtime gates remain open. |
+| Current stage | Stage 08 — Audit, monitoring, budgets and kill switch |
+| Status | Stage 08 offline controls provisionally approved. Focused requirements reviewed and final approval pending. Stage 05B, Stage 06, Stage 07 and Stage 08 runtime gates remain open. |
 | Last completed stage | Stage 04 — Scope and authorization policy, commit `a16adfd` |
-| Next stage | Stage 08 awaits review and separate authorization. |
+| Next stage | Stage 09 awaits the required verification and separate authorization. |
+
+## Stage 08 offline verification
+
+### Provisional approval follow-up
+
+Atomic synthetic S/R/U accounting, grant binding and consumption, and a final stop and expiry check now cover an offline reservation through result acknowledgement. The state lock and gateway admission serialization keep simultaneous operations within the budget. Suspending a result acknowledgement permits stop to latch independently. Known-unsent cancellation releases the slot and records a corrected denial. The synthetic accounting tests retain uncertain capacity until reliable reconciliation. Simultaneous attempts to use one approval admitted exactly one operation in the offline ledger. Consumed or uncertain grant IDs cannot authorize another action or hop.
+
+Tests exercised real SQLite rollback after a statement failure and a deferred foreign-key failure at commit. The gateway returned a generic failure, latched stop and denied later proposals. Redaction checks inspected the SQLite records and the error surface. The [decision log](DECISION_LOG.md#adr-015--offline-audited-admission) records the independent manifest assumption. Runtime first-write ordering, per-hop accounting, durable approval consumption, power-loss durability and actual transport cancellation remain unverified.
+
+Final checks passed with `python -m ruff check src tests`, `python -m ruff format --check src tests`, `python -m mypy`, `python -m pytest -q tests/test_stage08.py` (18 passed), `python -m pytest -q` (169 passed, including the 161 prior cases), and `git diff --check`. Formatting and type checks covered 31 files. The three original research documents matched the Stage 00 baseline.
+
+### Initial Stage 08 implementation
+
+Stage 08 uses `stage-08-session-audit` at base `8abef89`. The offline demo runner uses the same policy and approval gateway under structured audit, monotonic time and request admission limits. It records proposals, results, approval decisions, alerts and stop events. Live dispatch stays disabled. See [ADR-015](DECISION_LOG.md#adr-015--offline-audited-admission).
+
+The kill-switch test pauses an in-flight proposal at audit entry, triggers stop on another thread, releases the proposal and checks that both that proposal and the next one are denied and logged. The budget test exercises concurrent proposals and checks that identical retries do not add a second offline charge. Other checks cover timer expiry, an invalid clock, fault injection at proposal, result and stop recording, approval provenance, redaction, monitor replay and recovery of acknowledged SQLite records. This evidence covers offline admission. Actual connects, first writes, S/R/U reconciliation, dispatch-time approval consumption and independent network evidence remain UNVERIFIED.
+
+| Command | Integrated result |
+| --- | --- |
+| `python -m ruff check src tests` and `python -m ruff format --check src tests` | Passed across 30 files. |
+| `python -m mypy --no-incremental --cache-dir .venv/mypy-stage08-integrated` | Passed across 30 files. |
+| `python -m pytest -q tests/test_stage08.py` | 10 passed. |
+| `python -m pytest -q` | 161 passed, including all 151 prior cases. |
+| `python -m guardrails.agent_adapter.demo denied --audit-file <new-file>` | Returned `ORIGIN_NOT_ALLOWED`. Reopening the new SQLite file recovered two proposal/result pairs with sequences 1 through 4. |
+| `git diff --check` and untracked file whitespace scan | Passed. All original source documents matched the Stage 00 baseline. |
 
 ## Stage 07 offline review
 

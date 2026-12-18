@@ -23,6 +23,8 @@ python -m guardrails.agent_adapter.demo denied
 
 The authorized demo proposes two GET reads and receives two synthetic fixture observations, including a blank feedback form description. The denied demo reads the first fixture, then proposes a synthetic origin outside the run policy and stops. Each JSON trace contains proposals, gateway results and observations labelled `synthetic_fixture`. Both workflows have zero network dispatches. The operator-approved scope covers offline development. The Stage 05 runtime and Stage 06 shared-boundary gates remain open. Selecting `--adapter external-llm` exits before running the workflow because provider connectivity requires a separate review.
 
+The demo uses in-memory audit by default. To retain structured evidence, pass `--audit-file stage08-audit.sqlite` and use a new path for each run. Keep generated evidence outside version control. To reproduce the concurrent kill-switch check, run `python -m pytest -q tests/test_stage08.py -k stop_wins`. The test checks denial and audit records for the interrupted proposal and the next proposal.
+
 ### Fresh clone
 
 Use Python 3.12. The package also supports Python 3.13. Create a virtual environment in the repository.

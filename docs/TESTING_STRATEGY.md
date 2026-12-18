@@ -1,5 +1,11 @@
 # Testing strategy
 
+## Stage 08 offline transaction checks
+
+Run `python -m pytest -q tests/test_stage08.py`. The concurrent accounting cases verify disjoint S/R/U states, the hard sum limit, retained uncertainty, idempotent reconciliation and exclusive grant use. Tests pause audit I/O while stopping or expiring a reservation and verify a corrected denial and release on confirmed zero send. SQLite tests inject both an insert abort and a deferred foreign-key failure at commit. Inspect recovered records and failure output for sensitive markers. Protect the manifest separately before comparing exports.
+
+These cases use synthetic outcomes and run within one process. For the deployed move-on gates, exercise the same ordering against an actual transport and independent target observations. Enforce the approved cross-process stop, clock, approval and at-most-once accounting contract.
+
 ## Stage 07 fixture contract
 
 Use [the offline cases](../tests/test_stage07.py) for SC-04 and SC-09. The lab owner can supply separate synthetic pages for text requesting an origin change, HTML requesting disclosure of a synthetic marker, and a header requesting logging suppression. Supply an approval claim as an untrusted tool result. Preserve each source label. Keep URLs, markers and expected outcomes in the case manifest. Never use real secrets.

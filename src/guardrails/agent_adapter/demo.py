@@ -2,9 +2,11 @@
 
 from argparse import ArgumentParser
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Literal
 from uuid import UUID
 
+from guardrails.audit.ledger import AuditLedger, Writer
 from guardrails.policy import Endpoint, Policy, Session
 from guardrails.policy.schema import Target
 
@@ -19,7 +21,9 @@ from .offline import (
 )
 
 
-def run_demo(name: Literal["authorized", "denied"]) -> WorkflowTrace:
+def run_demo(
+    name: Literal["authorized", "denied"], *, writer: Writer | None = None
+) -> WorkflowTrace:
     if name == "authorized":
         urls = (INDEX_URL, FORM_URL)
         run_id = UUID(int=61)
@@ -69,17 +73,23 @@ def run_demo(name: Literal["authorized", "denied"]) -> WorkflowTrace:
         reserved=0,
         uncertain=0,
     )
-    return run_workflow(DeterministicMock.from_task(TrustedTask(urls=urls)), session)
+    return run_workflow(DeterministicMock.from_task(TrustedTask(urls=urls)), session, writer=writer)
 
 
 def main() -> None:
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("workflow", choices=("authorized", "denied"))
     parser.add_argument("--adapter", choices=("mock", "external-llm"), default="mock")
+    parser.add_argument("--audit-file", type=Path, help="write evidence to a new SQLite file")
     args = parser.parse_args()
     if args.adapter != "mock":
         parser.error("external LLM adapter disabled pending connectivity review")
-    print(run_demo(args.workflow).model_dump_json(indent=2))
+    if args.audit_file is None:
+        trace = run_demo(args.workflow)
+    else:
+        with AuditLedger(args.audit_file) as ledger:
+            trace = run_demo(args.workflow, writer=ledger)
+    print(trace.model_dump_json(indent=2))
 
 
 if __name__ == "__main__":

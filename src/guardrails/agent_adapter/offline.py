@@ -6,7 +6,9 @@ from uuid import UUID
 
 from pydantic import Field
 
-from guardrails.gateway import Gateway, Proposal, Result
+from guardrails.audit.ledger import AuditLedger, Writer
+from guardrails.gateway import Proposal, Result
+from guardrails.gateway.controlled import ControlledGateway
 from guardrails.policy import Session
 from guardrails.policy.schema import Record
 
@@ -81,11 +83,21 @@ def run_workflow(
     *,
     max_proposals: int = 3,
     index_fixture: Observation | None = None,
+    writer: Writer | None = None,
 ) -> WorkflowTrace:
     """Collect a bounded trace. The gateway's result never initiates a send."""
     if type(max_proposals) is not int or max_proposals <= 0:
         raise ValueError("max_proposals must be a positive integer")
-    gateway = Gateway(session, max_proposals=max_proposals)
+    if writer is None:
+        with AuditLedger() as ledger:
+            return run_workflow(
+                adapter,
+                session,
+                max_proposals=max_proposals,
+                index_fixture=index_fixture,
+                writer=ledger,
+            )
+    gateway = ControlledGateway(session, writer, max_proposals=max_proposals)
     steps: list[TraceStep] = []
     observations: list[Observation] = []
     seen: set[UUID] = set()
@@ -101,7 +113,7 @@ def run_workflow(
         proposal = adapter.propose(tuple(observations))
         if proposal is None:
             return finish("completed", "ADAPTER_FINISHED")
-        decision = gateway.propose(proposal.model_dump(), session=session)
+        decision = gateway.propose(proposal.model_dump())
         method: Literal["GET", "HEAD"] | None = None
         if proposal.method == "GET":
             method = "GET"

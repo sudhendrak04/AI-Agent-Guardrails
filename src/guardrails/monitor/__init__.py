@@ -1,1 +1,1 @@
-"""Stage 03 stub for monitoring and stop signals."""
+"""Deterministic alerts over offline admission evidence."""

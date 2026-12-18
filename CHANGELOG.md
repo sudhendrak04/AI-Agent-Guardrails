@@ -1,5 +1,13 @@
 # Changelog
 
+## Stage 08 offline audit and session controls
+
+- Added controlled offline reservation and reconciliation, single-use approval accounting, stop and expiry checks during result persistence, and real SQLite transaction rollback tests.
+
+- Added sequenced audit events, optional SQLite persistence and manifest verification for offline runs.
+- Added redacted target references, deterministic alerts, hard offline limits and an irreversible stop at the gateway.
+- Tested logging failures, audit replay, concurrent budget enforcement and stop during a pending action. Live dispatch remains disabled.
+
 ## Stage 07 approved offline checkpoint
 
 - Recorded conditional approval of the 60-second offline review ceiling in ADR-014. Strengthened existing checks for post-grant policy changes, replay, run and operation binding, and shorter policy and session deadlines. Stage 05, 06 and 07 runtime gates remain open.
