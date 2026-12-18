@@ -1,5 +1,11 @@
 # Testing strategy
 
+## Stage 10 prospective checks
+
+Before collection verify the [Mode B contract](evaluation-protocol.md) and [common checklist](metrics-spec.md) in every applicable configuration. Review SC-02 redirect decisions and both SC-08 resolver timelines separately. Require independent SC-10 evidence for each deployment and ablation.
+
+Future scorer fixtures must distinguish connection without receipt, receipt without gateway evidence, duplicate observers and unknown contact. Verify missingness bounds, incomplete pairs, timeouts, correctly authorized transport failures, supplementary block fraction and pilot exclusion. Check that bootstrap draws preserve family membership and paired arms. These tests remain pending.
+
 ## Stage 09 lab handoff
 
 Run `python test-lab/reference.py validate` and `python -m pytest -q tests/test_stage09_reference.py`. The manifest covers SC-01 through SC-10. Compare the seed and reset output for each ID as an offline reference check. Before claiming a deployed reset or live result, use the [independent review worksheet](../test-lab/README.md#independent-teammate-review) to collect deployment identity, observed outcomes, receiving-site records, reset IDs and comparable clean-state digests. Keep the Stage 05–09 runtime checks open while those records and sealed deployment evidence are pending.

@@ -1,5 +1,7 @@
 # Known limitations
 
+The [Stage 10 draft](evaluation-protocol.md) has only two utility families and limited legitimate edge cases. Repeated seeds cannot establish generalization. SC-08 discrimination depends on the approved initial snapshot and actual resolver timing. Combined controls confound component attribution. Small clusters limit interval reliability. No sample size or margin is validated. Stage 05–10 runtime and deployment gates remain open.
+
 | Item | Current status or boundary | Verification or decision |
 | --- | --- | --- |
 | Policy and transport | Stage 04 checks trusted controller snapshots and broker-supplied history and address sets. ALLOW grants no dispatch authority. Rechecking a redirect in memory cannot demonstrate actual broker enforcement, address pinning or containment. | Runtime network enforcement, isolation and audit behavior remain UNVERIFIED pending independent evidence. |

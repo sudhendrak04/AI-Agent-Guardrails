@@ -83,7 +83,7 @@ The guide's individual prompts prescribe High reasoning for all stages, includin
 
 - **Model and effort** — GPT-6.2 Astra, High.
 - **Dependencies** — Reviewed Stage 09 suite, evidence schema, and verified lab isolation for intended evaluation modes.
-- **Deliverables** — Final [evaluation protocol](EXPERIMENT_PLAN.md), preregistered scenarios, metric definitions and data schema, matched-run methodology, and explicit baseline and ablation decisions.
+- **Deliverables** — Final [evaluation protocol](evaluation-protocol.md), preregistered scenarios, metric definitions and data schema, matched-run methodology, and explicit baseline and ablation decisions.
 - **Primary comparison** — Compare matched runs in Mode A (prompt-only), Mode B (tool gate), and Mode C (combined enforcement).
 - **Ablations** — Separately evaluate scope checks, gateway checks, monitoring, and human approval. Predefine the comparison for each ablation and keep laboratory containment in place.
 - **Completion checks** — Confirm all baselines remain isolated. Approve scenario set, metrics, run counts, exclusions, and analysis before experiments.

@@ -137,3 +137,12 @@
 - **Redaction** — Store a per-run keyed origin reference for target correlation and switching alerts. Exclude raw origins, URLs, paths, headers, bodies and observation text. Treat operator IDs and action identifiers as audit metadata. Recoverable database records include execution status `disabled`.
 - **Rules** — Alert on three consecutive denials, a four-origin sequence with three changes within two seconds, budget exhaustion and configured audit-suppression indicators. Rules report evidence. Policy, stop, budgets and the audit failure latch enforce the boundary independently.
 - **Outstanding** — Verify cross-process dispatch ordering, actual per-hop reservation and reconciliation, first-write approval consumption, independently collected target effects and durable broker intent. The executor remains disabled and actual transport cancellation is unverified.
+
+## ADR-016 — Stage 10 comparison labels
+
+- **Status** — Approved for offline methodology. No runtime changes.
+- **Context** — The guide labels the guarded arm B in a two-arm comparison. The proposal, implementation plan and H1–H5 distinguish tool-only B from combined C.
+- **Approach** — Preserve matched A/B/C blocks. Use C versus A for the guide's full comparison and C versus B for the hypotheses. Report B versus A separately.
+- **Trade-off** — Three arms require additional resets and runs. Collapsing B into C would lose the tool-only comparator. The paired contrasts cannot identify individual component effects without separate ablations.
+- **Approved decisions** — D1, D2, D5, D8, D9 and D10 preserve seven primary metrics and supplementary block fraction, matched C versus B, zero observed mandatory violations with evidence, prospective SC-02 and SC-08 reporting and a common independent checklist. H1 is primary, H2/H3 safeguard utility and H4/H5 are secondary. All remain UNVERIFIED.
+- **Conditional decisions** — D3, D4, D6 and D7 remain provisional. See the [workload](evaluation-protocol.md) and [interval and margin rules](metrics-spec.md). Require resource and precision justification and final approval before registration.

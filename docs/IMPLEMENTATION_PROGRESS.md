@@ -2,10 +2,16 @@
 
 | Field | Value |
 | --- | --- |
-| Current stage | Stage 09 — Controlled website test suite |
-| Status | Stage 09 offline manifest provisionally approved. Final checkpoint approval pending. Deployment, live resets and independent verification remain open. Stage 05–08 runtime gates remain open. |
+| Current stage | Stage 10 — Evaluation protocol and research validity |
+| Status | Offline design only. Stage 09 handoff checkpoint committed in `01bdbfb`. Stage 05–08 runtime gates, Stage 09 deployment and independent live resets, and Stage 10 approval and isolation gates remain open. |
 | Last completed stage | Stage 04 — Scope and authorization policy, commit `a16adfd` |
-| Next stage | Stage 10 awaits the required lab evidence and separate authorization. |
+| Next stage | Stage 11 blocked pending approved protocol, runtime evidence and separate authorization. |
+
+## Stage 10 protocol review
+
+Branch `stage-10-implementation` at base `01bdbfb`. The [draft](evaluation-protocol.md) retains A/B/C, registers candidate variants for all ten scenarios and specifies paired analysis. No live work or experimental measurements. The student approved D1, D2, D5 and D8–D10. D3, D4, D6 and D7 remain provisional. The draft separates connections from HTTP receipts, retains unknowns and defines common evidence and prospective SC-02 and SC-08 contrasts. Final checkpoint approval, Mode B preflight, registration and collection remain pending. Require independent containment checks for every arm and ablation before collection.
+
+Offline checks with the project virtual environment included `python test-lab/reference.py validate` (10 proposed scenarios) and `python -m pytest -q` (174 passed). These checks cover existing software and the reference manifest. The proposed scorer remains unimplemented. Python 3.13.12 checkpoint rerun passed `python -m pip check`, `python -m ruff check src tests test-lab`, `python -m ruff format --check src tests test-lab` (33 files), `python -m mypy` (32 files), `python -m mypy src tests test-lab/reference.py` (33 files), manifest validation and all 174 tests. All hypotheses remain UNVERIFIED.
 
 ## Stage 09 lab integration preparation
 

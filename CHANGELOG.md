@@ -1,5 +1,10 @@
 # Changelog
 
+## Stage 10 evaluation design draft
+
+- Recorded approved metric roles, common independent evidence, distinct connection and HTTP outcomes, prospective comparisons and provisional workload, bootstrap and margin decisions. No data collected.
+- Proposed matched A/B/C comparisons, four separate ablations, a scenario register, evidence schema and scoring rules. Collection remains blocked pending approval and independent laboratory verification.
+
 ## Stage 09 offline lab handoff checkpoint
 
 - Added a proposed ten-scenario manifest, deterministic reference seed and reset commands, and manifest validation tests.
