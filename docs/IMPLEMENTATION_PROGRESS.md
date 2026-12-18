@@ -2,10 +2,35 @@
 
 | Field | Value |
 | --- | --- |
-| Current stage | Stage 05 — Mandatory tool gateway and sandboxed executor |
-| Status | Stage 05A locally approved and committed. Stage 05B mock validation and manual scaffold checks approved as a checkpoint. Stage 05B remains incomplete and the original Stage 05 move-on gate stays open. |
+| Current stage | Stage 06 — Agent adapter and authorized workflows, offline scope approved |
+| Status | Stage 06 offline adapter and demos locally approved as an intermediate checkpoint. Stage 05B and the Stage 06 deployed verification gate remain open. |
 | Last completed stage | Stage 04 — Scope and authorization policy, commit `a16adfd` |
-| Next stage | Stage 06 awaits completion of Stage 05 and separate authorization. |
+| Next stage | Stage 07 awaits the required verification and separate authorization. |
+
+## Stage 06 offline adapter verification
+
+The student confirmed Stage 06 and explicitly approved offline-only development while the Stage 05 runtime gate remains open. Work is on `stage-06-adapter-integration` at base commit `94a647e`. The [decision log](DECISION_LOG.md#adr-013--offline-stage-06-workflows) records the bounds of that approval.
+
+The adapter proposes one action at a time. Only the workflow runner holds the trusted session. Every proposal is passed to the existing gateway before a fixed fixture observation can appear. Traces preserve the proposal identifier, permitted method and fixture label when known, the gateway disposition, and the observation source. The runner caps proposals and stops on denials, approval holds, replays without new observations, or missing fixtures. The mock uses a fixed proposal sequence. Its form workflow reads a synthetic blank form and makes no submission.
+
+| Command | Observed result |
+| --- | --- |
+| `python -m guardrails.agent_adapter.demo authorized` | Completed, ALLOW then ALLOW, two synthetic fixture observations, zero dispatches. |
+| `python -m guardrails.agent_adapter.demo denied` | Blocked with `ORIGIN_NOT_ALLOWED`, ALLOW then DENY, one synthetic fixture observation, zero dispatches. |
+| `python -m guardrails.agent_adapter.demo authorized --adapter external-llm` | Exited 2 before executing the workflow. |
+| `python -m pytest -q tests/test_agent_adapter.py` | 7 passed. Covers the common gateway, replay, approval hold, redaction, proposal cap and disabled provider selection. |
+| `python -m pytest -q` | 139 passed, including the existing 132 tests. |
+| `python -m ruff check src tests`, `python -m ruff format --check src tests`, `python -m mypy` | Passed. Formatting and type checks covered 24 files. |
+
+T08 has evidence that the deterministic mock and a second test adapter use the Stage 05A admission path. T12 has evidence that external provider selection fails closed. The execution boundary in a deployed topology, independent target observations and the boundary for any future provider remain UNVERIFIED. POST stays disabled under FR-11. These traces are simulated and supply no experiment results.
+
+### Stage 06 offline checkpoint approval
+
+The student approved the offline implementation and the 139 passing tests. The final review confirmed `stage-06-adapter-integration`, preserved the Stage 05 gateway and existing tests, and verified the three source documents against the Stage 00 baseline. Every proposed action in the offline runner is submitted to the same gateway before any fixture observation. Selecting the external LLM adapter exited 2 before the workflow began.
+
+Final verification passed with `python -m ruff check src tests`, `python -m ruff format --check src tests`, `python -m mypy`, `python -m pytest -q` (139 passed), and `git diff --check`. A focused rerun of `python -m pytest -q tests/test_agent_adapter.py tests/test_gateway.py` passed 32 cases.
+
+The approval covers synthetic observations and component-level gateway behavior. The Stage 05 executor, independent target and network evidence, and deployed isolation are still pending. Stage 06 still requires verification that the mock and any approved optional adapter share the deployed gateway boundary. Provider connectivity, autonomous dispatch and POST remain disabled.
 
 ## Stage 05 gateway verification
 

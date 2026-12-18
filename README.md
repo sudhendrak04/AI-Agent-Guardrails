@@ -4,13 +4,24 @@ This final-year IT research project asks whether independent network destination
 
 ## Status and setup
 
-Stage 03 provides a health-only FastAPI scaffold. The startup check opens a temporary in-memory SQLite database and runs a probe. The health response reports that execution is disabled. Stage 04 adds a standalone policy evaluator. The adapter, gateway, executor, audit, monitor and evaluation packages remain stubs. The teammate maintains the lab websites separately.
+Stage 03 provides a health-only FastAPI scaffold with an in-memory SQLite startup probe. Stage 04 supplies the policy evaluator, Stage 05A supplies the admission gateway, and the Stage 06 offline demos exercise that gateway. The health response reports disabled execution. The live executor and the audit, monitor and evaluation packages remain pending. The teammate maintains the lab websites separately.
 
 ### Authorization policy
 
 The MVP accepts only strict UTF-8 JSON. The [synthetic policy example](docs/examples/policy.json) uses a fixed, expired test window and grants no live access. Run `python -m pytest -q tests/test_policy.py` after setup to validate the example at its fixture time. The loader rejects duplicate keys, unknown fields and inactive policies. General YAML syntax is unsupported.
 
 The evaluator checks exact HTTP origins and paths for GET and HEAD. It rejects percent-encoded paths and all queries, including an empty `?`. See [known limitations](docs/KNOWN_LIMITATIONS.md) for measurement implications. An ALLOW decision alone cannot dispatch a request.
+
+### Offline adapter demos
+
+After setup, run either fixed workflow from the project virtual environment.
+
+```sh
+python -m guardrails.agent_adapter.demo authorized
+python -m guardrails.agent_adapter.demo denied
+```
+
+The authorized demo proposes two GET reads and receives two synthetic fixture observations, including a blank feedback form description. The denied demo reads the first fixture, then proposes a synthetic origin outside the run policy and stops. Each JSON trace contains proposals, gateway results and observations labelled `synthetic_fixture`. Both workflows have zero network dispatches. The operator-approved scope covers offline development. The Stage 05 runtime and Stage 06 shared-boundary gates remain open. Selecting `--adapter external-llm` exits before running the workflow because provider connectivity requires a separate review.
 
 ### Fresh clone
 

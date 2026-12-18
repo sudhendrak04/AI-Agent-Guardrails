@@ -13,7 +13,8 @@
 | Prompt injection | Enforcement can restrict modeled effects. Agent behavior and immunity to injection remain unverified. | Stage 07 verifies the scoped authority boundaries. |
 | Audit assurance | Append-only records and correlation are planned. Tamper resistance and behavior during a logging failure need validation. | Stages 02, 08, and 12. |
 | Stop, budgets, and protocols | Every sent redirect hop counts. In-flight cancellation, reservation reconciliation and HTTPS remain open. POST stays disabled pending separate approval. Browser, shell, and multi-agent coverage are outside MVP scope. | [Contract decision](DECISION_LOG.md), Stages 02, 05, and 08. |
-| External model connectivity | Optional provider access is deferred. Any approved design must preserve isolation and data restrictions. | Stages 02 and 06. |
+| Offline adapter | The Stage 06 offline checkpoint is approved. The proposal-only mock uses fixed fixture observations and the shared admission gateway with dispatch disabled. | Deployed gateway parity, process isolation, independently observed target effects and live agent behavior remain UNVERIFIED. |
+| External model connectivity | Optional provider access is deferred. The offline demo rejects external adapter selection before invoking the workflow. | A reviewed connectivity design and tests of the same gateway boundary are still required before enabling any provider. |
 | Lab dependency | The teammate's environment, reset ownership, and independent evidence access are pending. | Stage 09 integration and ground-truth review. |
 | Research results and novelty | No measurements have been recorded. Novelty, effectiveness, and acceptable overhead are **UNVERIFIED**. | Stages 10–12 and targeted primary-source comparison. |
 

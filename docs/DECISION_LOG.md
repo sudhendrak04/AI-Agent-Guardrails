@@ -109,3 +109,10 @@
 - **Context** — Gateway admission and policy integration passed local tests. The sandbox lacks Docker Engine access and the implementation lacks a deployed executor and independent target evidence.
 - **Decision** — Track gateway admission as locally approved Stage 05A. Track contained runtime validation and independent evidence as incomplete Stage 05B. Retain all original Stage 05 acceptance criteria and ownership.
 - **Evidence** — Use the [Stage 05B validation plan](STAGE_05B_VALIDATION_PLAN.md) to correlate predefined benign GET and HEAD cases with independent target and network observations. Preserve the same sealed lab in every mode. Keep autonomous dispatch and POST disabled.
+
+## ADR-013 — Offline Stage 06 workflows
+
+- **Status** — The student approved offline development while Stage 05 remains open.
+- **Decision** — Use a proposal-only adapter and a runner that routes through the Stage 05A gateway. Supply only fixed synthetic fixture observations after admission. Exclude raw unknown targets from traces. Keep form submission, live dispatch and external model connectivity disabled.
+- **Trade-off** — The mock demonstrates the decision path and repeatability. Gateway action IDs vary per execution and are retained for correlation. Synthetic observations do not establish measured effects or deployed isolation.
+- **Open verification** — Stage 05 retains its original gate. Stage 06 still requires evidence at the deployed gateway boundary and a separately reviewed design before any optional external provider is enabled.

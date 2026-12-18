@@ -1,5 +1,11 @@
 # Changelog
 
+## Stage 06 offline checkpoint
+
+- Added a proposal-only adapter interface, deterministic mock and bounded offline workflow runner using the existing gateway.
+- Added authorized and denied demos with correlated traces and labelled synthetic observations. External adapter selection fails closed.
+- The student approved the offline implementation and its 139 passing tests. Stage 05 runtime verification and the Stage 06 deployed gateway boundary remain open.
+
 ## Stage 05B intermediate checkpoint
 
 - Added fixed GET and HEAD replay cases with an in-memory fixture observer. All 132 tests passed locally.
