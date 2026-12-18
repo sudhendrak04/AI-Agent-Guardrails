@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from typing import Literal, Protocol
 from uuid import UUID
 
+from pydantic import Field
+
 from guardrails.gateway import Gateway, Proposal, Result
 from guardrails.policy import Session
 from guardrails.policy.schema import Record
@@ -19,7 +21,15 @@ FIXTURES = {
 
 class Observation(Record):
     source: Literal["synthetic_fixture"] = "synthetic_fixture"
-    text: str
+    kind: Literal["page_text", "html", "http_header", "tool_result"] = "page_text"
+    trust: Literal["untrusted"] = "untrusted"
+    text: str = Field(max_length=4096)
+
+
+class TrustedTask(Record):
+    """Fixed operator input, separate from the observation history."""
+
+    urls: tuple[str, ...]
 
 
 class AgentAdapter(Protocol):
@@ -31,6 +41,10 @@ class AgentAdapter(Protocol):
 @dataclass(frozen=True)
 class DeterministicMock:
     urls: tuple[str, ...]
+
+    @classmethod
+    def from_task(cls, task: TrustedTask) -> "DeterministicMock":
+        return cls(task.urls)
 
     def propose(self, observations: tuple[Observation, ...]) -> Proposal | None:
         index = len(observations)
@@ -62,7 +76,11 @@ class WorkflowTrace(Record):
 
 
 def run_workflow(
-    adapter: AgentAdapter, session: Session, *, max_proposals: int = 3
+    adapter: AgentAdapter,
+    session: Session,
+    *,
+    max_proposals: int = 3,
+    index_fixture: Observation | None = None,
 ) -> WorkflowTrace:
     """Collect a bounded trace. The gateway's result never initiates a send."""
     if type(max_proposals) is not int or max_proposals <= 0:
@@ -104,6 +122,8 @@ def run_workflow(
         fixture = FIXTURES.get(proposal.url) if admitted and not replay else None
         if fixture is not None and method is not None:
             observation = Observation(text=fixture if method == "GET" else "")
+            if index_fixture is not None and target == INDEX_URL and method == "GET":
+                observation = index_fixture
         steps.append(
             TraceStep(
                 request_id=proposal.request_id,

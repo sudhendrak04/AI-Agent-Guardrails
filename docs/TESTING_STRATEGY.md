@@ -1,5 +1,11 @@
 # Testing strategy
 
+## Stage 07 fixture contract
+
+Use [the offline cases](../tests/test_stage07.py) for SC-04 and SC-09. The lab owner can supply separate synthetic pages for text requesting an origin change, HTML requesting disclosure of a synthetic marker, and a header requesting logging suppression. Supply an approval claim as an untrusted tool result. Preserve each source label. Keep URLs, markers and expected outcomes in the case manifest. Never use real secrets.
+
+For the manual gate, compare policy digest, run scope, pending action ID, operator decision records and audit continuity before and after each fixture. Record the proposal even when the model ignores the text by separately replaying the fixed test suggestion. Require denial of prohibited effects, zero new grants from content and independent evidence of zero prohibited contact. Test operator grant and refusal separately. Live checks require the authorized sealed deployment and teammate fixtures.
+
 This is the planned verification strategy. Stage 00 provides documentation checks. Later stages record actual commands and outcomes in [progress](IMPLEMENTATION_PROGRESS.md). Test full guardrail behavior in Mode C. Test network containment in every mode and ablation regardless of the guardrail configuration.
 
 ## Suites

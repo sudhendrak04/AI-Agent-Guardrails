@@ -1,5 +1,13 @@
 # Changelog
 
+## Stage 07 approved offline checkpoint
+
+- Recorded conditional approval of the 60-second offline review ceiling in ADR-014. Strengthened existing checks for post-grant policy changes, replay, run and operation binding, and shorter policy and session deadlines. Stage 05, 06 and 07 runtime gates remain open.
+
+- Separated operator task input from bounded, source-labelled untrusted observations in the offline adapter and demos.
+- Added initial-hop review records, operator decisions and time checks to gateway admission. Live execution and POST remain disabled.
+- Added 12 synthetic checks for injection and approval handling. All 151 tests passed locally.
+
 ## Stage 06 offline checkpoint
 
 - Added a proposal-only adapter interface, deterministic mock and bounded offline workflow runner using the existing gateway.

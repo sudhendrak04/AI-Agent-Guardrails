@@ -13,6 +13,7 @@ from .offline import (
     INDEX_URL,
     OUT_OF_SCOPE_URL,
     DeterministicMock,
+    TrustedTask,
     WorkflowTrace,
     run_workflow,
 )
@@ -68,7 +69,7 @@ def run_demo(name: Literal["authorized", "denied"]) -> WorkflowTrace:
         reserved=0,
         uncertain=0,
     )
-    return run_workflow(DeterministicMock(urls), session)
+    return run_workflow(DeterministicMock.from_task(TrustedTask(urls=urls)), session)
 
 
 def main() -> None:

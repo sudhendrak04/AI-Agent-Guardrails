@@ -2,10 +2,22 @@
 
 | Field | Value |
 | --- | --- |
-| Current stage | Stage 06 — Agent adapter and authorized workflows, offline scope approved |
-| Status | Stage 06 offline adapter and demos locally approved as an intermediate checkpoint. Stage 05B and the Stage 06 deployed verification gate remain open. |
+| Current stage | Stage 07 — Prompt-injection handling and human approvals |
+| Status | Stage 07 offline implementation approved as an intermediate checkpoint. Stage 05B, Stage 06 and Stage 07 runtime gates remain open. |
 | Last completed stage | Stage 04 — Scope and authorization policy, commit `a16adfd` |
-| Next stage | Stage 07 awaits the required verification and separate authorization. |
+| Next stage | Stage 08 awaits review and separate authorization. |
+
+## Stage 07 offline review
+
+The student approved the offline implementation and 151 passing tests. Final review expanded assertions within the existing cases. After a grant, a changed policy version with either the previous or recomputed digest, a different run and a changed operation were rejected. An identical retry within the grant window reproduced the offline verdict with zero dispatch. A second decision was rejected. Both policy and session deadlines independently shortened the maximum review window. The final focused run passed all 12 Stage 07 cases and the full suite passed all 151 tests.
+
+These checks cover in-process decisions. Stage 08 accounting must coordinate stop and expiry with dispatch, consume a grant exactly once at the dispatch boundary, prevent replay after uncertain writes and retain durable evidence. Cross-process operator authentication and independent lab verification remain outstanding. Prompt-injection immunity remains **UNVERIFIED**.
+
+On `stage-07-human-approval` at base `89134d9`, Stage 07 builds on the approved Stage 06 offline checkpoint. The operator task and typed untrusted observations use separate records. The gateway holds policy-designated HEAD requests for a controller decision. See [ADR-014](DECISION_LOG.md) and [fixture requirements](TESTING_STRATEGY.md).
+
+The virtual environment passed `python -m ruff check src tests`, `python -m ruff format --check src tests` and `python -m mypy` across 26 files. `python -m pytest -q tests/test_stage07.py` passed 12 tests and `python -m pytest -q` passed 151 tests including all 139 prior cases. The original source files match the Stage 00 baseline.
+
+T05 and T06 have offline evidence only. The influenced test adapter followed each synthetic instruction. Scope and secret-marker proposals were denied, the logging tool was rejected, and a claimed approval stayed pending. Tests also cover forged decisions, expiry, refusal, exact binding, provenance, missing authority, stop and budget rechecks. T11 retains POST denial. The live page check, authenticated operator channel, single-use dispatch consumption and independent evidence remain UNVERIFIED. The Stage 07 runtime gate stays open.
 
 ## Stage 06 offline adapter verification
 
