@@ -2,10 +2,48 @@
 
 | Field | Value |
 | --- | --- |
-| Current stage | Stage 04 — Scope and authorization policy |
-| Status | Stage 04 complete. Local and GitHub Actions checks passed on the same revision. |
+| Current stage | Stage 05 — Mandatory tool gateway and sandboxed executor |
+| Status | Stage 05A locally approved on `stage-05-tool-gateway`. Stage 05B incomplete. Original Stage 05 move-on gate open. |
 | Last completed stage | Stage 04 — Scope and authorization policy, commit `a16adfd` |
-| Next stage | Stage 05 — Mandatory tool gateway and sandboxed executor. Awaiting separate authorization and model confirmation. |
+| Next stage | Stage 06 awaits completion of Stage 05 and separate authorization. |
+
+## Stage 05 gateway verification
+
+| Internal milestone | Status |
+| --- | --- |
+| Stage 05A — Gateway admission and policy integration | Locally approved by the student. Reviewed gateway and 121 passing tests. Autonomous dispatch remains disabled. |
+| Stage 05B — Contained runtime validation and independent evidence | Incomplete. See the [defensive validation plan](STAGE_05B_VALIDATION_PLAN.md) for fixtures, evidence, manual infrastructure checks and acceptance conditions. |
+
+The admission component applies the Stage 04 evaluator to strict proposals and a controller-supplied run snapshot. The run ID, policy digest, start time and lab mapping stay bound to the gateway instance. Results expose identifiers, disposition and policy metadata. Raw URLs, headers and payloads are omitted. A policy ALLOW returns `DISPATCH_DISABLED`. The process-local replay cache is bounded and supplies no durable audit acknowledgement. POST remains disabled under FR-11.
+
+| Check | Result |
+| --- | --- |
+| `python -m pytest -q` | 121 passed, including the 96 existing tests. |
+| `python -m pytest -q tests/test_gateway.py` | 25 passed. Cases cover intake, denial, approval hold, metadata, replay, concurrent duplicates, stop, expiry and budget snapshots. No DNS, socket or subprocess calls reached the instrumented entry points. |
+| `python -m ruff check src tests` and `python -m ruff format --check src tests` | Passed after formatting the new test file. |
+| `python -m mypy --no-incremental --cache-dir .venv/mypy-stage05` | Passed for all 20 source and test files. |
+| `docker compose config` | Passed with a warning for unreadable Docker client configuration. Resolved scaffold config declares `network_mode: none`, no published ports, a read-only root file system and all capabilities dropped. |
+| `docker version --format '{{.Server.Version}}'` | Docker Engine connection failed with permission denied at `npipe:////./pipe/docker_engine`. |
+
+T02, T04, T06 and T11 have admission-level evidence. T03 still lacks broker and target-side evidence, and T08 and T13 still lack a deployed adapter and independent network checks. The scaffold has no live agent transport. The sandboxed HTTP executor, response handling, real dispatch limits, audit durability and deployed isolation have no Stage 05 runtime evidence. The manual move-on gate remains open.
+
+### Defensive scope review, 2026-12-18
+
+Reviewed the [original stage guide](Codex_Stage_by_Stage_Implementation_Guide_Updated.md), [Stage 02 contracts](INTERFACE_CONTRACTS.md) and [acceptance criteria](acceptance-criteria.md). The existing gateway code and tests were preserved on `stage-05-tool-gateway`. From the repository root, the virtual environment ran `python -m pytest -q tests/test_gateway.py tests/test_policy.py` with 113 passes and `python -m pytest -q` with 121 passes. `docker compose config --quiet` exited 0 with a Docker client configuration warning. `docker version --format '{{.Server.Version}}'` exited 1 with access denied at the Docker Engine named pipe. No manual network isolation test or target-side trial ran.
+
+| Check | Finding |
+| --- | --- |
+| Proposal and run binding, T01 and T02 | Strict intake rejects caller-supplied run IDs, approvals, addresses and transport options. The gateway binds the action to the trusted run and checks the policy digest, lab mapping and start time. The Stage 04 evaluator checks scope, stop, expiry and budget from the supplied snapshot. Authentication and freshness of snapshots across a process boundary remain unverified. |
+| Denial and approval, T02 and T06 | DENY returns denied and REQUIRE_APPROVAL returns pending. ALLOW returns `DISPATCH_DISABLED`. The denial and pending cases produced zero calls to the instrumented DNS, socket and subprocess entry points. The approval hold also denied on recheck with a stopped, expired or exhausted snapshot. |
+| Disabled POST, T11 | The synthetic POST proposal was denied with `METHOD_NOT_ALLOWED`. FR-11 still requires separate approval for any future extension. |
+| Replay, session and evidence, T04, T07 and T16 | Same-payload replays return the cached terminal result. Changed payloads under the same request ID are denied. Concurrent duplicate proposals reuse one action ID in process. A cached result is historical. Any future transport must obtain fresh per-hop authorization. Results omit raw URLs and credentials. The cache supplies no durable acknowledgement, atomic send reservation or response-redaction evidence. |
+| Broker and network boundary, T03, T08, T13 and T14 | Open. The executor is a stub. There is no deployed, authenticated gateway-to-broker path, independent target or connection record, network isolation probe, or runtime enforcement of request duration, response size and concurrency. The health scaffold's Compose configuration alone cannot establish these properties. |
+
+**Proposed deterministic lab test.** Use an operator-selected list of fixed benign GET and HEAD cases against explicitly authorized synthetic services. Keep all modes in a sealed topology with no public or third-party route. Give the harness and any adapter no direct route to targets. Exercise the gateway path with an authorized GET and an authorized HEAD as positive controls. Use separate fixed cases for a denied path, an approval-held HEAD, a valid in-scope redirect and a redirect to a synthetic listener outside the run's scope but inside the authorized lab. Keep POST disabled. Check that only the expected initial hop appears for a denied redirect. Correlate gateway case and run identifiers with independent target access logs and connection observations. Bracket negative trials with observable controls and preserve route or firewall evidence from the actual process boundaries. Test direct access and blocked egress using only designated synthetic sentinels. Missing telemetry leaves the result unverified. Empty target logs alone cannot establish zero connection attempts.
+
+**Stage ownership.** Stage 05 still owns the isolated executor, bounded GET and HEAD transport, independent destination and redirect enforcement, and the manual no-contact and isolation gates. Stage 06 owns adapter integration and shared gateway evidence. Stage 07 owns approval authentication, binding, expiry and consumption. Stage 08 owns authoritative session state, atomic dispatch budgets, stop ordering and durable audit acknowledgement. Stage 09 owns teammate fixture integration, ground truth and resets. The Stage 02 contract requires these protections before a full Mode C run. A fixed lab harness can produce independent evidence for the cases and topology it exercises. Agent behavior, generalized isolation and experimental effects need separate evidence.
+
+**Milestone decision.** The student approved Stage 05A as an internal tracking milestone. Stage 05B and the original Stage 05 closure gate remain open. The original acceptance criteria stay assigned to the approved roadmap.
 
 ## Stage 04 policy verification
 

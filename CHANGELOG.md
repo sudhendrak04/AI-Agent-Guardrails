@@ -1,5 +1,15 @@
 # Changelog
 
+## Stage 05A local approval
+
+- Recorded the student's local approval of gateway admission and policy integration with 121 passing tests.
+- Documented the [Stage 05B defensive validation plan](docs/STAGE_05B_VALIDATION_PLAN.md) and manual scaffold checks. The Stage 05 runtime gate remains open.
+
+## 2026-12-16 — Stage 05 gateway admission
+
+- Added a strict in-process gateway that evaluates proposals against a bound run snapshot, reports redacted decision metadata and keeps dispatch disabled.
+- Added 25 component test cases. All 121 tests passed locally. Docker Compose configuration validation passed. The sandbox denied access to Docker Engine, so runtime isolation checks remain open.
+
 ## 2026-12-16 — Stage 04 closure
 
 - Verified matching local and GitHub branch tips at `a16adfd`. All 96 tests passed locally and on Python 3.12 and 3.13 in both [main](https://github.com/sudhendrak04/AI-Agent-Guardrails/actions/runs/49346263845) and [stage-04-policy](https://github.com/sudhendrak04/AI-Agent-Guardrails/actions/runs/49346269881) workflows.
