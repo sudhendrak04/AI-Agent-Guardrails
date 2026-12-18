@@ -1,5 +1,10 @@
 # Changelog
 
+## Stage 05B intermediate checkpoint
+
+- Added fixed GET and HEAD replay cases with an in-memory fixture observer. All 132 tests passed locally.
+- Recorded the operator's successful health scaffold check on Docker Engine 29.6.2 using the existing image. The student approved the mock validation and scaffold observations as a checkpoint. The live executor and independent runtime verification remain pending.
+
 ## Stage 05A local approval
 
 - Recorded the student's local approval of gateway admission and policy integration with 121 passing tests.

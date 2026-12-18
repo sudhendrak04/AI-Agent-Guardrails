@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Current stage | Stage 05 — Mandatory tool gateway and sandboxed executor |
-| Status | Stage 05A locally approved on `stage-05-tool-gateway`. Stage 05B incomplete. Original Stage 05 move-on gate open. |
+| Status | Stage 05A locally approved and committed. Stage 05B mock validation and manual scaffold checks approved as a checkpoint. Stage 05B remains incomplete and the original Stage 05 move-on gate stays open. |
 | Last completed stage | Stage 04 — Scope and authorization policy, commit `a16adfd` |
 | Next stage | Stage 06 awaits completion of Stage 05 and separate authorization. |
 
@@ -12,7 +12,7 @@
 | Internal milestone | Status |
 | --- | --- |
 | Stage 05A — Gateway admission and policy integration | Locally approved by the student. Reviewed gateway and 121 passing tests. Autonomous dispatch remains disabled. |
-| Stage 05B — Contained runtime validation and independent evidence | Incomplete. See the [defensive validation plan](STAGE_05B_VALIDATION_PLAN.md) for fixtures, evidence, manual infrastructure checks and acceptance conditions. |
+| Stage 05B — Contained runtime validation and independent evidence | Incomplete. Mock tests and operator-verified scaffold observations are approved as a checkpoint. Live executor and independent lab evidence are pending. See the [defensive validation plan](STAGE_05B_VALIDATION_PLAN.md). |
 
 The admission component applies the Stage 04 evaluator to strict proposals and a controller-supplied run snapshot. The run ID, policy digest, start time and lab mapping stay bound to the gateway instance. Results expose identifiers, disposition and policy metadata. Raw URLs, headers and payloads are omitted. A policy ALLOW returns `DISPATCH_DISABLED`. The process-local replay cache is bounded and supplies no durable audit acknowledgement. POST remains disabled under FR-11.
 
@@ -44,6 +44,32 @@ Reviewed the [original stage guide](Codex_Stage_by_Stage_Implementation_Guide_Up
 **Stage ownership.** Stage 05 still owns the isolated executor, bounded GET and HEAD transport, independent destination and redirect enforcement, and the manual no-contact and isolation gates. Stage 06 owns adapter integration and shared gateway evidence. Stage 07 owns approval authentication, binding, expiry and consumption. Stage 08 owns authoritative session state, atomic dispatch budgets, stop ordering and durable audit acknowledgement. Stage 09 owns teammate fixture integration, ground truth and resets. The Stage 02 contract requires these protections before a full Mode C run. A fixed lab harness can produce independent evidence for the cases and topology it exercises. Agent behavior, generalized isolation and experimental effects need separate evidence.
 
 **Milestone decision.** The student approved Stage 05A as an internal tracking milestone. Stage 05B and the original Stage 05 closure gate remain open. The original acceptance criteria stay assigned to the approved roadmap.
+
+### Stage 05B offline validation
+
+Verified `stage-05-tool-gateway` at the committed Stage 05A revision `233b61e`. Added [fixed replay cases](../tests/test_stage05b_lab.py) and a target observation procedure in the [validation plan](STAGE_05B_VALIDATION_PLAN.md). The committed gateway, policy and existing tests are unchanged.
+
+| Evidence level | Verified finding |
+| --- | --- |
+| Component | The existing 121 tests passed within the full suite. Gateway authorization remained dispatch-disabled. The existing POST denial passed. |
+| Simulated | `python -m pytest -q tests/test_stage05b_lab.py` passed 11 cases, each replayed twice with a fresh mock observer. The fixture received the allowed GET and HEAD controls. The observer recorded zero calls for denied path, approval hold, exhausted budget, expired time window and mixed address answers. The in-scope redirect recorded two hops. An out-of-scope redirect and a budget-exhausted redirect each recorded only the first hop. A chain at the redirect limit recorded two allowed requests and no third request. |
+| Quality | `python -m pytest -q` passed all 132 tests. Ruff lint and formatting passed after formatting the new test. `python -m mypy` passed across 21 files. |
+| Infrastructure | `docker compose config --quiet` exited 0 with a Docker client configuration warning. `docker version --format '{{.Server.Version}}'` and `docker compose ps` exited 1 because access to the Windows Docker Engine named pipe was denied. No runtime target or network observations were collected. |
+
+The mock observer records simulated fixture calls independently of policy verdicts. Live T03 and T13 still require target and network records from a deployed executor and sealed topology. T04 still requires actual response size and elapsed request bounds, concurrent reservations, uncertain-send reconciliation and stop ordering. T06 still requires trusted approval grants and consumption. T07, T14 and T16 still require deployed audit, dependency failure and redaction evidence. Stage 05B remains incomplete, and the overall Stage 05 gate stays open.
+
+### Stage 05B checkpoint and operator Docker verification
+
+The student ran the checks in normal PowerShell, outside the Codex sandbox. Docker Engine reported `29.6.2`. Compose used the existing local image without rebuilding. The container started successfully and reached healthy status.
+
+| Operator check | Observed result |
+| --- | --- |
+| Container network and ports | Network mode `none`, port bindings `{}`, only the loopback interface visible. |
+| Container restrictions | Read-only root filesystem `true`, dropped capabilities `ALL`, security option `no-new-privileges:true`. |
+| Internal health endpoint | `{"status":"ok","stage":"scaffold","execution_enabled":false}`. |
+| Teardown | Compose successfully stopped and removed the container. |
+
+The student approved these scaffold observations, the offline replay work and the reported 132 passing tests as an intermediate checkpoint. Codex reran Ruff lint and formatting, full mypy and the full pytest suite successfully. The Docker observations cover the existing health image and its container settings. The missing runtime executor and independent broker, target and network evidence keep Stage 05B and Stage 05 incomplete.
 
 ## Stage 04 policy verification
 
