@@ -1,5 +1,11 @@
 # Changelog
 
+## Stage 09 offline lab handoff checkpoint
+
+- Added a proposed ten-scenario manifest, deterministic reference seed and reset commands, and manifest validation tests.
+- Documented the teammate-owned deployment, live reset, independent evidence and isolation checks. The lab acceptance gate remains open.
+- Recorded provisional approval and expanded the worksheet for deployment identity, observed effects and independent reset evidence. Final checkpoint approval remains pending.
+
 ## Stage 08 offline audit and session controls
 
 - Added controlled offline reservation and reconciliation, single-use approval accounting, stop and expiry checks during result persistence, and real SQLite transaction rollback tests.

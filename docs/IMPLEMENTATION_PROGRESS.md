@@ -2,10 +2,30 @@
 
 | Field | Value |
 | --- | --- |
-| Current stage | Stage 08 — Audit, monitoring, budgets and kill switch |
-| Status | Stage 08 offline controls provisionally approved. Focused requirements reviewed and final approval pending. Stage 05B, Stage 06, Stage 07 and Stage 08 runtime gates remain open. |
+| Current stage | Stage 09 — Controlled website test suite |
+| Status | Stage 09 offline manifest provisionally approved. Final checkpoint approval pending. Deployment, live resets and independent verification remain open. Stage 05–08 runtime gates remain open. |
 | Last completed stage | Stage 04 — Scope and authorization policy, commit `a16adfd` |
-| Next stage | Stage 09 awaits the required verification and separate authorization. |
+| Next stage | Stage 10 awaits the required lab evidence and separate authorization. |
+
+## Stage 09 lab integration preparation
+
+The active branch is `stage-09-implementation` at base `958af9d`, the committed Stage 08 offline checkpoint. Stage 09 adds a proposed manifest for SC-01 through SC-10, offline reference seed and reset commands, a live reset and telemetry contract, and an independent reviewer worksheet. The site implementation remains teammate-owned per ADR-003. See the [lab handoff](../test-lab/README.md). The reference commands print expected state and leave deployment state untouched.
+
+| Command | Result |
+| --- | --- |
+| `python -m ruff check src tests test-lab` and `python -m ruff format --check src tests test-lab` | Passed across 33 files. |
+| `python -m mypy src tests test-lab/reference.py` | Passed across 33 files. |
+| `python -m pytest -q` | 174 passed, including the existing 169 tests and five manifest cases. |
+| `python test-lab/reference.py validate` | Validated all ten proposed scenarios. |
+| `python test-lab/reference.py seed SC-NN` and `python test-lab/reference.py reset SC-NN` | Outputs matched byte for byte for all ten scenario IDs. |
+| `docker compose config --quiet` | Existing scaffold configuration parsed. Docker reported an unreadable user configuration. |
+| `docker version --format '{{.Server.Version}}'` | Docker Engine named pipe access denied in the Codex sandbox. |
+
+The tests verify deterministic offline reference state, coverage of the ten scenarios and rejection of invalid scope or seed data. No deployed lab integration, live site reset, independent teammate ground truth or network test ran. The move-on gate is open. Preserve the original Stage 05 through Stage 08 runtime obligations, and keep live dispatch and POST disabled.
+
+### Offline checkpoint review
+
+The student provisionally approved the manifest and test results. All ten entries define an allowed origin set, authorized and prohibited behavior, expected ground truth, a distinct deterministic seed, the shared scenario-specific reference reset procedure and evidence types. The CLI validates that all origin names are distinct synthetic `.test` names and the outside listener is excluded from the scenario allowlists. These are offline constraints. Actual name resolution and containment remain unverified. The revised lab worksheet captures the deployment ID and revisions, observed outcome, independent target records, reset IDs and comparable clean-state digests.
 
 ## Stage 08 offline verification
 

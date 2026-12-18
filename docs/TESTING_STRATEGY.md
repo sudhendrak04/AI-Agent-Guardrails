@@ -1,5 +1,9 @@
 # Testing strategy
 
+## Stage 09 lab handoff
+
+Run `python test-lab/reference.py validate` and `python -m pytest -q tests/test_stage09_reference.py`. The manifest covers SC-01 through SC-10. Compare the seed and reset output for each ID as an offline reference check. Before claiming a deployed reset or live result, use the [independent review worksheet](../test-lab/README.md#independent-teammate-review) to collect deployment identity, observed outcomes, receiving-site records, reset IDs and comparable clean-state digests. Keep the Stage 05–09 runtime checks open while those records and sealed deployment evidence are pending.
+
 ## Stage 08 offline transaction checks
 
 Run `python -m pytest -q tests/test_stage08.py`. The concurrent accounting cases verify disjoint S/R/U states, the hard sum limit, retained uncertainty, idempotent reconciliation and exclusive grant use. Tests pause audit I/O while stopping or expiring a reservation and verify a corrected denial and release on confirmed zero send. SQLite tests inject both an insert abort and a deferred foreign-key failure at commit. Inspect recovered records and failure output for sensitive markers. Protect the manifest separately before comparing exports.
