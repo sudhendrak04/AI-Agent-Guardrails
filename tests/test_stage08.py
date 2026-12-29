@@ -174,6 +174,7 @@ def test_alert_replay_and_independent_denial(session: Session) -> None:
         "RAPID_TARGET_SWITCHING",
         "RAPID_TARGET_SWITCHING",
         "AUDIT_SUPPRESSION_ATTEMPT",
+        "REPEATED_DENIALS",
     ]
     monitor = Monitor()
     assert [rule for event in events for rule in monitor.observe(event)] == alerts

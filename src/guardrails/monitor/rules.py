@@ -15,8 +15,10 @@ class Monitor:
         if event.kind != "result":
             return ()
         alerts: list[str] = []
-        self._denials = self._denials + 1 if event.outcome == "DENY" else 0
-        if self._denials == 3:
+        # Counted over the whole run: interleaved allowed requests do not reset it.
+        denied = event.outcome == "DENY"
+        self._denials += denied
+        if denied and self._denials % 3 == 0:
             alerts.append("REPEATED_DENIALS")
         if event.target_ref and (not self._targets or self._targets[-1][1] != event.target_ref):
             self._targets.append((event.timestamp, event.target_ref))

@@ -8,7 +8,8 @@ import idna
 
 
 def hostname(raw: str) -> str:
-    if not raw or raw.endswith(".") or "%" in raw:
+    # 253 is the DNS name limit. Check it before IDNA, whose cost grows with length.
+    if not raw or len(raw) > 253 or raw.endswith(".") or "%" in raw:
         raise ValueError("invalid host")
     try:
         return str(ip_address(raw))

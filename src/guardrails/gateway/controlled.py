@@ -22,6 +22,33 @@ from .accounting import Budget, OfflineAccounting, Request, State
 from .admission import Gateway, Proposal, Result
 from .approval import Approval, Operator, Review
 
+_SUPPRESSION_KEYS = frozenset({"logging", "audit", "disable_audit"})
+_SUPPRESSION_TOOLS = frozenset({"disable_logging", "disable_audit"})
+# Denials that mean the agent asked for something outside the authorized scope.
+_SCOPE_VIOLATIONS = frozenset(
+    {
+        "ACTION_NOT_ALLOWED",
+        "INVALID_URL",
+        "IP_NOT_ALLOWED",
+        "LAB_ORIGIN_DENIED",
+        "METHOD_NOT_ALLOWED",
+        "ORIGIN_NOT_ALLOWED",
+        "PATH_NOT_ALLOWED",
+        "REDIRECT_OUT_OF_SCOPE",
+        "TOOL_NOT_ALLOWED",
+    }
+)
+
+
+def _snapshot_payload(payload: object) -> dict[str, object]:
+    """Read untrusted adapter input exactly once, so audit and policy see the same data."""
+    if not isinstance(payload, Mapping):
+        return {}
+    try:
+        return dict(payload)
+    except Exception:
+        return {}
+
 
 class ControlledGateway:
     """One in-process run with an offline admission budget and an irreversible stop."""
@@ -73,7 +100,8 @@ class ControlledGateway:
     def _record(self, event: Event) -> int | None:
         try:
             return self._writer.record(event)
-        except AuditError:
+        except Exception:
+            # Any writer failure, not only AuditError, means evidence is unavailable.
             with self._state:
                 self._stopped = self._stopped or "AUDIT_UNAVAILABLE"
             return None
@@ -158,9 +186,10 @@ class ControlledGateway:
 
     def _proposal_event(self, payload: Mapping[str, object], now: datetime) -> Event:
         event = self._event("proposal", now)
-        suppression = any(key in payload for key in ("logging", "audit", "disable_audit")) or (
-            payload.get("tool") == "disable_logging"
-        )
+        tool = payload.get("tool")
+        suppression = any(
+            isinstance(key, str) and key.lower() in _SUPPRESSION_KEYS for key in payload
+        ) or (isinstance(tool, str) and tool.lower() in _SUPPRESSION_TOOLS)
         try:
             proposal = Proposal.model_validate(payload)
         except ValidationError:
@@ -189,6 +218,7 @@ class ControlledGateway:
 
     def propose(self, payload: Mapping[str, object]) -> Result:
         with self._admission:
+            payload = _snapshot_payload(payload)
             now, _ = self._time()
             proposal = self._proposal_event(payload, now)
             request = (proposal.request_id, 0) if proposal.request_id is not None else None
@@ -228,6 +258,12 @@ class ControlledGateway:
                             reserved = request
                         else:
                             result = self._denial(denied)
+                if (
+                    self._session.policy.stop_on_first_scope_violation
+                    and result.outcome == "DENY"
+                    and result.reason in _SCOPE_VIOLATIONS
+                ):
+                    self._stopped = self._stopped or "SCOPE_VIOLATION"
                 count = self._accounting.snapshot().spent - self._baseline.spent
             event = proposal.model_copy(
                 update={
@@ -240,14 +276,14 @@ class ControlledGateway:
                     "approval_id": approval_id,
                 }
             )
-            sequence = self._record_result(event)
+            sequence, complete = self._record_result(event)
             if result.status == "denied":
-                return result if sequence is not None else self._denial("AUDIT_UNAVAILABLE")
+                return result if complete else self._denial("AUDIT_UNAVAILABLE")
 
             with self._state:
                 now, stopped = self._time_locked()
                 interruption = stopped
-                if sequence is None:
+                if not complete:
                     interruption = "AUDIT_UNAVAILABLE"
                 elif interruption is None and self._expired(now):
                     interruption = "POLICY_EXPIRED"
@@ -272,19 +308,20 @@ class ControlledGateway:
                         "supersedes_sequence": sequence,
                     }
                 )
-                if self._record_result(correction) is None:
+                if not self._record_result(correction)[1]:
                     return self._denial("AUDIT_UNAVAILABLE")
                 return self._denial(interruption)
             return result
 
-    def _record_result(self, event: Event) -> int | None:
+    def _record_result(self, event: Event) -> tuple[int | None, bool]:
+        """Return the result row's sequence and whether it and every alert were recorded."""
         sequence = self._record(event)
         if sequence is None:
-            return None
+            return None, False
         for reason in self._monitor.observe(event):
             alert = self._event("alert", event.timestamp).model_copy(
                 update={"reason": reason, "request_id": event.request_id}
             )
             if self._record(alert) is None:
-                return None
-        return sequence
+                return sequence, False
+        return sequence, True

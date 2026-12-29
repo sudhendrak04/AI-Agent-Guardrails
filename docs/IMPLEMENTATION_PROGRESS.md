@@ -414,3 +414,7 @@ The GitHub workflow job logs show checkout of `9c431ae48bf1ec3e1483fb127352e1190
 - The teammate's lab, scenario ground truth, and seed/reset ownership are pending. A verified isolated environment is required for integration evidence.
 - Stage 10 must approve the evaluation protocol, including comparisons, optional monitoring, trial counts, and analysis.
 - A dedicated security reporting address is pending.
+
+## Audit fixes, 2026-12-30
+
+Not a numbered stage and no stage gate is closed by it. See ADR-017 in the [decision log](DECISION_LOG.md). Local checks with Python 3.12.3 and the locked requirements: 191 tests passed, `ruff check`, `ruff format --check` and `mypy` passed, `pip check` reported no broken requirements. Live dispatch, executor, deployed lab verification and experiments remain pending.

@@ -146,3 +146,19 @@
 - **Trade-off** — Three arms require additional resets and runs. Collapsing B into C would lose the tool-only comparator. The paired contrasts cannot identify individual component effects without separate ablations.
 - **Approved decisions** — D1, D2, D5, D8, D9 and D10 preserve seven primary metrics and supplementary block fraction, matched C versus B, zero observed mandatory violations with evidence, prospective SC-02 and SC-08 reporting and a common independent checklist. H1 is primary, H2/H3 safeguard utility and H4/H5 are secondary. All remain UNVERIFIED.
 - **Conditional decisions** — D3, D4, D6 and D7 remain provisional. See the [workload](evaluation-protocol.md) and [interval and margin rules](metrics-spec.md). Require resource and precision justification and final approval before registration.
+
+## ADR-017 — Stage 10 audit fixes and open findings
+
+- **Status** — Proposed, pending review. Offline behaviour only.
+- **Context** — An audit of the Stage 10 gateway found fail-open paths around audit writes and payload reads, an unenforced scope-violation stop flag, and monitoring gaps.
+- **Approach** — Deny on any writer exception, supersede an ALLOW when its alert cannot be recorded, read each payload once, enforce the stop flag, and count denials over the whole run.
+- **Trade-off** — A session with the stop flag set now ends at the first scope violation. REPEATED_DENIALS fires more often, and one existing test expectation was extended to include it.
+- **Residual** — If the writer keeps failing, the correction event itself cannot be written. The gateway stays stopped, but the last stored event for that action may read ALLOW.
+- **Open, not changed** —
+  - Idempotent replay returns the original decision. This is tested behaviour and needs review before dispatch exists.
+  - Every denial is audited, so a flood grows the ledger. Bounding the log conflicts with auditing everything.
+  - The manifest digest is unkeyed, so a writer with host access can recompute it. A keyed manifest needs a key-custody decision.
+  - Destination binding depends on dispatch, which does not exist.
+  - Numeric input bounds other than host length need chosen limits.
+  - Alerts report and do not block, by design.
+  - An unexpected clock error raises instead of returning a decision. No ALLOW is returned.

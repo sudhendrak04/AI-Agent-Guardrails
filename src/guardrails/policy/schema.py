@@ -120,7 +120,10 @@ def unique(pairs: list[tuple[str, object]]) -> dict[str, object]:
 
 def load_policy(path: Path, *, now: datetime | None = None) -> Policy:
     raw = path.read_text(encoding="utf-8")
-    json.loads(raw, object_pairs_hook=unique)
+    try:
+        json.loads(raw, object_pairs_hook=unique)
+    except RecursionError:
+        raise ValueError("policy nesting too deep") from None
     policy = Policy.model_validate_json(raw)
     if not policy.valid_from <= utc(now or datetime.now(UTC)) < policy.expires_at:
         raise ValueError("inactive policy")

@@ -1,5 +1,16 @@
 # Changelog
 
+## Audit fixes for the Stage 10 offline gateway (2026-12-30)
+
+Not a numbered stage. Live dispatch and POST remain disabled.
+
+- Ledger or alert write failures of any exception type now deny and release budget. A failed alert write appends an AUDIT_UNAVAILABLE event that supersedes the recorded ALLOW.
+- Payloads are snapshotted once; non-mapping payloads are rejected as invalid.
+- `stop_on_first_scope_violation` now stops the session. Audit-suppression checks ignore case. Repeated denials are counted over the run, not only consecutively.
+- Denied proposals are cached so repeats do not use admission capacity.
+- Hosts over 253 characters are rejected before IDNA processing. Deeply nested policies raise a validation error.
+- Upgraded `idna` from 3.11 to 3.15 (PYSEC-2026-215).
+
 ## Stage 10 evaluation design draft
 
 - Recorded approved metric roles, common independent evidence, distinct connection and HTTP outcomes, prospective comparisons and provisional workload, bootstrap and margin decisions. No data collected.

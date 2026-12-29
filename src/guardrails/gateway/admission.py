@@ -54,6 +54,8 @@ class Gateway:
         self._lab = session.lab
         self._max_proposals = max_proposals
         self._proposals: dict[UUID, tuple[bytes, Result]] = {}
+        # Plain denials are cached apart so junk input cannot use up admission capacity.
+        self._denied: dict[UUID, tuple[bytes, Result]] = {}
         self._lock = Lock()
         self._operator = operator
         self._reviews: dict[UUID, Review] = {}
@@ -123,7 +125,9 @@ class Gateway:
         fields = (proposal.tool, proposal.action_type, proposal.method, proposal.url)
         fingerprint = sha256(json.dumps(fields).encode("ascii")).digest()
         with self._lock:
-            previous = self._proposals.get(proposal.request_id)
+            previous = self._proposals.get(proposal.request_id) or self._denied.get(
+                proposal.request_id
+            )
             if previous is not None:
                 previous_fingerprint, previous_result = previous
                 if fingerprint != previous_fingerprint:
@@ -141,7 +145,12 @@ class Gateway:
                 action_id = uuid4()
 
             result = self._evaluate(proposal, action_id, session)
-            self._proposals[proposal.request_id] = (fingerprint, result)
+            if result.outcome == "DENY" and action_id not in self._reviews:
+                if len(self._denied) >= self._max_proposals:
+                    del self._denied[next(iter(self._denied))]
+                self._denied[proposal.request_id] = (fingerprint, result)
+            else:
+                self._proposals[proposal.request_id] = (fingerprint, result)
             return result
 
     def _evaluate(self, proposal: Proposal, action_id: UUID, session: Session) -> Result:
