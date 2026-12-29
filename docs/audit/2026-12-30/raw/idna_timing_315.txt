@@ -1,0 +1,13 @@
+idna 3.15
+arabic-indic digit     n=100      0.0009s ValueError
+arabic-indic digit     n=1000     0.0002s ValueError
+arabic-indic digit     n=4000     0.0004s ValueError
+arabic-indic digit     n=8000     0.0007s ValueError
+katakana middle dot    n=100      0.0013s ValueError
+katakana middle dot    n=1000     0.0001s ValueError
+katakana middle dot    n=4000     0.0004s ValueError
+katakana middle dot    n=8000     0.0007s ValueError
+ascii control          n=100      0.0001s ValueError
+ascii control          n=1000     0.0001s ValueError
+ascii control          n=4000     0.0002s ValueError
+ascii control          n=8000     0.0005s ValueError

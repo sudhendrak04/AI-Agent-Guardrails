@@ -1,0 +1,6 @@
+allow_gateway            median=95.5us p95=125.4us p99=193.7us
+allow_broker             median=144.1us p95=240.5us p99=447.1us
+allow_redirect           median=285.2us p95=484.4us p99=746.5us
+deny_origin              median=85.1us p95=116.2us p99=173.4us
+allow_broker_10k_paths   median=1563.1us p95=2426.7us p99=4163.0us
+load_policy              median=252.8us p95=455.4us p99=842.7us

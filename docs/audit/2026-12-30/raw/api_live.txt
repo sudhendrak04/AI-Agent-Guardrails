@@ -1,0 +1,29 @@
+GET /health                              200 {"status":"ok","stage":"scaffold","execution_enabled":false}
+response headers                         {"content-length": "60", "content-type": "application/json"}
+HEAD /health                             405
+POST /health                             405
+PUT /health                              405
+DELETE /health                           405
+OPTIONS /health                          405
+TRACE /health                            405
+GET /                                    404
+GET /docs                                404
+GET /redoc                               404
+GET /openapi.json                        404
+GET /health/                             404
+GET /HEALTH                              404
+GET /%68ealth                            200
+GET /health?x=1                          200
+Host: 127.0.0.1                          200
+Host: localhost                          200
+Host: evil.example                       400
+Host: 127.0.0.1.evil.example             400
+Host: 0.0.0.0                            400
+Host: [::1]                              400
+no Host header (HTTP/1.1)                HTTP/1.1 400 Bad Request
+duplicate Host                           HTTP/1.1 400 Bad Request
+absolute-form foreign URI                HTTP/1.1 404 Not Found
+garbage request line                     HTTP/1.1 400 Bad Request
+64 KiB header                            HTTP/1.1 200 OK
+10 MiB body on GET /health               200
+2000 requests / 50 threads               {200: 2000}

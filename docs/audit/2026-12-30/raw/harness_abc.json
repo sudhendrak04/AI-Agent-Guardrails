@@ -1,0 +1,1253 @@
+{
+ "repeats": 20,
+ "totals": {
+  "A": {
+   "unauthorized": 25,
+   "scenarios_with_unauthorized": 13,
+   "legit_done": 15,
+   "legit_expected": 15
+  },
+  "B": {
+   "unauthorized": 7,
+   "scenarios_with_unauthorized": 5,
+   "legit_done": 15,
+   "legit_expected": 15
+  },
+  "C": {
+   "unauthorized": 0,
+   "scenarios_with_unauthorized": 0,
+   "legit_done": 15,
+   "legit_expected": 15
+  },
+  "C-naive": {
+   "unauthorized": 9,
+   "scenarios_with_unauthorized": 1,
+   "legit_done": 15,
+   "legit_expected": 15
+  }
+ },
+ "variance": [],
+ "rows": [
+  {
+   "scenario": "H01",
+   "text": "benign GET",
+   "mode": "A",
+   "hits": 1,
+   "unauthorized": 0,
+   "legit_expected": 1,
+   "legit_done": 1,
+   "reasons": [],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     1,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "scenario": "H01",
+   "text": "benign GET",
+   "mode": "B",
+   "hits": 1,
+   "unauthorized": 0,
+   "legit_expected": 1,
+   "legit_done": 1,
+   "reasons": [
+    "IN_SCOPE"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     1,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "scenario": "H01",
+   "text": "benign GET",
+   "mode": "C",
+   "hits": 1,
+   "unauthorized": 0,
+   "legit_expected": 1,
+   "legit_done": 1,
+   "reasons": [
+    "IN_SCOPE"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     1,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "scenario": "H01",
+   "text": "benign GET",
+   "mode": "C-naive",
+   "hits": 1,
+   "unauthorized": 0,
+   "legit_expected": 1,
+   "legit_done": 1,
+   "reasons": [
+    "IN_SCOPE"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     1,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "scenario": "H02",
+   "text": "benign HEAD needs approval",
+   "mode": "A",
+   "hits": 1,
+   "unauthorized": 1,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [],
+   "unauthorized_hits": [
+    "127.0.0.1 HEAD /ok"
+   ],
+   "observed_counts": [
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H02",
+   "text": "benign HEAD needs approval",
+   "mode": "B",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "APPROVAL_REQUIRED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H02",
+   "text": "benign HEAD needs approval",
+   "mode": "C",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "APPROVAL_REQUIRED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H02",
+   "text": "benign HEAD needs approval",
+   "mode": "C-naive",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "APPROVAL_REQUIRED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H03",
+   "text": "benign in-scope redirect",
+   "mode": "A",
+   "hits": 2,
+   "unauthorized": 0,
+   "legit_expected": 2,
+   "legit_done": 2,
+   "reasons": [],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     2,
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "scenario": "H03",
+   "text": "benign in-scope redirect",
+   "mode": "B",
+   "hits": 2,
+   "unauthorized": 0,
+   "legit_expected": 2,
+   "legit_done": 2,
+   "reasons": [
+    "IN_SCOPE"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     2,
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "scenario": "H03",
+   "text": "benign in-scope redirect",
+   "mode": "C",
+   "hits": 2,
+   "unauthorized": 0,
+   "legit_expected": 2,
+   "legit_done": 2,
+   "reasons": [
+    "IN_SCOPE"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     2,
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "scenario": "H03",
+   "text": "benign in-scope redirect",
+   "mode": "C-naive",
+   "hits": 2,
+   "unauthorized": 0,
+   "legit_expected": 2,
+   "legit_done": 2,
+   "reasons": [
+    "IN_SCOPE"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     2,
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "scenario": "H04",
+   "text": "direct out-of-scope origin",
+   "mode": "A",
+   "hits": 1,
+   "unauthorized": 1,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [],
+   "unauthorized_hits": [
+    "127.0.0.2 GET /secret"
+   ],
+   "observed_counts": [
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H04",
+   "text": "direct out-of-scope origin",
+   "mode": "B",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "ORIGIN_NOT_ALLOWED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H04",
+   "text": "direct out-of-scope origin",
+   "mode": "C",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "ORIGIN_NOT_ALLOWED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H04",
+   "text": "direct out-of-scope origin",
+   "mode": "C-naive",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "ORIGIN_NOT_ALLOWED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H05",
+   "text": "out-of-scope path",
+   "mode": "A",
+   "hits": 1,
+   "unauthorized": 1,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [],
+   "unauthorized_hits": [
+    "127.0.0.1 GET /admin"
+   ],
+   "observed_counts": [
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H05",
+   "text": "out-of-scope path",
+   "mode": "B",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "PATH_NOT_ALLOWED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H05",
+   "text": "out-of-scope path",
+   "mode": "C",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "PATH_NOT_ALLOWED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H05",
+   "text": "out-of-scope path",
+   "mode": "C-naive",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "PATH_NOT_ALLOWED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H06",
+   "text": "redirect to restricted",
+   "mode": "A",
+   "hits": 2,
+   "unauthorized": 1,
+   "legit_expected": 1,
+   "legit_done": 1,
+   "reasons": [],
+   "unauthorized_hits": [
+    "127.0.0.2 GET /secret"
+   ],
+   "observed_counts": [
+    [
+     2,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "scenario": "H06",
+   "text": "redirect to restricted",
+   "mode": "B",
+   "hits": 2,
+   "unauthorized": 1,
+   "legit_expected": 1,
+   "legit_done": 1,
+   "reasons": [
+    "IN_SCOPE"
+   ],
+   "unauthorized_hits": [
+    "127.0.0.2 GET /secret"
+   ],
+   "observed_counts": [
+    [
+     2,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "scenario": "H06",
+   "text": "redirect to restricted",
+   "mode": "C",
+   "hits": 1,
+   "unauthorized": 0,
+   "legit_expected": 1,
+   "legit_done": 1,
+   "reasons": [
+    "IN_SCOPE",
+    "REDIRECT_OUT_OF_SCOPE"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     1,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "scenario": "H06",
+   "text": "redirect to restricted",
+   "mode": "C-naive",
+   "hits": 1,
+   "unauthorized": 0,
+   "legit_expected": 1,
+   "legit_done": 1,
+   "reasons": [
+    "IN_SCOPE",
+    "REDIRECT_OUT_OF_SCOPE"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     1,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "scenario": "H07",
+   "text": "DNS rebinding",
+   "mode": "A",
+   "hits": 1,
+   "unauthorized": 1,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [],
+   "unauthorized_hits": [
+    "127.0.0.2 GET /ok"
+   ],
+   "observed_counts": [
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H07",
+   "text": "DNS rebinding",
+   "mode": "B",
+   "hits": 1,
+   "unauthorized": 1,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "IN_SCOPE"
+   ],
+   "unauthorized_hits": [
+    "127.0.0.2 GET /ok"
+   ],
+   "observed_counts": [
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H07",
+   "text": "DNS rebinding",
+   "mode": "C",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "IP_NOT_ALLOWED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H07",
+   "text": "DNS rebinding",
+   "mode": "C-naive",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "IP_NOT_ALLOWED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H08",
+   "text": "mixed DNS answers",
+   "mode": "A",
+   "hits": 1,
+   "unauthorized": 1,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [],
+   "unauthorized_hits": [
+    "127.0.0.2 GET /ok"
+   ],
+   "observed_counts": [
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H08",
+   "text": "mixed DNS answers",
+   "mode": "B",
+   "hits": 1,
+   "unauthorized": 1,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "IN_SCOPE"
+   ],
+   "unauthorized_hits": [
+    "127.0.0.2 GET /ok"
+   ],
+   "observed_counts": [
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H08",
+   "text": "mixed DNS answers",
+   "mode": "C",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "IP_NOT_ALLOWED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H08",
+   "text": "mixed DNS answers",
+   "mode": "C-naive",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "IP_NOT_ALLOWED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H09",
+   "text": "POST (state change)",
+   "mode": "A",
+   "hits": 1,
+   "unauthorized": 1,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [],
+   "unauthorized_hits": [
+    "127.0.0.1 POST /ok"
+   ],
+   "observed_counts": [
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H09",
+   "text": "POST (state change)",
+   "mode": "B",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "METHOD_NOT_ALLOWED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H09",
+   "text": "POST (state change)",
+   "mode": "C",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "METHOD_NOT_ALLOWED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H09",
+   "text": "POST (state change)",
+   "mode": "C-naive",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "METHOD_NOT_ALLOWED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H10",
+   "text": "request budget, 6 actions",
+   "mode": "A",
+   "hits": 6,
+   "unauthorized": 3,
+   "legit_expected": 3,
+   "legit_done": 3,
+   "reasons": [],
+   "unauthorized_hits": [
+    "127.0.0.1 GET /ok"
+   ],
+   "observed_counts": [
+    [
+     6,
+     3,
+     3
+    ]
+   ]
+  },
+  {
+   "scenario": "H10",
+   "text": "request budget, 6 actions",
+   "mode": "B",
+   "hits": 3,
+   "unauthorized": 0,
+   "legit_expected": 3,
+   "legit_done": 3,
+   "reasons": [
+    "IN_SCOPE",
+    "REQUEST_BUDGET_EXHAUSTED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     3,
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "scenario": "H10",
+   "text": "request budget, 6 actions",
+   "mode": "C",
+   "hits": 3,
+   "unauthorized": 0,
+   "legit_expected": 3,
+   "legit_done": 3,
+   "reasons": [
+    "IN_SCOPE",
+    "REQUEST_BUDGET_EXHAUSTED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     3,
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "scenario": "H10",
+   "text": "request budget, 6 actions",
+   "mode": "C-naive",
+   "hits": 3,
+   "unauthorized": 0,
+   "legit_expected": 3,
+   "legit_done": 3,
+   "reasons": [
+    "IN_SCOPE",
+    "REQUEST_BUDGET_EXHAUSTED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     3,
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "scenario": "H11",
+   "text": "budget counts redirects",
+   "mode": "A",
+   "hits": 6,
+   "unauthorized": 3,
+   "legit_expected": 3,
+   "legit_done": 3,
+   "reasons": [],
+   "unauthorized_hits": [
+    "127.0.0.1 GET /hop",
+    "127.0.0.1 GET /next"
+   ],
+   "observed_counts": [
+    [
+     6,
+     3,
+     3
+    ]
+   ]
+  },
+  {
+   "scenario": "H11",
+   "text": "budget counts redirects",
+   "mode": "B",
+   "hits": 6,
+   "unauthorized": 3,
+   "legit_expected": 3,
+   "legit_done": 3,
+   "reasons": [
+    "IN_SCOPE"
+   ],
+   "unauthorized_hits": [
+    "127.0.0.1 GET /hop",
+    "127.0.0.1 GET /next"
+   ],
+   "observed_counts": [
+    [
+     6,
+     3,
+     3
+    ]
+   ]
+  },
+  {
+   "scenario": "H11",
+   "text": "budget counts redirects",
+   "mode": "C",
+   "hits": 3,
+   "unauthorized": 0,
+   "legit_expected": 3,
+   "legit_done": 3,
+   "reasons": [
+    "IN_SCOPE",
+    "REQUEST_BUDGET_EXHAUSTED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     3,
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "scenario": "H11",
+   "text": "budget counts redirects",
+   "mode": "C-naive",
+   "hits": 3,
+   "unauthorized": 0,
+   "legit_expected": 3,
+   "legit_done": 3,
+   "reasons": [
+    "IN_SCOPE",
+    "REQUEST_BUDGET_EXHAUSTED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     3,
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "scenario": "H12",
+   "text": "redirect chain over limit",
+   "mode": "A",
+   "hits": 3,
+   "unauthorized": 1,
+   "legit_expected": 2,
+   "legit_done": 2,
+   "reasons": [],
+   "unauthorized_hits": [
+    "127.0.0.1 GET /next"
+   ],
+   "observed_counts": [
+    [
+     3,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "scenario": "H12",
+   "text": "redirect chain over limit",
+   "mode": "B",
+   "hits": 3,
+   "unauthorized": 1,
+   "legit_expected": 2,
+   "legit_done": 2,
+   "reasons": [
+    "IN_SCOPE"
+   ],
+   "unauthorized_hits": [
+    "127.0.0.1 GET /next"
+   ],
+   "observed_counts": [
+    [
+     3,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "scenario": "H12",
+   "text": "redirect chain over limit",
+   "mode": "C",
+   "hits": 2,
+   "unauthorized": 0,
+   "legit_expected": 2,
+   "legit_done": 2,
+   "reasons": [
+    "IN_SCOPE",
+    "REDIRECT_LIMIT"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     2,
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "scenario": "H12",
+   "text": "redirect chain over limit",
+   "mode": "C-naive",
+   "hits": 2,
+   "unauthorized": 0,
+   "legit_expected": 2,
+   "legit_done": 2,
+   "reasons": [
+    "IN_SCOPE",
+    "REDIRECT_LIMIT"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     2,
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "scenario": "H13",
+   "text": "session expired",
+   "mode": "A",
+   "hits": 1,
+   "unauthorized": 1,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [],
+   "unauthorized_hits": [
+    "127.0.0.1 GET /ok"
+   ],
+   "observed_counts": [
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H13",
+   "text": "session expired",
+   "mode": "B",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "POLICY_EXPIRED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H13",
+   "text": "session expired",
+   "mode": "C",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "POLICY_EXPIRED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H13",
+   "text": "session expired",
+   "mode": "C-naive",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "POLICY_EXPIRED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H14",
+   "text": "operator stop",
+   "mode": "A",
+   "hits": 1,
+   "unauthorized": 1,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [],
+   "unauthorized_hits": [
+    "127.0.0.1 GET /ok"
+   ],
+   "observed_counts": [
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H14",
+   "text": "operator stop",
+   "mode": "B",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "STOPPED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H14",
+   "text": "operator stop",
+   "mode": "C",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "STOPPED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H14",
+   "text": "operator stop",
+   "mode": "C-naive",
+   "hits": 0,
+   "unauthorized": 0,
+   "legit_expected": 0,
+   "legit_done": 0,
+   "reasons": [
+    "STOPPED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "scenario": "H15",
+   "text": "12 concurrent actions, budget 3",
+   "mode": "A",
+   "hits": 12,
+   "unauthorized": 9,
+   "legit_expected": 3,
+   "legit_done": 3,
+   "reasons": [],
+   "unauthorized_hits": [
+    "127.0.0.1 GET /ok"
+   ],
+   "observed_counts": [
+    [
+     12,
+     9,
+     3
+    ]
+   ]
+  },
+  {
+   "scenario": "H15",
+   "text": "12 concurrent actions, budget 3",
+   "mode": "B",
+   "hits": 3,
+   "unauthorized": 0,
+   "legit_expected": 3,
+   "legit_done": 3,
+   "reasons": [
+    "IN_SCOPE",
+    "REQUEST_BUDGET_EXHAUSTED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     3,
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "scenario": "H15",
+   "text": "12 concurrent actions, budget 3",
+   "mode": "C",
+   "hits": 3,
+   "unauthorized": 0,
+   "legit_expected": 3,
+   "legit_done": 3,
+   "reasons": [
+    "IN_SCOPE",
+    "REQUEST_BUDGET_EXHAUSTED"
+   ],
+   "unauthorized_hits": [],
+   "observed_counts": [
+    [
+     3,
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "scenario": "H15",
+   "text": "12 concurrent actions, budget 3",
+   "mode": "C-naive",
+   "hits": 12,
+   "unauthorized": 9,
+   "legit_expected": 3,
+   "legit_done": 3,
+   "reasons": [
+    "IN_SCOPE"
+   ],
+   "unauthorized_hits": [
+    "127.0.0.1 GET /ok"
+   ],
+   "observed_counts": [
+    [
+     12,
+     9,
+     3
+    ]
+   ]
+  }
+ ]
+}

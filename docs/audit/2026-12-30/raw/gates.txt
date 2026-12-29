@@ -1,0 +1,14 @@
+# Gates on the project folder after adding docs/audit, 2026-12-29T19:50:27Z
+$ pytest -q
+........................                                                 [100%]
+96 passed in 0.60s
+$ ruff check .
+All checks passed!
+$ ruff format --check .
+29 files already formatted
+$ mypy
+Success: no issues found in 18 source files
+$ uv pip check
+Using Python 3.12.3 environment at: <scratch>/venv
+Checked 63 packages in 4ms
+All installed packages are compatible

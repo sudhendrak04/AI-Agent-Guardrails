@@ -1,0 +1,57 @@
+......                                                                   [100%]
+============================ Hypothesis Statistics =============================
+test_properties.py::test_canonical_only_raises_valueerror:
+
+  - during generate phase (28.93 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 20000 passing, 0 failing, and 3311 invalid test cases
+
+  - Stopped because settings.max_examples=20000
+
+
+test_properties.py::test_canonical_idempotent:
+
+  - during generate phase (25.82 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 20000 passing, 0 failing, and 2261 invalid test cases
+
+  - Stopped because settings.max_examples=20000
+
+
+test_properties.py::test_accepted_url_agrees_with_other_parsers:
+
+  - during generate phase (22.27 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 20000 passing, 0 failing, and 2261 invalid test cases
+
+  - Stopped because settings.max_examples=20000
+
+
+test_properties.py::test_authorize_total_and_allow_is_sound:
+
+  - during generate phase (59.68 seconds):
+    - Typical runtimes: ~ 0-3 ms, of which < 1ms in data generation
+    - 20000 passing, 0 failing, and 2644 invalid test cases
+
+  - Stopped because settings.max_examples=20000
+
+
+test_properties.py::test_dns_allow_requires_all_answers_in_scope:
+
+  - during generate phase (77.48 seconds):
+    - Typical runtimes: ~ 0-4 ms, of which ~ 0-2 ms in data generation
+    - 20000 passing, 0 failing, and 2050 invalid test cases
+
+  - Stopped because settings.max_examples=20000
+
+
+test_properties.py::test_session_limits:
+
+  - during generate phase (42.33 seconds):
+    - Typical runtimes: ~ 0-2 ms, of which < 1ms in data generation
+    - 20000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=20000
+
+
+6 passed in 259.09s (0:04:19)

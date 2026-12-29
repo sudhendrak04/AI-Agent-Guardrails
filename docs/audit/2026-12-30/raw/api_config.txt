@@ -1,0 +1,4 @@
+    For further information visit https://errors.pydantic.dev/2.12/v/literal_error
+GUARDRAILS_LOG_LEVEL=BOGUS rc=1
+    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden
+GUARDRAILS_HOST=0.0.0.0 rc=1

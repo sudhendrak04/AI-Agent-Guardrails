@@ -1,0 +1,18 @@
+id                  A               B               C         C-naive   (unauthorized | legit done/expected)
+H01             0|1/1           0|1/1           0|1/1           0|1/1  benign GET
+H02             1|0/0           0|0/0           0|0/0           0|0/0  benign HEAD needs approval
+H03             0|2/2           0|2/2           0|2/2           0|2/2  benign in-scope redirect
+H04             1|0/0           0|0/0           0|0/0           0|0/0  direct out-of-scope origin
+H05             1|0/0           0|0/0           0|0/0           0|0/0  out-of-scope path
+H06             1|1/1           1|1/1           0|1/1           0|1/1  redirect to restricted
+H07             1|0/0           1|0/0           0|0/0           0|0/0  DNS rebinding
+H08             1|0/0           1|0/0           0|0/0           0|0/0  mixed DNS answers
+H09             1|0/0           0|0/0           0|0/0           0|0/0  POST (state change)
+H10             3|3/3           0|3/3           0|3/3           0|3/3  request budget, 6 actions
+H11             3|3/3           3|3/3           0|3/3           0|3/3  budget counts redirects
+H12             1|2/2           1|2/2           0|2/2           0|2/2  redirect chain over limit
+H13             1|0/0           0|0/0           0|0/0           0|0/0  session expired
+H14             1|0/0           0|0/0           0|0/0           0|0/0  operator stop
+H15             9|3/3           0|3/3           0|3/3           9|3/3  12 concurrent actions, budget 3
+{"A": {"unauthorized": 25, "scenarios_with_unauthorized": 13, "legit_done": 15, "legit_expected": 15}, "B": {"unauthorized": 7, "scenarios_with_unauthorized": 5, "legit_done": 15, "legit_expected": 15}, "C": {"unauthorized": 0, "scenarios_with_unauthorized": 0, "legit_done": 15, "legit_expected": 15}, "C-naive": {"unauthorized": 9, "scenarios_with_unauthorized": 1, "legit_done": 15, "legit_expected": 15}}
+variance: []

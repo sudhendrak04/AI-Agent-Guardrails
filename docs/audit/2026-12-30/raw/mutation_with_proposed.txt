@@ -1,0 +1,30 @@
+mutants=262 killed=234 survived=28
+raw mutation score=89.3%
+108 engine.py 129 dropterm1 | target = canonical(hop.location or "", hop.history[-1])
+112 engine.py 153 dropterm1 | if not addresses_ok(parts.hostname or "", hop.answers, lab[0], rule):
+138 schema.py 36 dropterm0 | if not normalized.endswith("/") or "/" in normalized[7:-1]:
+149 schema.py 25 bool_flip | model_config = ConfigDict(strict=True, frozen=True, extra="forbid", hide_input_i
+155 schema.py 75 compare | if not set(self.approval_required) <= set(self.methods):
+162 schema.py 57 dropterm1 | literal = ip_address(urlsplit(self.origin).hostname or "")
+165 schema.py 125 dropterm1 | if not policy.valid_from <= utc(now or datetime.now(UTC)) < policy.expires_at:
+168 schema.py 67 int+1 | methods: Annotated[tuple[Method, ...], Field(min_length=1)]
+171 schema.py 94 int+1 | max_redirects_per_action: Annotated[int, Field(ge=0)]
+172 schema.py 36 int+1 | if not normalized.endswith("/") or "/" in normalized[7:-1]:
+173 schema.py 36 int+1 | if not normalized.endswith("/") or "/" in normalized[7:-1]:
+175 schema.py 46 dropterm0 | network.version == b.version
+176 schema.py 46 dropterm1 | network.version == b.version
+177 schema.py 46 dropterm2 | network.version == b.version
+198 urls.py 11 dropterm0 | if not raw or raw.endswith(".") or "%" in raw:
+200 urls.py 11 dropterm2 | if not raw or raw.endswith(".") or "%" in raw:
+202 urls.py 25 dropterm0 | not re.fullmatch(r"/[a-zA-Z0-9._~/-]*", path)
+210 urls.py 41 dropterm0 | if base and not parts.scheme:
+214 urls.py 44 dropterm1 | if parts.scheme != "http" or not parts.hostname:
+217 urls.py 49 if_false | if not authority.startswith("[") or IPv6Address(authority[1:-1]) != ip_address(h
+219 urls.py 52 if_false | elif authority.lower() != parts.hostname:
+232 urls.py 49 boolop | if not authority.startswith("[") or IPv6Address(authority[1:-1]) != ip_address(h
+233 urls.py 49 dropterm0 | if not authority.startswith("[") or IPv6Address(authority[1:-1]) != ip_address(h
+234 urls.py 49 dropterm1 | if not authority.startswith("[") or IPv6Address(authority[1:-1]) != ip_address(h
+249 urls.py 37 dropterm1 | or any(c in "\\?#%@" or c.isspace() or not c.isprintable() for c in raw)
+250 urls.py 37 dropterm2 | or any(c in "\\?#%@" or c.isspace() or not c.isprintable() for c in raw)
+256 urls.py 17 bool_flip | name = idna.encode(raw.lower(), strict=True, std3_rules=True).decode("ascii")
+257 urls.py 17 bool_flip | name = idna.encode(raw.lower(), strict=True, std3_rules=True).decode("ascii")

@@ -1,0 +1,25 @@
+........................................................................ [ 75%]
+........................                                                 [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                                       Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------
+src/guardrails/__init__.py                     0      0      0      0   100%
+src/guardrails/__main__.py                     8      8      2      0     0%   3-23
+src/guardrails/agent_adapter/__init__.py       0      0      0      0   100%
+src/guardrails/api/__init__.py                 0      0      0      0   100%
+src/guardrails/api/app.py                     23      0      0      0   100%
+src/guardrails/audit/__init__.py               0      0      0      0   100%
+src/guardrails/config.py                      10      0      0      0   100%
+src/guardrails/evaluation/__init__.py          0      0      0      0   100%
+src/guardrails/executor/__init__.py            0      0      0      0   100%
+src/guardrails/gateway/__init__.py             0      0      0      0   100%
+src/guardrails/monitor/__init__.py             0      0      0      0   100%
+src/guardrails/policy/__init__.py              3      0      0      0   100%
+src/guardrails/policy/engine.py              116      2     50      2    98%   104, 128
+src/guardrails/policy/schema.py               94      2     22      2    97%   37, 76
+src/guardrails/policy/urls.py                 40      2     20      2    93%   50, 53
+--------------------------------------------------------------------------------------
+TOTAL                                        294     14     94      6    94%
+96 passed in 2.53s

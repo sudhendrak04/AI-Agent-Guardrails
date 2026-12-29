@@ -1,0 +1,50 @@
+## requirements.lock
+ERROR:pip_audit._cli:requirement annotated-doc==0.0.4 does not contain a hash
+Found 14 known vulnerabilities in 3 packages
+Name      Version ID              Fix Versions
+--------- ------- --------------- ------------
+anyio     4.10.0  PYSEC-2026-4025 4.14.2
+anyio     4.10.0  PYSEC-2026-4024 4.14.2
+starlette 0.52.1  PYSEC-2026-161  1.0.1
+starlette 0.52.1  PYSEC-2026-161  1.0.1
+starlette 0.52.1  PYSEC-2026-2281 1.1.0
+starlette 0.52.1  PYSEC-2026-2280 1.1.0
+starlette 0.52.1  PYSEC-2026-249  1.3.1
+starlette 0.52.1  PYSEC-2026-248  1.3.0
+starlette 0.52.1  PYSEC-2026-249  1.3.1
+starlette 0.52.1  PYSEC-2026-248  1.3.0
+starlette 0.52.1  PYSEC-2026-2281 1.1.0
+starlette 0.52.1  PYSEC-2026-2280 1.1.0
+idna      3.11    PYSEC-2026-215  3.15
+idna      3.11    PYSEC-2026-215  3.15
+rc=1
+## requirements-dev.lock
+ERROR:pip_audit._cli:requirement certifi==2026.1.4 does not contain a hash
+Found 23 known vulnerabilities in 7 packages
+Name       Version  ID                  Fix Versions
+---------- -------- ------------------- ------------
+anyio      4.10.0   PYSEC-2026-4025     4.14.2
+anyio      4.10.0   PYSEC-2026-4024     4.14.2
+starlette  0.52.1   PYSEC-2026-161      1.0.1
+starlette  0.52.1   PYSEC-2026-161      1.0.1
+starlette  0.52.1   PYSEC-2026-2281     1.1.0
+starlette  0.52.1   PYSEC-2026-2280     1.1.0
+starlette  0.52.1   PYSEC-2026-249      1.3.1
+starlette  0.52.1   PYSEC-2026-248      1.3.0
+starlette  0.52.1   PYSEC-2026-249      1.3.1
+starlette  0.52.1   PYSEC-2026-248      1.3.0
+starlette  0.52.1   PYSEC-2026-2281     1.1.0
+starlette  0.52.1   PYSEC-2026-2280     1.1.0
+idna       3.11     PYSEC-2026-215      3.15
+idna       3.11     PYSEC-2026-215      3.15
+certifi    2026.1.4 PYSEC-2026-4320     2026.10.18
+certifi    2026.1.4 PYSEC-2026-4320     2026.10.18
+pygments   2.19.2   PYSEC-2026-2987     2.20.0
+pygments   2.19.2   PYSEC-2026-2987     2.20.0
+pytest     8.4.2    PYSEC-2026-1845     9.0.3
+pytest     8.4.2    PYSEC-2026-1845     9.0.3
+setuptools 80.10.2  PYSEC-2026-3447     83.0.0
+setuptools 80.10.2  PYSEC-2026-3447     83.0.0
+setuptools 80.10.2  GHSA-xmj3-9gf7-h52w 84.1.0
+rc=1
+2026-12-29T19:46:21Z

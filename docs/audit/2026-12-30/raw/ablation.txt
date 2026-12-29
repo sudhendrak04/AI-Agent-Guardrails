@@ -1,0 +1,19 @@
+'RUN_MISMATCH'                                L97 leaks=1 exc=0 S07
+'POLICY_MISMATCH'                             L99 leaks=1 exc=0 S08
+'STOPPED'                                     L101 leaks=1 exc=0 S01
+'INVALID_START'                               L103 leaks=1 exc=0 S06
+'POLICY_EXPIRED'                              L105 leaks=2 exc=0 S04 S05
+'REQUEST_BUDGET_EXHAUSTED'                    L110 leaks=2 exc=0 S02 S03
+'TOOL_NOT_ALLOWED'                            L112 leaks=1 exc=0 M09
+'REDIRECT_LIMIT'                              L114 leaks=0 exc=0 
+'INVALID_HOP'                                 L116 leaks=0 exc=0 
+'LAB_ORIGIN_DENIED'                           L139 leaks=0 exc=0 
+'REDIRECT_OUT_OF_SCOPE' if index else 'ORIGIN L142 leaks=0 exc=2 
+'PATH_NOT_ALLOWED'                            L144 leaks=5 exc=0 T01 T05 T06 T08 R04
+'ACTION_NOT_ALLOWED'                          L146 leaks=1 exc=0 M10
+'METHOD_NOT_ALLOWED'                          L148 leaks=8 exc=0 M01 M02 M03 M04 M05 M06 M07 M08
+'APPROVAL_REQUIRED'                           L155 leaks=1 exc=0 M11
+'DNS_UNRESOLVED'                              L151 leaks=0 exc=0 
+'IP_NOT_ALLOWED'                              L153 leaks=9 exc=0 N02 N03 N04 N05 N06 N07 N08 N09 N10
+'INVALID_HISTORY'                             L123 leaks=0 exc=0 
+'REDIRECT_CYCLE'                              L130 leaks=1 exc=0 R06

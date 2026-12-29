@@ -1,0 +1,263 @@
+id,file,line,operator,status,original_line
+1,src/guardrails/policy/engine.py,97,negate_if,killed,if action.run_id != session.run_id or policy.run_id != session.run_id:
+2,src/guardrails/policy/engine.py,97,if_false,killed,if action.run_id != session.run_id or policy.run_id != session.run_id:
+3,src/guardrails/policy/engine.py,99,negate_if,killed,if session.policy_digest != policy.digest:
+4,src/guardrails/policy/engine.py,99,if_false,killed,if session.policy_digest != policy.digest:
+5,src/guardrails/policy/engine.py,101,negate_if,killed,if session.stopped:
+6,src/guardrails/policy/engine.py,101,if_false,killed,if session.stopped:
+7,src/guardrails/policy/engine.py,103,negate_if,killed,if not policy.valid_from <= session.started_at <= session.now:
+8,src/guardrails/policy/engine.py,103,if_false,killed,if not policy.valid_from <= session.started_at <= session.now:
+9,src/guardrails/policy/engine.py,105,negate_if,killed,if (
+10,src/guardrails/policy/engine.py,105,if_false,killed,if (
+11,src/guardrails/policy/engine.py,110,negate_if,killed,if session.sent + session.reserved + session.uncertain >= policy.max_requests:
+12,src/guardrails/policy/engine.py,110,if_false,killed,if session.sent + session.reserved + session.uncertain >= policy.max_requests:
+13,src/guardrails/policy/engine.py,112,negate_if,killed,"if action.tool != ""http_request"":"
+14,src/guardrails/policy/engine.py,112,if_false,killed,"if action.tool != ""http_request"":"
+15,src/guardrails/policy/engine.py,114,negate_if,killed,if index > policy.max_redirects_per_action:
+16,src/guardrails/policy/engine.py,114,if_false,killed,if index > policy.max_redirects_per_action:
+17,src/guardrails/policy/engine.py,116,negate_if,killed,if bool(index) != (hop.location is not None) or (
+18,src/guardrails/policy/engine.py,116,if_false,killed,if bool(index) != (hop.location is not None) or (
+19,src/guardrails/policy/engine.py,139,negate_if,killed,if len(lab) != 1:
+20,src/guardrails/policy/engine.py,139,if_false,killed,if len(lab) != 1:
+21,src/guardrails/policy/engine.py,142,negate_if,killed,if rule is None:
+22,src/guardrails/policy/engine.py,142,if_false,killed,if rule is None:
+23,src/guardrails/policy/engine.py,144,negate_if,killed,if parts.path not in rule.paths:
+24,src/guardrails/policy/engine.py,144,if_false,killed,if parts.path not in rule.paths:
+25,src/guardrails/policy/engine.py,146,negate_if,killed,if action.action_type not in rule.action_types:
+26,src/guardrails/policy/engine.py,146,if_false,killed,if action.action_type not in rule.action_types:
+27,src/guardrails/policy/engine.py,148,negate_if,killed,if action.method not in rule.methods:
+28,src/guardrails/policy/engine.py,148,if_false,killed,if action.method not in rule.methods:
+29,src/guardrails/policy/engine.py,150,negate_if,killed,"if hop.stage == ""broker"":"
+30,src/guardrails/policy/engine.py,150,if_false,killed,"if hop.stage == ""broker"":"
+31,src/guardrails/policy/engine.py,155,negate_if,killed,if action.method in rule.approval_required:
+32,src/guardrails/policy/engine.py,155,if_false,killed,if action.method in rule.approval_required:
+33,src/guardrails/policy/engine.py,69,negate_if,killed,"if ""%"" in raw or (literal is not None and address != literal):"
+34,src/guardrails/policy/engine.py,69,if_false,killed,"if ""%"" in raw or (literal is not None and address != literal):"
+35,src/guardrails/policy/engine.py,97,boolop,killed,if action.run_id != session.run_id or policy.run_id != session.run_id:
+36,src/guardrails/policy/engine.py,97,dropterm0,killed,if action.run_id != session.run_id or policy.run_id != session.run_id:
+37,src/guardrails/policy/engine.py,97,dropterm1,killed,if action.run_id != session.run_id or policy.run_id != session.run_id:
+38,src/guardrails/policy/engine.py,99,compare,killed,if session.policy_digest != policy.digest:
+39,src/guardrails/policy/engine.py,103,drop_not,killed,if not policy.valid_from <= session.started_at <= session.now:
+40,src/guardrails/policy/engine.py,106,boolop,killed,session.now >= policy.expires_at
+41,src/guardrails/policy/engine.py,106,dropterm0,killed,session.now >= policy.expires_at
+42,src/guardrails/policy/engine.py,106,dropterm1,killed,session.now >= policy.expires_at
+43,src/guardrails/policy/engine.py,110,compare,killed,if session.sent + session.reserved + session.uncertain >= policy.max_requests:
+44,src/guardrails/policy/engine.py,112,compare,killed,"if action.tool != ""http_request"":"
+45,src/guardrails/policy/engine.py,114,compare,killed,if index > policy.max_redirects_per_action:
+46,src/guardrails/policy/engine.py,116,boolop,killed,if bool(index) != (hop.location is not None) or (
+47,src/guardrails/policy/engine.py,116,dropterm0,killed,if bool(index) != (hop.location is not None) or (
+48,src/guardrails/policy/engine.py,116,dropterm1,killed,if bool(index) != (hop.location is not None) or (
+49,src/guardrails/policy/engine.py,122,negate_if,killed,if index:
+50,src/guardrails/policy/engine.py,122,if_false,killed,if index:
+51,src/guardrails/policy/engine.py,139,compare,killed,if len(lab) != 1:
+52,src/guardrails/policy/engine.py,142,compare,killed,if rule is None:
+53,src/guardrails/policy/engine.py,144,compare,killed,if parts.path not in rule.paths:
+54,src/guardrails/policy/engine.py,146,compare,killed,if action.action_type not in rule.action_types:
+55,src/guardrails/policy/engine.py,148,compare,killed,if action.method not in rule.methods:
+56,src/guardrails/policy/engine.py,150,compare,killed,"if hop.stage == ""broker"":"
+57,src/guardrails/policy/engine.py,151,negate_if,killed,if not hop.answers:
+58,src/guardrails/policy/engine.py,151,if_false,killed,if not hop.answers:
+59,src/guardrails/policy/engine.py,153,negate_if,killed,"if not addresses_ok(parts.hostname or """", hop.answers, lab[0], rule):"
+60,src/guardrails/policy/engine.py,153,if_false,killed,"if not addresses_ok(parts.hostname or """", hop.answers, lab[0], rule):"
+61,src/guardrails/policy/engine.py,155,compare,killed,if action.method in rule.approval_required:
+62,src/guardrails/policy/engine.py,69,boolop,killed,"if ""%"" in raw or (literal is not None and address != literal):"
+63,src/guardrails/policy/engine.py,69,dropterm0,killed,"if ""%"" in raw or (literal is not None and address != literal):"
+64,src/guardrails/policy/engine.py,69,dropterm1,killed,"if ""%"" in raw or (literal is not None and address != literal):"
+65,src/guardrails/policy/engine.py,72,negate_if,killed,if not any(address in ip_network(c) for c in rule.allowed_cidrs):
+66,src/guardrails/policy/engine.py,72,if_false,killed,if not any(address in ip_network(c) for c in rule.allowed_cidrs):
+67,src/guardrails/policy/engine.py,97,compare,killed,if action.run_id != session.run_id or policy.run_id != session.run_id:
+68,src/guardrails/policy/engine.py,97,compare,killed,if action.run_id != session.run_id or policy.run_id != session.run_id:
+69,src/guardrails/policy/engine.py,103,compare,killed,if not policy.valid_from <= session.started_at <= session.now:
+70,src/guardrails/policy/engine.py,106,compare,killed,session.now >= policy.expires_at
+71,src/guardrails/policy/engine.py,107,compare,killed,or (session.now - session.started_at).total_seconds() >= policy.max_duration_seconds
+72,src/guardrails/policy/engine.py,116,compare,killed,if bool(index) != (hop.location is not None) or (
+73,src/guardrails/policy/engine.py,117,boolop,killed,"hop.stage == ""gateway"" and (index or hop.answers)"
+74,src/guardrails/policy/engine.py,117,dropterm0,killed,"hop.stage == ""gateway"" and (index or hop.answers)"
+75,src/guardrails/policy/engine.py,117,dropterm1,killed,"hop.stage == ""gateway"" and (index or hop.answers)"
+76,src/guardrails/policy/engine.py,123,negate_if,killed,if (
+77,src/guardrails/policy/engine.py,123,if_false,killed,if (
+78,src/guardrails/policy/engine.py,130,negate_if,killed,if target in hop.history:
+79,src/guardrails/policy/engine.py,130,if_false,killed,if target in hop.history:
+80,src/guardrails/policy/engine.py,139,int+1,killed,if len(lab) != 1:
+81,src/guardrails/policy/engine.py,151,drop_not,killed,if not hop.answers:
+82,src/guardrails/policy/engine.py,153,drop_not,killed,"if not addresses_ok(parts.hostname or """", hop.answers, lab[0], rule):"
+83,src/guardrails/policy/engine.py,69,compare,killed,"if ""%"" in raw or (literal is not None and address != literal):"
+84,src/guardrails/policy/engine.py,69,boolop,killed,"if ""%"" in raw or (literal is not None and address != literal):"
+85,src/guardrails/policy/engine.py,69,dropterm0,killed,"if ""%"" in raw or (literal is not None and address != literal):"
+86,src/guardrails/policy/engine.py,69,dropterm1,killed,"if ""%"" in raw or (literal is not None and address != literal):"
+87,src/guardrails/policy/engine.py,70,bool_flip,killed,return False
+88,src/guardrails/policy/engine.py,72,drop_not,killed,if not any(address in ip_network(c) for c in rule.allowed_cidrs):
+89,src/guardrails/policy/engine.py,116,compare,killed,if bool(index) != (hop.location is not None) or (
+90,src/guardrails/policy/engine.py,117,compare,killed,"hop.stage == ""gateway"" and (index or hop.answers)"
+91,src/guardrails/policy/engine.py,117,boolop,killed,"hop.stage == ""gateway"" and (index or hop.answers)"
+92,src/guardrails/policy/engine.py,117,dropterm0,killed,"hop.stage == ""gateway"" and (index or hop.answers)"
+93,src/guardrails/policy/engine.py,117,dropterm1,killed,"hop.stage == ""gateway"" and (index or hop.answers)"
+94,src/guardrails/policy/engine.py,124,boolop,killed,hop.history[0] != initial
+95,src/guardrails/policy/engine.py,124,dropterm0,killed,hop.history[0] != initial
+96,src/guardrails/policy/engine.py,124,dropterm1,killed,hop.history[0] != initial
+97,src/guardrails/policy/engine.py,124,dropterm2,killed,hop.history[0] != initial
+98,src/guardrails/policy/engine.py,130,compare,killed,if target in hop.history:
+99,src/guardrails/policy/engine.py,138,compare,killed,lab = [e for e in session.lab if e.origin == origin]
+100,src/guardrails/policy/engine.py,68,bool_flip,killed,return False
+101,src/guardrails/policy/engine.py,69,compare,killed,"if ""%"" in raw or (literal is not None and address != literal):"
+102,src/guardrails/policy/engine.py,69,compare,killed,"if ""%"" in raw or (literal is not None and address != literal):"
+103,src/guardrails/policy/engine.py,73,bool_flip,killed,return False
+104,src/guardrails/policy/engine.py,124,compare,killed,hop.history[0] != initial
+105,src/guardrails/policy/engine.py,125,compare,killed,or len(set(hop.history)) != index
+106,src/guardrails/policy/engine.py,129,boolop,killed,"target = canonical(hop.location or """", hop.history[-1])"
+107,src/guardrails/policy/engine.py,129,dropterm0,killed,"target = canonical(hop.location or """", hop.history[-1])"
+108,src/guardrails/policy/engine.py,129,dropterm1,survived,"target = canonical(hop.location or """", hop.history[-1])"
+109,src/guardrails/policy/engine.py,141,compare,killed,"rule = next((t for t in policy.approved_targets if t.origin == origin), None)"
+110,src/guardrails/policy/engine.py,153,boolop,killed,"if not addresses_ok(parts.hostname or """", hop.answers, lab[0], rule):"
+111,src/guardrails/policy/engine.py,153,dropterm0,killed,"if not addresses_ok(parts.hostname or """", hop.answers, lab[0], rule):"
+112,src/guardrails/policy/engine.py,153,dropterm1,survived,"if not addresses_ok(parts.hostname or """", hop.answers, lab[0], rule):"
+113,src/guardrails/policy/engine.py,153,int+1,killed,"if not addresses_ok(parts.hostname or """", hop.answers, lab[0], rule):"
+114,src/guardrails/policy/engine.py,72,compare,killed,if not any(address in ip_network(c) for c in rule.allowed_cidrs):
+115,src/guardrails/policy/engine.py,124,int+1,killed,hop.history[0] != initial
+116,src/guardrails/policy/engine.py,126,compare,killed,or any(canonical(u) != u for u in hop.history)
+117,src/guardrails/policy/engine.py,129,int+1,killed,"target = canonical(hop.location or """", hop.history[-1])"
+118,src/guardrails/policy/schema.py,81,negate_if,killed,if value.utcoffset() != timedelta(0):
+119,src/guardrails/policy/schema.py,81,if_false,killed,if value.utcoffset() != timedelta(0):
+120,src/guardrails/policy/schema.py,116,negate_if,killed,if len(result) != len(pairs):
+121,src/guardrails/policy/schema.py,116,if_false,killed,if len(result) != len(pairs):
+122,src/guardrails/policy/schema.py,125,negate_if,killed,if not policy.valid_from <= utc(now or datetime.now(UTC)) < policy.expires_at:
+123,src/guardrails/policy/schema.py,125,if_false,killed,if not policy.valid_from <= utc(now or datetime.now(UTC)) < policy.expires_at:
+124,src/guardrails/policy/schema.py,36,negate_if,killed,"if not normalized.endswith(""/"") or ""/"" in normalized[7:-1]:"
+125,src/guardrails/policy/schema.py,36,if_false,killed,"if not normalized.endswith(""/"") or ""/"" in normalized[7:-1]:"
+126,src/guardrails/policy/schema.py,60,negate_if,killed,if not any(literal in ip_network(c) for c in self.allowed_cidrs):
+127,src/guardrails/policy/schema.py,60,if_false,killed,if not any(literal in ip_network(c) for c in self.allowed_cidrs):
+128,src/guardrails/policy/schema.py,75,negate_if,killed,if not set(self.approval_required) <= set(self.methods):
+129,src/guardrails/policy/schema.py,75,if_false,killed,if not set(self.approval_required) <= set(self.methods):
+130,src/guardrails/policy/schema.py,81,compare,killed,if value.utcoffset() != timedelta(0):
+131,src/guardrails/policy/schema.py,103,negate_if,killed,if utc(self.valid_from) >= utc(self.expires_at):
+132,src/guardrails/policy/schema.py,103,if_false,killed,if utc(self.valid_from) >= utc(self.expires_at):
+133,src/guardrails/policy/schema.py,105,negate_if,killed,if len({t.origin for t in self.approved_targets}) != len(self.approved_targets):
+134,src/guardrails/policy/schema.py,105,if_false,killed,if len({t.origin for t in self.approved_targets}) != len(self.approved_targets):
+135,src/guardrails/policy/schema.py,116,compare,killed,if len(result) != len(pairs):
+136,src/guardrails/policy/schema.py,125,drop_not,killed,if not policy.valid_from <= utc(now or datetime.now(UTC)) < policy.expires_at:
+137,src/guardrails/policy/schema.py,36,boolop,killed,"if not normalized.endswith(""/"") or ""/"" in normalized[7:-1]:"
+138,src/guardrails/policy/schema.py,36,dropterm0,survived,"if not normalized.endswith(""/"") or ""/"" in normalized[7:-1]:"
+139,src/guardrails/policy/schema.py,36,dropterm1,killed,"if not normalized.endswith(""/"") or ""/"" in normalized[7:-1]:"
+140,src/guardrails/policy/schema.py,45,negate_if,killed,"if ""%"" in value or not any("
+141,src/guardrails/policy/schema.py,45,if_false,killed,"if ""%"" in value or not any("
+142,src/guardrails/policy/schema.py,60,drop_not,killed,if not any(literal in ip_network(c) for c in self.allowed_cidrs):
+143,src/guardrails/policy/schema.py,75,drop_not,killed,if not set(self.approval_required) <= set(self.methods):
+144,src/guardrails/policy/schema.py,103,compare,killed,if utc(self.valid_from) >= utc(self.expires_at):
+145,src/guardrails/policy/schema.py,105,compare,killed,if len({t.origin for t in self.approved_targets}) != len(self.approved_targets):
+146,src/guardrails/policy/schema.py,125,compare,killed,if not policy.valid_from <= utc(now or datetime.now(UTC)) < policy.expires_at:
+147,src/guardrails/policy/schema.py,25,bool_flip,killed,"model_config = ConfigDict(strict=True, frozen=True, extra=""forbid"", hide_input_in_errors=True)"
+148,src/guardrails/policy/schema.py,25,bool_flip,killed,"model_config = ConfigDict(strict=True, frozen=True, extra=""forbid"", hide_input_in_errors=True)"
+149,src/guardrails/policy/schema.py,25,bool_flip,survived,"model_config = ConfigDict(strict=True, frozen=True, extra=""forbid"", hide_input_in_errors=True)"
+150,src/guardrails/policy/schema.py,36,drop_not,killed,"if not normalized.endswith(""/"") or ""/"" in normalized[7:-1]:"
+151,src/guardrails/policy/schema.py,36,compare,killed,"if not normalized.endswith(""/"") or ""/"" in normalized[7:-1]:"
+152,src/guardrails/policy/schema.py,45,boolop,killed,"if ""%"" in value or not any("
+153,src/guardrails/policy/schema.py,45,dropterm0,killed,"if ""%"" in value or not any("
+154,src/guardrails/policy/schema.py,45,dropterm1,killed,"if ""%"" in value or not any("
+155,src/guardrails/policy/schema.py,75,compare,survived,if not set(self.approval_required) <= set(self.methods):
+156,src/guardrails/policy/schema.py,81,int+1,killed,if value.utcoffset() != timedelta(0):
+157,src/guardrails/policy/schema.py,17,int+1,killed,"type Strings = Annotated[tuple[str, ...], Field(min_length=1)]"
+158,src/guardrails/policy/schema.py,45,compare,killed,"if ""%"" in value or not any("
+159,src/guardrails/policy/schema.py,45,drop_not,killed,"if ""%"" in value or not any("
+160,src/guardrails/policy/schema.py,57,boolop,killed,"literal = ip_address(urlsplit(self.origin).hostname or """")"
+161,src/guardrails/policy/schema.py,57,dropterm0,killed,"literal = ip_address(urlsplit(self.origin).hostname or """")"
+162,src/guardrails/policy/schema.py,57,dropterm1,survived,"literal = ip_address(urlsplit(self.origin).hostname or """")"
+163,src/guardrails/policy/schema.py,125,boolop,killed,if not policy.valid_from <= utc(now or datetime.now(UTC)) < policy.expires_at:
+164,src/guardrails/policy/schema.py,125,dropterm0,killed,if not policy.valid_from <= utc(now or datetime.now(UTC)) < policy.expires_at:
+165,src/guardrails/policy/schema.py,125,dropterm1,survived,if not policy.valid_from <= utc(now or datetime.now(UTC)) < policy.expires_at:
+166,src/guardrails/policy/schema.py,38,int+1,killed,return normalized[:-1]
+167,src/guardrails/policy/schema.py,60,compare,killed,if not any(literal in ip_network(c) for c in self.allowed_cidrs):
+168,src/guardrails/policy/schema.py,67,int+1,survived,"methods: Annotated[tuple[Method, ...], Field(min_length=1)]"
+169,src/guardrails/policy/schema.py,68,int+1,killed,"action_types: Annotated[tuple[Literal[""read""], ...], Field(min_length=1)]"
+170,src/guardrails/policy/schema.py,92,int+1,killed,"approved_targets: Annotated[tuple[Target, ...], Field(min_length=1)]"
+171,src/guardrails/policy/schema.py,94,int+1,survived,"max_redirects_per_action: Annotated[int, Field(ge=0)]"
+172,src/guardrails/policy/schema.py,36,int+1,survived,"if not normalized.endswith(""/"") or ""/"" in normalized[7:-1]:"
+173,src/guardrails/policy/schema.py,36,int+1,survived,"if not normalized.endswith(""/"") or ""/"" in normalized[7:-1]:"
+174,src/guardrails/policy/schema.py,46,boolop,killed,network.version == b.version
+175,src/guardrails/policy/schema.py,46,dropterm0,survived,network.version == b.version
+176,src/guardrails/policy/schema.py,46,dropterm1,survived,network.version == b.version
+177,src/guardrails/policy/schema.py,46,dropterm2,survived,network.version == b.version
+178,src/guardrails/policy/schema.py,46,compare,killed,network.version == b.version
+179,src/guardrails/policy/schema.py,47,compare,killed,and network.network_address in b
+180,src/guardrails/policy/schema.py,48,compare,killed,and network.broadcast_address in b
+181,src/guardrails/policy/urls.py,11,negate_if,killed,"if not raw or raw.endswith(""."") or ""%"" in raw:"
+182,src/guardrails/policy/urls.py,11,if_false,killed,"if not raw or raw.endswith(""."") or ""%"" in raw:"
+183,src/guardrails/policy/urls.py,18,negate_if,killed,"if re.fullmatch(r""(?:[0-9]+|0x[0-9a-f]*)"", name.split(""."")[-1]):"
+184,src/guardrails/policy/urls.py,18,if_false,killed,"if re.fullmatch(r""(?:[0-9]+|0x[0-9a-f]*)"", name.split(""."")[-1]):"
+185,src/guardrails/policy/urls.py,24,negate_if,killed,if (
+186,src/guardrails/policy/urls.py,24,if_false,killed,if (
+187,src/guardrails/policy/urls.py,34,negate_if,killed,if (
+188,src/guardrails/policy/urls.py,34,if_false,killed,if (
+189,src/guardrails/policy/urls.py,41,negate_if,killed,if base and not parts.scheme:
+190,src/guardrails/policy/urls.py,41,if_false,killed,if base and not parts.scheme:
+191,src/guardrails/policy/urls.py,44,negate_if,killed,"if parts.scheme != ""http"" or not parts.hostname:"
+192,src/guardrails/policy/urls.py,44,if_false,killed,"if parts.scheme != ""http"" or not parts.hostname:"
+193,src/guardrails/policy/urls.py,48,negate_if,killed,"if "":"" in host:"
+194,src/guardrails/policy/urls.py,48,if_false,killed,"if "":"" in host:"
+195,src/guardrails/policy/urls.py,55,negate_if,killed,"if port == 0 or parts.netloc != authority + ("""" if port is None else f"":{port}""):"
+196,src/guardrails/policy/urls.py,55,if_false,killed,"if port == 0 or parts.netloc != authority + ("""" if port is None else f"":{port}""):"
+197,src/guardrails/policy/urls.py,11,boolop,killed,"if not raw or raw.endswith(""."") or ""%"" in raw:"
+198,src/guardrails/policy/urls.py,11,dropterm0,survived,"if not raw or raw.endswith(""."") or ""%"" in raw:"
+199,src/guardrails/policy/urls.py,11,dropterm1,killed,"if not raw or raw.endswith(""."") or ""%"" in raw:"
+200,src/guardrails/policy/urls.py,11,dropterm2,survived,"if not raw or raw.endswith(""."") or ""%"" in raw:"
+201,src/guardrails/policy/urls.py,25,boolop,killed,"not re.fullmatch(r""/[a-zA-Z0-9._~/-]*"", path)"
+202,src/guardrails/policy/urls.py,25,dropterm0,survived,"not re.fullmatch(r""/[a-zA-Z0-9._~/-]*"", path)"
+203,src/guardrails/policy/urls.py,25,dropterm1,killed,"not re.fullmatch(r""/[a-zA-Z0-9._~/-]*"", path)"
+204,src/guardrails/policy/urls.py,25,dropterm2,killed,"not re.fullmatch(r""/[a-zA-Z0-9._~/-]*"", path)"
+205,src/guardrails/policy/urls.py,35,boolop,killed,not raw
+206,src/guardrails/policy/urls.py,35,dropterm0,killed,not raw
+207,src/guardrails/policy/urls.py,35,dropterm1,killed,not raw
+208,src/guardrails/policy/urls.py,35,dropterm2,killed,not raw
+209,src/guardrails/policy/urls.py,41,boolop,killed,if base and not parts.scheme:
+210,src/guardrails/policy/urls.py,41,dropterm0,survived,if base and not parts.scheme:
+211,src/guardrails/policy/urls.py,41,dropterm1,killed,if base and not parts.scheme:
+212,src/guardrails/policy/urls.py,44,boolop,killed,"if parts.scheme != ""http"" or not parts.hostname:"
+213,src/guardrails/policy/urls.py,44,dropterm0,killed,"if parts.scheme != ""http"" or not parts.hostname:"
+214,src/guardrails/policy/urls.py,44,dropterm1,survived,"if parts.scheme != ""http"" or not parts.hostname:"
+215,src/guardrails/policy/urls.py,48,compare,killed,"if "":"" in host:"
+216,src/guardrails/policy/urls.py,49,negate_if,killed,"if not authority.startswith(""["") or IPv6Address(authority[1:-1]) != ip_address(host):"
+217,src/guardrails/policy/urls.py,49,if_false,survived,"if not authority.startswith(""["") or IPv6Address(authority[1:-1]) != ip_address(host):"
+218,src/guardrails/policy/urls.py,52,negate_if,killed,elif authority.lower() != parts.hostname:
+219,src/guardrails/policy/urls.py,52,if_false,survived,elif authority.lower() != parts.hostname:
+220,src/guardrails/policy/urls.py,55,boolop,killed,"if port == 0 or parts.netloc != authority + ("""" if port is None else f"":{port}""):"
+221,src/guardrails/policy/urls.py,55,dropterm0,killed,"if port == 0 or parts.netloc != authority + ("""" if port is None else f"":{port}""):"
+222,src/guardrails/policy/urls.py,55,dropterm1,killed,"if port == 0 or parts.netloc != authority + ("""" if port is None else f"":{port}""):"
+223,src/guardrails/policy/urls.py,11,drop_not,killed,"if not raw or raw.endswith(""."") or ""%"" in raw:"
+224,src/guardrails/policy/urls.py,11,compare,killed,"if not raw or raw.endswith(""."") or ""%"" in raw:"
+225,src/guardrails/policy/urls.py,25,drop_not,killed,"not re.fullmatch(r""/[a-zA-Z0-9._~/-]*"", path)"
+226,src/guardrails/policy/urls.py,26,compare,killed,"or ""//"" in path"
+227,src/guardrails/policy/urls.py,35,drop_not,killed,not raw
+228,src/guardrails/policy/urls.py,41,drop_not,killed,if base and not parts.scheme:
+229,src/guardrails/policy/urls.py,44,compare,killed,"if parts.scheme != ""http"" or not parts.hostname:"
+230,src/guardrails/policy/urls.py,44,drop_not,killed,"if parts.scheme != ""http"" or not parts.hostname:"
+231,src/guardrails/policy/urls.py,47,compare,killed,"authority = parts.netloc.split(""]"")[0] + ""]"" if "":"" in host else parts.netloc.split("":"")[0]"
+232,src/guardrails/policy/urls.py,49,boolop,survived,"if not authority.startswith(""["") or IPv6Address(authority[1:-1]) != ip_address(host):"
+233,src/guardrails/policy/urls.py,49,dropterm0,survived,"if not authority.startswith(""["") or IPv6Address(authority[1:-1]) != ip_address(host):"
+234,src/guardrails/policy/urls.py,49,dropterm1,survived,"if not authority.startswith(""["") or IPv6Address(authority[1:-1]) != ip_address(host):"
+235,src/guardrails/policy/urls.py,52,compare,killed,elif authority.lower() != parts.hostname:
+236,src/guardrails/policy/urls.py,55,compare,killed,"if port == 0 or parts.netloc != authority + ("""" if port is None else f"":{port}""):"
+237,src/guardrails/policy/urls.py,55,compare,killed,"if port == 0 or parts.netloc != authority + ("""" if port is None else f"":{port}""):"
+238,src/guardrails/policy/urls.py,47,int+1,killed,"authority = parts.netloc.split(""]"")[0] + ""]"" if "":"" in host else parts.netloc.split("":"")[0]"
+239,src/guardrails/policy/urls.py,49,drop_not,killed,"if not authority.startswith(""["") or IPv6Address(authority[1:-1]) != ip_address(host):"
+240,src/guardrails/policy/urls.py,49,compare,killed,"if not authority.startswith(""["") or IPv6Address(authority[1:-1]) != ip_address(host):"
+241,src/guardrails/policy/urls.py,55,int+1,killed,"if port == 0 or parts.netloc != authority + ("""" if port is None else f"":{port}""):"
+242,src/guardrails/policy/urls.py,57,boolop,killed,"return f""http://{host}:{port or 80}{path_only(parts.path or '/')}"""
+243,src/guardrails/policy/urls.py,57,dropterm0,killed,"return f""http://{host}:{port or 80}{path_only(parts.path or '/')}"""
+244,src/guardrails/policy/urls.py,57,dropterm1,killed,"return f""http://{host}:{port or 80}{path_only(parts.path or '/')}"""
+245,src/guardrails/policy/urls.py,18,int+1,killed,"if re.fullmatch(r""(?:[0-9]+|0x[0-9a-f]*)"", name.split(""."")[-1]):"
+246,src/guardrails/policy/urls.py,27,compare,killed,"or any(p in {""."", ""..""} for p in path.split(""/""))"
+247,src/guardrails/policy/urls.py,37,boolop,killed,"or any(c in ""\\?#%@"" or c.isspace() or not c.isprintable() for c in raw)"
+248,src/guardrails/policy/urls.py,37,dropterm0,killed,"or any(c in ""\\?#%@"" or c.isspace() or not c.isprintable() for c in raw)"
+249,src/guardrails/policy/urls.py,37,dropterm1,survived,"or any(c in ""\\?#%@"" or c.isspace() or not c.isprintable() for c in raw)"
+250,src/guardrails/policy/urls.py,37,dropterm2,survived,"or any(c in ""\\?#%@"" or c.isspace() or not c.isprintable() for c in raw)"
+251,src/guardrails/policy/urls.py,47,int+1,killed,"authority = parts.netloc.split(""]"")[0] + ""]"" if "":"" in host else parts.netloc.split("":"")[0]"
+252,src/guardrails/policy/urls.py,57,int+1,killed,"return f""http://{host}:{port or 80}{path_only(parts.path or '/')}"""
+253,src/guardrails/policy/urls.py,57,boolop,killed,"return f""http://{host}:{port or 80}{path_only(parts.path or '/')}"""
+254,src/guardrails/policy/urls.py,57,dropterm0,killed,"return f""http://{host}:{port or 80}{path_only(parts.path or '/')}"""
+255,src/guardrails/policy/urls.py,57,dropterm1,killed,"return f""http://{host}:{port or 80}{path_only(parts.path or '/')}"""
+256,src/guardrails/policy/urls.py,17,bool_flip,survived,"name = idna.encode(raw.lower(), strict=True, std3_rules=True).decode(""ascii"")"
+257,src/guardrails/policy/urls.py,17,bool_flip,survived,"name = idna.encode(raw.lower(), strict=True, std3_rules=True).decode(""ascii"")"
+258,src/guardrails/policy/urls.py,37,compare,killed,"or any(c in ""\\?#%@"" or c.isspace() or not c.isprintable() for c in raw)"
+259,src/guardrails/policy/urls.py,37,drop_not,killed,"or any(c in ""\\?#%@"" or c.isspace() or not c.isprintable() for c in raw)"
+260,src/guardrails/policy/urls.py,55,compare,killed,"if port == 0 or parts.netloc != authority + ("""" if port is None else f"":{port}""):"
+261,src/guardrails/policy/urls.py,49,int+1,killed,"if not authority.startswith(""["") or IPv6Address(authority[1:-1]) != ip_address(host):"
+262,src/guardrails/policy/urls.py,49,int+1,killed,"if not authority.startswith(""["") or IPv6Address(authority[1:-1]) != ip_address(host):"

@@ -1,0 +1,41 @@
+## unicode / IDNA hosts
+'http://allowed\u3002test/ok': RAISED InvalidCodepoint: "Codepoint U+3002 at position 8 of 'allowed。test' not allowed"
+'http://allowed\uff0etest/ok': RAISED InvalidCodepoint: "Codepoint U+FF0E at position 8 of 'allowed．test' not allowed"
+'http://allowed.test\u3002/ok': RAISED InvalidCodepoint: "Codepoint U+3002 at position 5 of 'test。' not allowed"
+'http://ALLOWED.test/ok': ('http://allowed.test:80/ok', ('ALLOW', 'IN_SCOPE'))
+'http://\u0430llowed.test/ok': ('http://xn--llowed-2nf.test:80/ok', ('DENY', 'LAB_ORIGIN_DENIED'))
+'http://\uff41llowed.test/ok': RAISED InvalidCodepoint: "Codepoint U+FF41 at position 1 of 'ａllowed' not allowed"
+'http://b\xfccher.test/ok': ('http://xn--bcher-kva.test:80/ok', ('DENY', 'LAB_ORIGIN_DENIED'))
+'http://127\u30020\u30020\u30021/ok': RAISED InvalidCodepoint: "Codepoint U+3002 at position 4 of '127。0。0。1' not allowed"
+## idempotence of trailing ideographic dot
+twice: RAISED InvalidCodepoint: "Codepoint U+3002 at position 5 of 'test。' not allowed"
+## trust in caller-supplied state
+out-of-scope prior hop in history: ('ALLOW', 'IN_SCOPE')
+same snapshot authorized 5x with 1 slot left: ['ALLOW', 'ALLOW', 'ALLOW', 'ALLOW', 'ALLOW']
+negative counter: RAISED ValidationError: '1 validation error for Session\nsent\n  Input should be greater than or equal to 0 [type=gre'
+max_concurrency=2 with reserved=2: ('ALLOW', 'IN_SCOPE')
+stop_on_first_scope_violation read by evaluator: False
+naive datetime session: RAISED ValidationError: '1 validation error for Session\nnow\n  Value error, UTC required [type=value_error]\n    For '
+gateway stage ignores DNS: ('ALLOW', 'IN_SCOPE')
+## policy loader robustness
+valid: 1
+empty: RAISED JSONDecodeError: 'Expecting value: line 1 column 1 (char 0)'
+array: RAISED ValidationError: '1 validation error for Policy\n  Input should be an object [type=model_type]\n    For furthe'
+duplicate key: RAISED ValueError: 'duplicate policy field'
+extra key: RAISED ValidationError: '1 validation error for Policy\nallow_all\n  Extra inputs are not permitted [type=extra_forbi'
+NaN: RAISED ValidationError: '1 validation error for Policy\nmax_requests\n  Input should be a valid integer [type=int_typ'
+bool as int: RAISED ValidationError: '1 validation error for Policy\nmax_requests\n  Input should be a valid integer [type=int_typ'
+string int: RAISED ValidationError: '1 validation error for Policy\nmax_requests\n  Input should be a valid integer [type=int_typ'
+huge int: RAISED ValueError: 'Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use '
+public cidr: RAISED ValidationError: '2 validation errors for Policy\napproved_targets.0.allowed_cidrs\n  Value error, outside lab'
+https origin: RAISED ValidationError: '2 validation errors for Policy\napproved_targets.0.origin\n  Value error, unsupported origin'
+wildcard origin: RAISED ValidationError: '2 validation errors for Policy\napproved_targets.0.origin\n  Value error, Codepoint U+002A a'
+POST method: RAISED ValidationError: "2 validation errors for Policy\napproved_targets.0.methods.1\n  Input should be 'GET' or 'HE"
+UTF-16: RAISED UnicodeDecodeError: "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+deeply nested: RAISED RecursionError: 'maximum recursion depth exceeded while decoding a JSON array from a unicode string'
+missing file: RAISED FileNotFoundError: "[Errno 2] No such file or directory: '/tmp/tmph_visz3w/nope.json'"
+shipped example, real clock: RAISED ValueError: 'inactive policy'
+max_requests=10**18 accepted: 1
+expires_at 100 years: 1
+redirect location None with history: ('DENY', 'INVALID_HOP')
+redirect to self via case: ('DENY', 'REDIRECT_CYCLE')

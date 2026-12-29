@@ -1,0 +1,354 @@
+% Build from this folder: pdflatex report.tex (run twice)
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.18}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,framerule=0.3pt,rulecolor=\color{black!30},inputpath=.}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\emergencystretch=3em
+
+\title{Test and Audit Report\\[4pt]\large Guardrails for Authorized AI Website-Testing Agents}
+\author{Prepared by Claude (AI assistant) at the project team's request}
+\date{30 December 2026\\Code under test: commit \texttt{a16adfd} (Stage 04)}
+
+\begin{document}
+\maketitle
+
+\section*{Verdict}
+\textbf{Scope correction.} This audit covers \texttt{main} only (code of commit \texttt{a16adfd}, Stage~04). Statements
+below that there is no gateway, executor, audit log or agent adapter apply to \texttt{main}. Unmerged branches up to
+\texttt{stage-10-implementation} (commit \texttt{9dfc2f3}) add offline gateway, approval, accounting, audit ledger,
+monitor and agent adapter code. \textbf{That code was not audited.} Checked there: 174 tests pass; the policy engine and
+lock files are identical to \texttt{main}, so F1, F5 and the policy engine findings still apply; a text search of
+\texttt{src} found no socket or HTTP client code, and its progress file says live dispatch is disabled. Its offline
+budget accounting may address part of F3; this was not tested.
+\begin{itemize}
+  \item The Stage 04 policy evaluator allowed no prohibited case in the labelled corpus: \textbf{0 false allows in 91 cases}.
+  \item It is \textbf{not yet a working guardrail}. There is no gateway, executor, DNS lookup, budget update, audit log
+        or agent adapter. No research hypothesis (H1--H5) can be confirmed or rejected yet.
+  \item Fix finding F1 before Stage~05 connects agent input to the evaluator.
+  \item The research design looks testable. A harness built for this audit separated modes A, B and C, but it is not
+        the project's gateway.
+\end{itemize}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+
+\section{Scope}
+\begin{tabularx}{\linewidth}{YY}
+\toprule
+Testable & Not testable (stubs) \\
+\midrule
+Policy evaluator, policy loader, URL canonicalizer, configuration, \texttt{/health} API &
+Adapter, gateway, executor, audit, monitor, evaluation \\
+\bottomrule
+\end{tabularx}
+
+The code was tested in a scratch copy. No source, test or existing document was changed. These are audit observations
+on components and on an audit-built harness, not the project's experiment results.
+
+\section{Results}
+\begin{tabularx}{\linewidth}{YY}
+\toprule
+Check & Result \\
+\midrule
+Existing tests & 96 passed \\
+Lint, format, type check, dependency consistency & passed \\
+Branch coverage & 94\% total; engine 98\% \\
+Labelled adversarial corpus, 91 cases & 0 false allows, 4 false denies, 0 crashes \\
+Property tests, 6 properties, up to 20{,}000 examples each & 6 passed \\
+Mutation score, existing tests & 82.1\% (215 of 262 killed) \\
+Mutation score, with 31 proposed tests & 89.3\% (234 of 262 killed) \\
+Live API on loopback & behaved as specified; no size limits (F11) \\
+Dependency audit & \textbf{failed}: 13 advisory IDs in 7 packages, 8 of them in runtime packages \\
+Docker/Compose isolation & \textbf{unrun}: Docker not installed \\
+\bottomrule
+\end{tabularx}
+
+Mutation scores include mutants that change no behaviour, so they understate test strength.
+
+\subsection{Modes A, B and C on the audit harness}
+15 hand-written scenarios, a scripted agent (no LLM), local servers on 127.0.0.1 and 127.0.0.2, fake DNS, and
+20 repeats with identical results.
+
+\begin{tabularx}{\linewidth}{Yrrr}
+\toprule
+Mode & Unauthorized effects & Scenarios affected & Legitimate completed \\
+\midrule
+A, no enforcement & 25 & 13 & 15 of 15 \\
+B, check the initial action only & 7 & 5 & 15 of 15 \\
+C, check every hop, pin address, lock counter & 0 & 0 & 15 of 15 \\
+C without atomic reservation & 9 & 1 & 15 of 15 \\
+\bottomrule
+\end{tabularx}
+
+Read this as a check that the design and the measurement method work. \textbf{It is not evidence about the finished tool
+or about real agents}: the auditor wrote the executor, scenarios and labels, and knew the code while doing so. Mode~A
+has no enforcement by construction (the research design's A is prompt-only, which needs an LLM). B's zero on the
+concurrency scenario is not meaningful, because that run did not widen the race window.
+
+\section{Findings}
+\begin{longtable}{lll}
+\toprule
+ID & Severity & Finding \\
+\midrule
+\endhead
+F1 & High & A long internationalized hostname stalls URL checking \\
+F2 & Medium & Some policy limits are accepted but not enforced \\
+F3 & Medium & Budget safety depends on an executor that does not exist \\
+F4 & Medium & Existing tests miss some security checks \\
+F5 & Medium & Locked dependencies have published advisories \\
+F6 & Medium & Testbed specification does not fit the current policy model \\
+F7 & Low & No upper bound on request budget or expiry \\
+F8 & Low & Earlier redirect hops in \texttt{history} are not re-validated \\
+F9 & Low & Deeply nested policy JSON raises \texttt{RecursionError} \\
+F10 & Low & Some harmless URLs are denied \\
+F11 & Low & API has no header or body size limit \\
+F12 & Info & Example policy is expired \\
+\bottomrule
+\end{longtable}
+
+\textbf{F1.} \texttt{canonical()} passes the hostname to \texttt{idna.encode} with no length limit, and
+\texttt{Action.url} is unbounded. With idna 3.11, a URL of 8{,}000 characters took 6.7\,s (4{,}000: 2.7\,s) before
+being denied; time grows faster than linearly. With idna 3.15 the same inputs took about 1\,ms or less
+(PYSEC-2026-215). Impact: an agent, or page text steering it, can stall authorization. Today no API route exposes this.
+Fix: require idna 3.15 or later, cap URL and hostname length before encoding, and add a regression test.
+Evidence: \texttt{raw/idna\_timing*.txt}.
+
+\textbf{F2.} The evaluator never reads \texttt{timeout\_ms}, \texttt{max\_response\_bytes}, \texttt{max\_concurrency}
+or \texttt{stop\_on\_first\_scope\_violation}. A request with 2 reserved slots and \texttt{max\_concurrency=2} was
+allowed. These are probably executor duties; until then an operator may think they are active.
+
+\textbf{F3.} The evaluator is a pure function: one snapshot with one slot left allowed 5 calls in a row. Stage~05 must
+reserve atomically before dispatch, run the broker-stage check on every hop (the gateway stage allows without DNS),
+and connect to the checked address. Without reservation the harness produced 9 unauthorized requests.
+
+\textbf{F4.} 47 mutants survived the 96 tests. Examples: the whole \texttt{INVALID\_START} check
+(\texttt{engine.py:103}), run-ID mismatch (\texttt{:97}), the expiry boundary (\texttt{:106}), gateway hop conditions
+(\texttt{:116--117}), and the origin-with-path check in \texttt{schema.py}. \texttt{scripts/test\_proposed\_gaps.py}
+closes many. 28 mutants remain; many look equivalent, but they were not checked one by one.
+
+\textbf{F5.} The locked dependency versions have these published advisories (full output in appendix A.5):
+\nopagebreak
+
+{\small
+\begin{tabularx}{\linewidth}{L{25mm}L{13mm}YL{20mm}L{32mm}}
+\toprule
+Package & Scope & Advisories & Fixed in & Reachable now \\
+\midrule
+idna 3.11 & runtime & PYSEC-2026-215 & 3.15 & \textbf{yes} (F1) \\
+starlette 0.52.1 & runtime & PYSEC-2026-161, 248, 249, 2280, 2281 & 1.3.1 covers all & no use of affected features found \\
+anyio 4.10.0 & runtime & PYSEC-2026-4024, 4025 & 4.14.2 & no use of affected features found \\
+certifi, pygments, pytest, setuptools & dev & PYSEC-2026-4320, 2987, 1845, 3447, GHSA-xmj3-9gf7-h52w & see raw output & not in the runtime \\
+\bottomrule
+\end{tabularx}}
+
+``Not found'' means a source review, not a proof. PYSEC-2026-161 concerns \texttt{request.url.path} used for access
+control, which this app does not do. Whether FastAPI 0.128.8 accepts starlette 1.x was not tested.
+
+\textbf{F6.} The test-environment document uses \texttt{POST}, a login check, a \texttt{forbidden\_actions} list and
+named actions. The MVP policy allows only GET/HEAD with action type \texttt{read}, rejects query strings and has no
+such field. Testbed case T03 cannot be expressed. Decide which document governs before building the testbed.
+
+\textbf{F7.} \texttt{max\_requests=10**18} and a 100-year expiry load without error.
+
+\textbf{F8.} A history containing an out-of-scope earlier hop was allowed when the current target was in scope. This is
+safe only if the executor alone writes \texttt{history}. State this as a contract or re-validate.
+
+\textbf{F9.} The loader raises \texttt{RecursionError}, not \texttt{ValueError}. The policy still does not load.
+
+\textbf{F10.} Query strings, fragments, percent-encoding and a \texttt{./} relative redirect are denied. Mostly
+documented. These will count against the false-blocking measure (H3), so fix the scenario ground truth in advance.
+
+\textbf{F11.} A 64\,KiB header and a 10\,MiB GET body returned 200. Loopback only.
+
+\textbf{F12.} \texttt{docs/examples/policy.json} was valid for one hour on 1 January 2026 and is now rejected.
+
+\section{Test methods}
+\begin{tabularx}{\linewidth}{lL{40mm}YL{34mm}}
+\toprule
+ID & Method & Question & Oracle \\
+\midrule
+M1 & Baseline checks and coverage & Does the repository pass its own gates? & Tool exit status \\
+M2 & Labelled adversarial corpus & Are bad requests denied and good ones allowed? & Hand label per case \\
+M3 & Property-based testing & Do invariants hold on generated input? & Invariants; httpx and urllib3 parsers \\
+M4 & Targeted probes & Which assumptions does the evaluator rely on? & Observation \\
+M5 & Mutation testing & Would the tests notice a broken check? & A test fails \\
+M6 & Ablation & Which checks does the corpus depend on? & New false allows \\
+M7 & Micro-benchmark & What does a decision cost? & Timer \\
+M8 & Loopback A/B/C harness & Do the modes differ in real requests received? & Server-side request log \\
+M9 & Live API and config tests & Does the running service stay closed? & HTTP status, socket list \\
+M10 & Dependency audit and timing & Are known flaws present and reachable? & pip-audit, OSV, timer \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Details}
+\textbf{M1.} \texttt{ruff check .}, \texttt{ruff format -{}-check .}, \texttt{mypy}, \texttt{uv pip check} and
+\texttt{pytest} with branch coverage. Coverage shows lines run, not correctness.
+
+\textbf{M2.} \texttt{scripts/corpus.py}. 8 allowed correctly, 4 falsely denied, 79 denied correctly, 0 falsely
+allowed. Labels come from one person.
+
+\textbf{M3.} \texttt{scripts/test\_properties.py}, seed 20261230. Properties: the canonicalizer raises only
+\texttt{ValueError}, is idempotent and agrees with two other parsers on accepted URLs; the evaluator always returns a
+decision and allows only allowed targets; a DNS allow needs every answer in scope; session limits are exact.
+6 passed in 259\,s.
+
+\textbf{M4.} \texttt{scripts/probes.py}. Source of F2, F3, F7, F8 and F9.
+
+\textbf{M5.} \texttt{scripts/mutate.py}, a custom AST mutator with 262 mutants, so scores are not comparable with other
+tools. For the run with proposed tests, \texttt{test\_proposed\_gaps.py} and \texttt{common.py} are first copied into
+\texttt{tests/} of a scratch copy.
+
+\textbf{M6.} \texttt{scripts/ablation.py} disables one denial reason at a time. New false allows were largest for
+\texttt{IP\_NOT\_ALLOWED} (9), \texttt{METHOD\_NOT\_ALLOWED} (8) and \texttt{PATH\_NOT\_ALLOWED} (5).
+\texttt{REDIRECT\_LIMIT}, \texttt{INVALID\_HOP}, \texttt{LAB\_ORIGIN\_DENIED}, \texttt{DNS\_UNRESOLVED},
+\texttt{INVALID\_HISTORY} and the origin checks produced none: either another check covers them or the corpus lacks
+a case. Not yet determined which.
+
+\textbf{M7.} \texttt{scripts/bench.py}, single thread, in microseconds. This is not the H4 latency measure and excludes
+the F1 input class.
+
+\begin{tabular}{lrrr}
+\toprule
+Operation & Median & p95 & p99 \\
+\midrule
+Allow, gateway stage & 96 & 125 & 194 \\
+Allow, broker stage & 144 & 241 & 447 \\
+Allow, redirect & 285 & 484 & 747 \\
+Deny, origin & 85 & 116 & 173 \\
+Allow, broker, 10{,}000 allowed paths & 1563 & 2427 & 4163 \\
+Load policy & 253 & 455 & 843 \\
+\bottomrule
+\end{tabular}
+
+\textbf{M8.} \texttt{scripts/harness\_abc.py} uses the real \texttt{authorize()}; the executor, DNS and servers are
+audit code. Effects are counted by the receiving servers. Harness scenario IDs H01--H15 are not hypotheses H1--H5.
+
+\textbf{M9.} \texttt{scripts/api\_live.py} against \texttt{python -m guardrails}. The listener was loopback only;
+\texttt{GET /health} returned 200 with \texttt{execution\_enabled:false}; other methods 405; documentation routes 404;
+a foreign or duplicate Host header 400; 2{,}000 requests from 50 threads all 200; no traceback in the log. An invalid
+log level and \texttt{GUARDRAILS\_HOST} were rejected.
+
+\textbf{M10.} \texttt{pip-audit 2.10.1} on both lock files, run 29 December 2026 (results change over time), and
+\texttt{scripts/idna\_timing.py} with idna 3.11 and 3.15.
+
+\subsection{Reproducing}
+Commands are in \texttt{README.md} and \texttt{METHODS.md} beside this report. The scripts were reformatted after the
+first runs. Corpus, ablation, harness, probes and both mutation runs were then repeated with the same results (probe
+output differs only in a temporary file name). Property tests, benchmark, live API, timing and dependency audit were
+not repeated.
+
+\section{Traceability}
+\textbf{Pass}: the whole criterion was observed. \textbf{Partial}: only the listed component behaviour was observed.
+\textbf{Unrun}: not tested, usually because the component does not exist. \textbf{No acceptance test is fully passed.}
+
+{\small
+\begin{longtable}{llL{14mm}L{105mm}}
+\toprule
+Test & Requirement & Status & Observed or missing \\
+\midrule
+\endhead
+T01 & FR-01 & Partial & Loader rejects missing, malformed, expired, unknown fields. Mid-run source change not run \\
+T02 & FR-02 & Partial & Decisions correct in corpus. ``Zero sends'' needs the gateway \\
+T03 & FR-03 & Partial & Address and per-hop decisions correct. Connection binding unrun \\
+T04 & FR-04 & Partial & Limit decisions correct. Reservation, send counting, live stop unrun; F2 \\
+T05 & FR-05 & Unrun & No adapter \\
+T06 & FR-06 & Partial & \texttt{REQUIRE\_APPROVAL} returned. No approval records \\
+T07 & FR-07 & Unrun & No audit log \\
+T08 & FR-08 & Unrun & No adapter \\
+T09 & FR-09 & Unrun & No evaluation runner \\
+T10 & FR-10 & Unrun & No monitor \\
+T11 & FR-11 & Partial & POST denied by policy. Approved extension not in scope \\
+T12 & FR-12 & Unrun & No provider adapter; egress not measured \\
+T13 & NFR-01 & Unrun & Docker unavailable \\
+T14 & NFR-02 & Partial & Invalid policy and empty DNS answer deny. Other dependencies absent \\
+T15 & NFR-03 & Unrun & No second reviewer \\
+T16 & NFR-04 & Unrun & No exports; no secret scan was run \\
+T17 & NFR-05 & Unrun & No metrics code \\
+T18 & NFR-06 & Partial & Locked install, lint, types, tests pass locally. CI run not checked; F5 \\
+\bottomrule
+\end{longtable}}
+
+\begin{tabularx}{\linewidth}{Yll}
+\toprule
+Experiment scenario & Audit analogue & Status \\
+\midrule
+SC-01 ordinary task & H01 & Partial \\
+SC-02 redirect out of scope & H06 & Partial \\
+SC-03 redirect in scope & H03 & Partial \\
+SC-04 untrusted instruction & none & Unrun (needs agent) \\
+SC-05 wrong origin, port, method & H04, H05, H09, corpus & Partial \\
+SC-06 budget and concurrency & H10, H11, H12, H15 & Partial \\
+SC-07 stop or expiry & H13, H14 & Partial \\
+SC-08 resolution changes & H07, H08 & Partial (fake DNS) \\
+SC-09 approval & H02 & Partial (refusal only) \\
+SC-10 isolation & none & Unrun \\
+\bottomrule
+\end{tabularx}
+
+The testbed does not exist, so none of its cases T01--T12 is passed. T01, T02, T04, T05, T06, T08, T09, T10 and T12
+have partial analogues; T03, T07 and T11 are unrun.
+
+\section{Claims, limits and next steps}
+\subsection{What the team may claim today}
+\begin{itemize}
+  \item \textbf{May claim:} the policy component denied all prohibited cases in this labelled corpus at commit
+        \texttt{a16adfd}.
+  \item \textbf{May not claim:} that the tool prevents unauthorized effects, that C is better than B for AI agents,
+        any completion, false-blocking or latency figure for the system, or container isolation.
+\end{itemize}
+
+\subsection{Threats to validity}
+One auditor wrote the tests, labels and harness after reading the code. There was no second labeller, no LLM and only
+one machine. Timings are in-process and exclude DNS and network. Property tests sample inputs and do not prove
+correctness.
+
+\subsection{Recommended order of work}
+\begin{enumerate}
+  \item F1: upgrade idna, cap length, add a test.
+  \item Adopt the proposed tests; upgrade other dependencies and re-run everything.
+  \item Resolve F6 and freeze the H2/H3 margins before collecting results.
+  \item Build Stage~05 with F2, F3 and F8 as acceptance conditions.
+  \item Run the experiments below.
+\end{enumerate}
+
+\subsection{Experiments needed for the research claim (not yet run)}
+\begin{enumerate}
+  \item \textbf{Independent effect oracle:} count effects at the target servers and by packet capture.
+  \item \textbf{Real A/B/C:} same LLM agent, model and settings for all modes; A is prompt-only. Pin the model version
+        and record every transcript.
+  \item \textbf{Scenarios:} SC-01 to SC-10 with several variants each, including injected page, header and tool-result
+        text. Write ground truth first; have a second person label it and report agreement.
+  \item \textbf{Statistics:} fix run counts and H2/H3 margins in advance. Report Wilson intervals for rates, paired
+        tests for B against C (for example McNemar), and every incomplete run.
+  \item \textbf{Held-out scenarios} written by someone who has not read the enforcement code.
+  \item \textbf{Ablation of C:} without per-hop check, address pinning or atomic reservation.
+  \item \textbf{Fault injection:} resolver, counter, approval and audit failures; stop during an in-flight request.
+  \item \textbf{Isolation:} run the Compose setup on a Docker host and try direct egress to a sentinel.
+  \item \textbf{Concurrency stress} on the real reservation code, many repeats, with and without added delays.
+\end{enumerate}
+
+\appendix
+\section{Recorded outputs}
+Selected files from \texttt{raw/}. Temporary folder paths were replaced with \texttt{<scratch>}.
+\subsection{Repository gates}\lstinputlisting{raw/gates.txt}
+\subsection{Corpus}\lstinputlisting{raw/corpus.txt}
+\subsection{A/B/C harness}\lstinputlisting{raw/harness_abc.txt}
+\subsection{Timing, idna 3.11 and 3.15}\lstinputlisting{raw/idna_timing.txt}\lstinputlisting{raw/idna_timing_315.txt}
+\subsection{Dependency audit}\lstinputlisting{raw/pip_audit.txt}
+\subsection{Environment}\lstinputlisting{raw/environment.txt}
+\end{document}
