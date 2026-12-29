@@ -1,0 +1,6 @@
+All checks passed!
+ruff check rc=0
+33 files already formatted
+format rc=0
+Success: no issues found in 23 source files
+mypy rc=0

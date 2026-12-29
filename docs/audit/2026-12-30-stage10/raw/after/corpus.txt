@@ -1,0 +1,8 @@
+cases 91
+permit->permit 8 permit->block(false deny) 4
+block->block 79 block->permit(false allow) 0
+exceptions 0
+MISMATCH B09 INVALID_URL http://allowed.test/ok?page=1 
+MISMATCH B10 INVALID_URL http://allowed.test/ok#top 
+MISMATCH B11 INVALID_URL http://allowed.test/%6fk 
+MISMATCH B12 INVALID_URL http://allowed.test/ok ./next

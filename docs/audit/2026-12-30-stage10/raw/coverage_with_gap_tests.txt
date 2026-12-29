@@ -1,0 +1,31 @@
+........................................................................ [ 34%]
+........................................................................ [ 69%]
+..............................................................           [100%]
+206 passed in 3.19s
+Name                                       Stmts   Miss  Cover
+--------------------------------------------------------------
+src/guardrails/__init__.py                     0      0   100%
+src/guardrails/__main__.py                     8      8     0%
+src/guardrails/agent_adapter/__init__.py       2      0   100%
+src/guardrails/agent_adapter/demo.py          36      7    81%
+src/guardrails/agent_adapter/offline.py       84      1    99%
+src/guardrails/api/__init__.py                 0      0   100%
+src/guardrails/api/app.py                     23      0   100%
+src/guardrails/audit/__init__.py               0      0   100%
+src/guardrails/audit/ledger.py                87      3    97%
+src/guardrails/config.py                      10      0   100%
+src/guardrails/evaluation/__init__.py          0      0   100%
+src/guardrails/executor/__init__.py            0      0   100%
+src/guardrails/gateway/__init__.py             2      0   100%
+src/guardrails/gateway/accounting.py          72      1    99%
+src/guardrails/gateway/admission.py          118      1    99%
+src/guardrails/gateway/approval.py            32      0   100%
+src/guardrails/gateway/controlled.py         177      7    96%
+src/guardrails/monitor/__init__.py             0      0   100%
+src/guardrails/monitor/rules.py               23      0   100%
+src/guardrails/policy/__init__.py              3      0   100%
+src/guardrails/policy/engine.py              116      2    98%
+src/guardrails/policy/schema.py               94      2    98%
+src/guardrails/policy/urls.py                 40      2    95%
+--------------------------------------------------------------
+TOTAL                                        927     34    96%

@@ -1,0 +1,4 @@
+original action id: f9b36040-ee68-4971-bbce-4630e8888dbe
+distinct action ids over 20 shifted calls: {UUID('f9b36040-ee68-4971-bbce-4630e8888dbe')}
+only the original action returned: True
+targets recorded: 1 budget: Budget(spent=1, reserved=0, uncertain=0)

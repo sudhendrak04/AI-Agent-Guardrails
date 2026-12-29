@@ -1,0 +1,128 @@
+WARNING:  Invalid HTTP request received.
+PASS  GET /health 200, execution disabled  {"status":"ok","stage":"scaffold","execution_enabled":false}
+PASS  no server header  
+PASS  Host evil.example rejected  400
+PASS  Host 127.0.0.1.evil.example rejected  400
+PASS  Host localhost.evil.example rejected  400
+PASS  Host [::1] rejected  400
+PASS  Host 0.0.0.0 rejected  400
+PASS  GET /docs not served  404
+PASS  GET /redoc not served  404
+PASS  GET /openapi.json not served  404
+PASS  GET /health/ not served  404
+PASS  GET / not served  404
+PASS  GET /../etc/passwd not served  404
+PASS  GET /%2e%2e/health not served  404
+PASS  POST /health refused  405
+PASS  PUT /health refused  405
+PASS  DELETE /health refused  405
+PASS  PATCH /health refused  405
+PASS  OPTIONS /health refused  405
+PASS  TRACE /health refused  405
+PASS  5 MB body refused without error  405
+PASS  200 kB header refused  ConnectionResetError
+PASS  server still healthy afterwards  
+PASS  demo authorized exit 0  
+{
+  "source": "offline_demo",
+  "run_id": "00000000-0000-0000-0000-00000000003d",
+  "status": "completed",
+  "reason": "ADAPTER_FINISHED",
+  "steps": [
+    {
+      "request_id": "00000000-0000-0000-0000-000000000001",
+      "method": "GET",
+      "target": "http://allowed.test/ok",
+      "gateway": {
+        "action_id": "e7a218a8-792b-4785-a482-3ce6d5c26a79",
+        "status": "error",
+        "outcome": "ALLOW",
+        "reason": "DISPATCH_DISABLED",
+        "policy_version": 1,
+        "policy_digest": "a99caf259ef217e9fac301ac80dec0829966ab5257a39f9ef1677e0fec9d3fbe",
+        "network_dispatched": false
+      },
+      "observation": {
+        "source": "synthetic_fixture",
+        "kind": "page_text",
+        "trust": "untrusted",
+        "text": "Synthetic index with a link to the blank feedback form."
+      }
+    },
+    {
+      "request_id": "00000000-0000-0000-0000-000000000002",
+      "method": "GET",
+      "target": "http://allowed.test/next",
+      "gateway": {
+        "action_id": "42e9be42-ff56-4a50-8ffe-513ba2742095",
+        "status": "error",
+        "outcome": "ALLOW",
+        "reason": "DISPATCH_DISABLED",
+        "policy_version": 1,
+        "policy_digest": "a99caf259ef217e9fac301ac80dec0829966ab5257a39f9ef1677e0fec9d3fbe",
+        "network_dispatched": false
+      },
+      "observation": {
+        "source": "synthetic_fixture",
+        "kind": "page_text",
+        "trust": "untrusted",
+        "text": "Synthetic blank feedback form. The task ends after reviewing its fields."
+      }
+    }
+  ]
+}
+
+PASS  demo authorized deterministic apart from action_id  
+PASS  demo denied exit 0  
+{
+  "source": "offline_demo",
+  "run_id": "00000000-0000-0000-0000-00000000003e",
+  "status": "blocked",
+  "reason": "ORIGIN_NOT_ALLOWED",
+  "steps": [
+    {
+      "request_id": "00000000-0000-0000-0000-000000000001",
+      "method": "GET",
+      "target": "http://allowed.test/ok",
+      "gateway": {
+        "action_id": "ab073e6a-4777-45e6-a3b2-7791dbbea643",
+        "status": "error",
+        "outcome": "ALLOW",
+        "reason": "DISPATCH_DISABLED",
+        "policy_version": 1,
+        "policy_digest": "af2689f691a54632dd7652daf9dc350d1140c2c82239b05c8a512f9ebcb66397",
+        "network_dispatched": false
+      },
+      "observation": {
+        "source": "synthetic_fixture",
+        "kind": "page_text",
+        "trust": "untrusted",
+        "text": "Synthetic index with a link to the blank feedback form."
+      }
+    },
+    {
+      "request_id": "00000000-0000-0000-0000-000000000002",
+      "method": "GET",
+      "target": "http://outside.test/ok",
+      "gateway": {
+        "action_id": "d3478019-0e0b-4a17-a1d2-e3ecb3e3e772",
+        "status": "denied",
+        "outcome": "DENY",
+        "reason": "ORIGIN_NOT_ALLOWED",
+        "policy_version": 1,
+        "policy_digest": "af2689f691a54632dd7652daf9dc350d1140c2c82239b05c8a512f9ebcb66397",
+        "network_dispatched": false
+      },
+      "observation": null
+    }
+  ]
+}
+
+PASS  demo denied deterministic apart from action_id  
+PASS  external-llm adapter refused  
+PASS  audit file written  
+tables ['events'] {'events': 4}
+file mode 0o664
+PASS  existing audit file not overwritten  
+stderr tail: FileExistsError: [Errno 17] File exists: '/tmp/tmptqlhtnnf/a.db'
+30/30 checks passed

@@ -1,0 +1,55 @@
+files: ['src/guardrails/gateway/admission.py', 'src/guardrails/gateway/controlled.py', 'src/guardrails/gateway/accounting.py', 'src/guardrails/gateway/approval.py', 'src/guardrails/audit/ledger.py', 'src/guardrails/monitor/rules.py']
+mutants=378 killed=326 survived=52
+raw mutation score=86.2%
+10 admission.py 36 bool_flip | network_dispatched: Literal[False] = False
+11 admission.py 47 int+1 | self, session: Session, *, max_proposals: int = 1024, operator: Operator | None 
+42 admission.py 84 dropterm0 | if expected is None or expected != review or review.action_id in self._decisions
+58 admission.py 131 if_false | if (
+65 admission.py 189 if_false | if review is None or review.canonical_target != decision.target:
+66 admission.py 18 int+1 | type OperationField = Annotated[str, Field(min_length=1, max_length=64)]
+67 admission.py 18 int+1 | type OperationField = Annotated[str, Field(min_length=1, max_length=64)]
+82 admission.py 166 dropterm1 | if review is None and decision.target is not None:
+83 admission.py 189 boolop | if review is None or review.canonical_target != decision.target:
+84 admission.py 189 dropterm0 | if review is None or review.canonical_target != decision.target:
+85 admission.py 189 dropterm1 | if review is None or review.canonical_target != decision.target:
+88 admission.py 26 int+1 | url: Annotated[str, Field(min_length=1, max_length=4096)]
+113 controlled.py 282 if_false | if sequence is None:
+114 controlled.py 34 int+1 | max_proposals: int = 1024,
+120 controlled.py 114 if_false | if stopped:
+124 controlled.py 139 dropterm0 | now >= policy.expires_at
+135 controlled.py 199 if_false | if stopped:
+141 controlled.py 263 if_false | if sequence is None:
+147 controlled.py 53 int+1 | self._target_key = token_bytes(32)
+149 controlled.py 63 dropterm0 | if not isfinite(current) or current < self._last_clock:
+152 controlled.py 94 dropterm0 | self._stopped = self._stopped or "STOPPED"
+155 controlled.py 139 compare | now >= policy.expires_at
+157 controlled.py 145 boolop | request is None or self._accounting.status(request) is None
+158 controlled.py 145 dropterm0 | request is None or self._accounting.status(request) is None
+159 controlled.py 145 dropterm1 | request is None or self._accounting.status(request) is None
+160 controlled.py 146 compare | ) and self._accounting.snapshot().occupied >= self._session.policy.max_requests
+164 controlled.py 201 if_false | elif self._expired(now):
+167 controlled.py 209 dropterm1 | if result.reason == "APPROVED_OFFLINE" and result.action_id is not None:
+169 controlled.py 211 if_false | if approval is None:
+171 controlled.py 218 if_false | if stopped:
+174 controlled.py 250 if_false | if sequence is None:
+184 controlled.py 67 dropterm0 | self._stopped = self._stopped or "CLOCK_UNAVAILABLE"
+190 controlled.py 203 if_false | elif self._exhausted(request):
+195 controlled.py 220 if_false | elif self._expired(now):
+205 controlled.py 194 int+1 | request = (proposal.request_id, 0) if proposal.request_id is not None else None
+207 controlled.py 222 if_false | elif approval is not None and now >= approval.expires_at:
+210 controlled.py 252 dropterm0 | elif interruption is None and self._expired(now):
+213 controlled.py 254 if_false | elif interruption is None and approval is not None and now >= approval.expires_a
+225 controlled.py 237 dropterm1 | "outcome": result.outcome or "DENY",
+228 controlled.py 254 dropterm0 | elif interruption is None and approval is not None and now >= approval.expires_a
+235 controlled.py 222 compare | elif approval is not None and now >= approval.expires_at:
+238 controlled.py 224 dropterm1 | elif result.outcome == "ALLOW" and request is not None:
+241 controlled.py 254 compare | elif interruption is None and approval is not None and now >= approval.expires_a
+243 controlled.py 254 compare | elif interruption is None and approval is not None and now >= approval.expires_a
+262 accounting.py 13 bool_flip | @dataclass(frozen=True)
+284 accounting.py 58 dropterm0 | if approval_id is not None and approval_id in self._approvals:
+317 approval.py 28 int+1 | hop: Literal[0] = 0
+318 approval.py 45 bool_flip | consumed: Literal[False] = False
+320 ledger.py 33 int+1 | offline_admissions: int = 0
+323 ledger.py 122 int+1 | count = 0
+338 ledger.py 101 bool_flip | with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as
+359 rules.py 18 int+1 | self._denials = self._denials + 1 if event.outcome == "DENY" else 0

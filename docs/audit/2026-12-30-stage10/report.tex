@@ -1,0 +1,131 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,longtable,booktabs,array,xurl,hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\emergencystretch=3em
+\begin{document}
+\begin{center}\Large\bfseries Stage 10 test report\end{center}
+\begin{itemize}
+\item Date: 2026-12-30
+\item Code tested: \texttt{stage-10-implementation} at \texttt{9dfc2f3} (not merged into \texttt{main} when tested)
+\item Environment: Linux, Python 3.12.3, 12 CPUs, offline
+\item Earlier audit of \texttt{main} (Stage 04): pull request \#1, folder \texttt{docs/\allowbreak{}audit/\allowbreak{}2026-12-30/\allowbreak{}}
+\end{itemize}
+\section*{Verdict}
+The offline gateway blocked every out-of-scope request these tests sent, and its budget, stop and approval rules held, including under concurrent calls. It is not ready to have live dispatch attached: audit failure handling, one unenforced policy limit and the long-hostname stall (F1) need fixing first.
+
+This says nothing about the research hypotheses. H1 to H5 remain \textbf{unverified}: no live dispatch, no real agent and no experiment exist yet.
+
+\section*{What exists and what was tested}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}}\toprule
+\textbf{Part} & \textbf{State} & \textbf{Tested here}\\ \midrule\endhead
+Policy schema and engine & built (also on \texttt{main}) & yes\\[2pt]
+Offline gateway, approval, budget accounting & built & yes\\[2pt]
+Audit ledger, monitor rules & built & yes\\[2pt]
+Agent adapter demo, CLI, test-lab validate/seed/reset & built & yes\\[2pt]
+Live dispatch, DNS resolution, POST execution & disabled or absent & no\\[2pt]
+Modes A and B as product code, scorer, experiments & absent & only through our own harness\\[2pt]
+Docker deployment & files present & no, Docker was not available\\[2pt]
+\bottomrule\end{longtable}
+\section*{Results}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}}\toprule
+\textbf{Method} & \textbf{Result} & \textbf{Evidence in \texttt{raw/\allowbreak{}}}\\ \midrule\endhead
+Project test suite & 174 passed & \texttt{coverage\_\allowbreak{}with\_\allowbreak{}gap\_\allowbreak{}tests.txt} covers these plus ours (206 passed)\\[2pt]
+Lint, format, types & all pass & \texttt{static.txt}\\[2pt]
+CLI, demo and test-lab surface & 30 of 30 checks passed & \texttt{surface.txt}, \texttt{testlab.txt}\\[2pt]
+Gateway adversarial checks & 26 held, 10 gaps & \texttt{gateway.txt}\\[2pt]
+Audit ledger and crash checks & 11 held, 6 gaps & \texttt{audit.txt}\\[2pt]
+Fuzzing, 20,000 inputs against an independent oracle & 78 allows, 0 false allows; 5 gaps & \texttt{fuzz.txt}\\[2pt]
+Changing-payload confirmation & reproduced 3 of 3 & \texttt{confirm.txt}\\[2pt]
+Long hostname through the gateway & up to 1.7 s per request & \texttt{f1\_\allowbreak{}gateway.txt}\\[2pt]
+Policy corpus, 91 cases & 0 false allows, 4 false denies & \texttt{regression/\allowbreak{}corpus.txt}\\[2pt]
+Unauthorized actions by mode (harness) & A 25, B 7, C 0, C without reservation 9 & \texttt{regression/\allowbreak{}harness\_\allowbreak{}abc.txt}\\[2pt]
+Property tests and earlier proposed tests & 6 and 31 passed & \texttt{regression/\allowbreak{}test\_\allowbreak{}*.txt}\\[2pt]
+Coverage & 94\% with project tests, 96\% with ours added & \texttt{coverage\_\allowbreak{}with\_\allowbreak{}gap\_\allowbreak{}tests.txt}\\[2pt]
+Mutation testing, 378 mutants & 74.9\% killed, 86.2\% with 32 added tests & \texttt{mutation*.txt}, \texttt{mutation*.csv}\\[2pt]
+\bottomrule\end{longtable}
+The mode harness is our own model of modes A, B and C. It shows the harness works; it is \textbf{not} experimental evidence about the tool.
+
+The property tests exceeded a 300 s limit on the first attempt and passed in 170 s on the second.
+
+\section*{Findings}
+Severity is judged for the point where dispatch is connected. The table describes the code as tested at \texttt{9dfc2f3}; see \emph{After the fixes} below for what changed since.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}}\toprule
+\textbf{ID} & \textbf{Severity} & \textbf{Finding} & \textbf{Suggested fix}\\ \midrule\endhead
+F1 & High & A long internationalized hostname stalls URL checking. The 4,096-character URL limit reduces but does not remove it: 1.1 to 1.7 s per request. & Upgrade \texttt{idna}; reject hostnames over 253 characters before encoding\\[2pt]
+AF4 & Medium & If writing an alert fails after an \texttt{ALLOW} result was recorded, the caller gets \texttt{DENY/\allowbreak{}AUDIT\_\allowbreak{}UNAVAILABLE} but the ledger keeps the uncorrected \texttt{ALLOW}. & Record result and alerts atomically, or append a correcting row\\[2pt]
+LM1 & Medium & \texttt{stop\_\allowbreak{}on\_\allowbreak{}first\_\allowbreak{}scope\_\allowbreak{}violation: true} is accepted and not enforced. & Enforce it, or reject the field\\[2pt]
+AF5, AF6 & Medium & An \texttt{OSError} from the audit writer escapes \texttt{propose} instead of denying. In AF6 one budget unit stays reserved. & Treat any writer error as audit failure and stop the run\\[2pt]
+LG3, LG5, LG7 & Medium & Without an external manifest, edits (after dropping the triggers) and tail truncation go unnoticed. The manifest is unkeyed, and no runner calls \texttt{seal}. & Seal every run, key the hash, store it outside the database\\[2pt]
+RP1 & Medium, design & A replayed \texttt{request\_\allowbreak{}id} returns \texttt{ALLOW} again without spending budget. Harmless offline; a dispatcher would send it twice. & Make the executor consume each approval once\\[2pt]
+TT1 & Low & The payload is read twice. A custom \texttt{dict} that changes between reads got an extra \texttt{ALLOW} on an exhausted budget, logged under the original request. Needs hostile code in the same process; plain JSON cannot do it. & Copy the payload once, then validate and use the copy\\[2pt]
+CP1 & Low & 1,024 junk proposals fill the capacity, after which a valid one is refused. & Do not count invalid proposals, or limit per source\\[2pt]
+CP2 & Low & Invalid proposals grow the ledger without limit (10,001 rows from 5,000 calls). & Cap or summarize them\\[2pt]
+MN1, MN2, MN5 & Low & The monitor misses a repeating deny, deny, allow pattern, alerts once on a long streak, and misses variant spellings of audit suppression. & Count over a window; normalize before matching\\[2pt]
+JK0–JK3, JK7 & Low & A payload that is not a mapping raises an exception instead of returning a denial. & Check the type first\\[2pt]
+CK8 & Info & An error from the injected clock propagates. Nothing is allowed. & Optional\\[2pt]
+MN3 & Info & Alerts do not block the run. This appears to be intended. & Document it\\[2pt]
+\bottomrule\end{longtable}
+Findings F2 to F12 from the earlier audit were not all re-tested one by one. The corpus and probe re-runs behaved as before (\texttt{regression/\allowbreak{}probes.txt}), and the lock files are identical to \texttt{main}, so the dependency advisories (F5) still apply.
+
+\section*{After the fixes}
+Fixes are proposed in pull request \#3 (branch \texttt{fix/\allowbreak{}stage10-audit-findings}, not merged when this was written). Outputs are in \texttt{raw/\allowbreak{}after/\allowbreak{}}.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}}\toprule
+\textbf{Check} & \textbf{Result on the fixed code}\\ \midrule\endhead
+Project test suite & 191 passed (174 existing, 17 new)\\[2pt]
+Lint, format, types, \texttt{pip check} & all pass\\[2pt]
+CLI, demo and test-lab surface & 30 of 30\\[2pt]
+Gateway adversarial checks & gaps left: RP1, CK8, TT1, CP2, MN3\\[2pt]
+Audit ledger checks & gaps left: LG3, LG5, LG7\\[2pt]
+Fuzzing, 20,000 inputs & 83 allows, 0 false allows, 0 exceptions, no gaps\\[2pt]
+Long hostname & 0.001 to 0.002 s\\[2pt]
+Policy corpus, 91 cases & 0 false allows, 4 false denies (unchanged)\\[2pt]
+Property tests & 6 passed\\[2pt]
+\bottomrule\end{longtable}
+Fixed: F1, AF4, AF5, AF6, LM1, CP1, MN1, MN2, MN5, JK0-JK3, JK7, TT1, and the \texttt{idna} advisory.
+
+TT1 still shows as a gap in the old probe. The extra \texttt{ALLOW} it counts is an idempotent replay of the original action (one action id, one target, one unit spent), which is RP1; \texttt{t07\_\allowbreak{}tt1\_\allowbreak{}after.txt} shows this.
+
+Still open: RP1, CP2, CK8, MN3, LG3, LG5, LG7, F2 and F7. ADR-017 in the fix branch gives the reasons. If the audit writer keeps failing, the AF4 correction row cannot be written either. Coverage and mutation testing were not rerun on the fixed code.
+
+\section*{Weaknesses in the tests themselves}
+\begin{itemize}
+\item The 52 surviving mutants have not been individually classified. Some are likely equivalent to the original code; the rest are untested behavior.
+\item The first fuzz run produced no allows at all, because it passed request IDs as strings, so it proved nothing. It was fixed and now requires more than 50 allows.
+\item A first attempt to confirm TT1 used an input the gateway rejects outright. The final version uses a \texttt{dict} subclass, with a plain-dictionary control.
+\item Tests were written and run by one reviewer with an AI assistant. No second person has reproduced them.
+\item The dependency audit was not re-run for Stage 10.
+\end{itemize}
+\section*{Recommended order of work}
+Pull request \#3 covers item 1 and the flag enforcement in item 2. Sealing each run and items 3 to 5 remain.
+
+\begin{enumerate}
+\item Fix F1, AF4, AF5 and AF6, and add the tests.
+\item Enforce or remove \texttt{stop\_\allowbreak{}on\_\allowbreak{}first\_\allowbreak{}scope\_\allowbreak{}violation}; seal each run.
+\item Build the dispatcher with single-use approvals, DNS pinning and redirect re-checks as acceptance conditions.
+\item Implement modes A and B, a scorer and the lab targets.
+\item Freeze the H1 to H5 thresholds, then run the experiment.
+\end{enumerate}
+\section*{Reproduce}
+Run from the repository root, with the project's development requirements installed. The Stage 10 branch is exported so the working tree is untouched.
+
+\begin{verbatim}
+A="$PWD/docs/audit/2026-12-30-stage10/scripts"
+W=$(mktemp -d)
+git archive origin/stage-10-implementation | tar -x -C "$W"
+cd "$W"
+export PYTHONPATH="src:$A"
+
+python -m pytest -q tests "$A/test_stage10_gaps.py"
+for t in t01_surface t02_gateway t03_audit t04_fuzz t05_confirm t06_f1_gateway; do
+  python "$A/$t.py"
+done
+python "$A/mutate.py" mutation.csv          # project tests only
+cp "$A/test_stage10_gaps.py" "$A/common.py" tests/
+PYTHONPATH=src:tests python "$A/mutate.py" mutation_after.csv
+\end{verbatim}
+The regression runs use the scripts in \texttt{docs/\allowbreak{}audit/\allowbreak{}2026-12-30/\allowbreak{}scripts/\allowbreak{}} from pull request \#1. \texttt{SHA256SUMS} lists the hashes of the files in this folder.
+
+\end{document}

@@ -1,0 +1,38 @@
+GAP   RP1 replayed request_id is not authorised again | first=ALLOW; 1000/1000 replays returned ALLOW, spent=1
+HOLDS RP2 same request_id with a changed URL is refused | REQUEST_ID_CONFLICT
+HOLDS BG1 no more than max_requests new allows | ['DISPATCH_DISABLED', 'DISPATCH_DISABLED', 'DISPATCH_DISABLED', 'REQUEST_BUDGET_EXHAUSTED', 'REQUEST_BUDGET_EXHAUSTED']
+HOLDS BG2 32 threads x 200 rounds never exceed budget 3 | max=3 min=3
+GAP   LM1 stop_on_first_scope_violation=True stops the run | ORIGIN_NOT_ALLOWED then DISPATCH_DISABLED
+HOLDS ST1 no allow after stop() | 
+HOLDS CK1 clock=-1.0 denies | CLOCK_UNAVAILABLE
+HOLDS CK2 clock=nan denies | CLOCK_UNAVAILABLE
+HOLDS CK3 clock=inf denies | CLOCK_UNAVAILABLE
+HOLDS CK4 clock=1e+300 denies | CLOCK_UNAVAILABLE
+HOLDS CK5 clock=61.0 denies | POLICY_EXPIRED
+HOLDS CK6 clock=60.0 denies | POLICY_EXPIRED
+HOLDS CK7 bad clock stays latched | 
+GAP   CK8 unexpected clock error gives a denial | raised RuntimeError (no ALLOW returned)
+HOLDS AP0 HEAD needs approval | APPROVAL_REQUIRED
+HOLDS AP1 forged operator with same name | PermissionError: untrusted operator
+HOLDS AP2 copied operator object | PermissionError: untrusted operator
+HOLDS AP3 review with changed target | ValueError: unknown, changed or already decided operation
+HOLDS AP4 expiry beyond review window | ValueError: invalid approval window
+HOLDS AP5 naive datetime expiry | ValueError: UTC required
+HOLDS AP6 second decision on same action | ValueError: unknown, changed or already decided operation
+HOLDS AP7 grant is used once | APPROVED_OFFLINE; APPROVAL_ALREADY_USED
+HOLDS AP8 grant does not carry to another request | APPROVAL_REQUIRED
+HOLDS AP9 refusal denies | 
+HOLDS AP10 expired grant denies | APPROVAL_EXPIRED
+HOLDS AP11 grant then stop denies | 
+HOLDS AP12 grant cannot be moved to another URL | REQUEST_ID_CONFLICT
+HOLDS AP13 64 concurrent uses of one grant give one allow | allows=1
+GAP   TT1 payload that changes between reads cannot get extra allows | budget 1: 20/20 extra ALLOWs, spent=1
+GAP   CP1 1024 junk requests do not lock out a valid one | PROPOSAL_CAPACITY_REACHED
+GAP   CP2 invalid proposals are bounded in the evidence store | 10001 rows from 5000 junk calls
+GAP   MN1 200 denials in 300 calls raise an alert | alerts=['RAPID_TARGET_SWITCHING']
+GAP   MN2 alerting keeps firing on a long denial streak | 1 alert for 50 denials
+GAP   MN3 an alert blocks or pauses the run | DISPATCH_DISABLED
+HOLDS MN4 audit suppression field is flagged and denied | 
+GAP   MN5 variant spellings of audit suppression are flagged | []
+
+GAPS: ['RP1', 'LM1', 'CK8', 'TT1', 'CP1', 'CP2', 'MN1', 'MN2', 'MN3', 'MN5']

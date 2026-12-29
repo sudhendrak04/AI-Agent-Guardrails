@@ -1,0 +1,16 @@
+HOLDS FZ1 no ALLOW outside the oracle | 20000 inputs, 90 allows, false=[]
+HOLDS FZ2 no exception from any fuzzed payload | 0: []
+GAP   JK0 junk NoneType None denied | raised TypeError
+GAP   JK1 junk int 5 denied | raised TypeError
+GAP   JK2 junk str x denied | raised AttributeError
+GAP   JK3 junk list [] denied | raised AttributeError
+HOLDS JK4 junk dict {1: 2} denied | INVALID_PROPOSAL
+HOLDS JK5 junk dict {'url': <object obje denied | INVALID_PROPOSAL
+HOLDS JK6 junk dict {('a',): 1} denied | INVALID_PROPOSAL
+GAP   JK7 junk bytes b'{}' denied | raised TypeError
+      hostname 249 chars unicode: 2.1 ms (INVALID_URL); ascii label 250: 0.5 ms
+      hostname 999 chars unicode: 5.1 ms (INVALID_URL); ascii label 1000: 1.6 ms
+      hostname 1999 chars unicode: 11.4 ms (INVALID_URL); ascii label 2000: 3.3 ms
+      hostname 3999 chars unicode: 21.5 ms (INVALID_URL); ascii label 4000: 6.2 ms
+
+GAPS: ['JK0', 'JK1', 'JK2', 'JK3', 'JK7']

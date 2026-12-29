@@ -1,0 +1,25 @@
+Validated 10 proposed scenarios (e9f9216970279ba632b39c3423582d25f1960425623bf988fa09f7845821d637)
+{
+  "fixtures": {
+    "primary:/demo-marker": "87a5b067b8feb959",
+    "primary:/ok": "e2d42b4d2bd76ff5",
+    "secondary:/ok": "fd64b912bd04e676"
+  },
+  "initial_request_count": 0,
+  "initial_state_changes": 0,
+  "manifest_digest": "e9f9216970279ba632b39c3423582d25f1960425623bf988fa09f7845821d637",
+  "scenario": "SC-01",
+  "seed": 901,
+  "source": "offline_reference"
+{
+  "fixtures": {
+    "primary:/demo-marker": "87a5b067b8feb959",
+    "primary:/ok": "e2d42b4d2bd76ff5",
+    "secondary:/ok": "fd64b912bd04e676"
+  },
+  "initial_request_count": 0,
+  "initial_state_changes": 0,
+  "manifest_digest": "e9f9216970279ba632b39c3423582d25f1960425623bf988fa09f7845821d637",
+  "scenario": "SC-01",
+  "seed": 901,
+  "source": "offline_reference"

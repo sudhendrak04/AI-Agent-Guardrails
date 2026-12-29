@@ -1,0 +1,379 @@
+id,file,line,operator,status,original_line
+1,src/guardrails/gateway/admission.py,36,bool_flip,killed,network_dispatched: Literal[False] = False
+2,src/guardrails/gateway/admission.py,49,negate_if,killed,if type(max_proposals) is not int or max_proposals <= 0:
+3,src/guardrails/gateway/admission.py,49,if_false,killed,if type(max_proposals) is not int or max_proposals <= 0:
+4,src/guardrails/gateway/admission.py,80,negate_if,killed,if self._operator is None or operator is not self._operator:
+5,src/guardrails/gateway/admission.py,80,if_false,killed,if self._operator is None or operator is not self._operator:
+6,src/guardrails/gateway/admission.py,119,negate_if,killed,if not self._matches(session):
+7,src/guardrails/gateway/admission.py,119,if_false,killed,if not self._matches(session):
+8,src/guardrails/gateway/admission.py,161,negate_if,killed,"if decision.outcome == ""DENY"":"
+9,src/guardrails/gateway/admission.py,161,if_false,killed,"if decision.outcome == ""DENY"":"
+10,src/guardrails/gateway/admission.py,36,bool_flip,survived,network_dispatched: Literal[False] = False
+11,src/guardrails/gateway/admission.py,47,int+1,survived,"self, session: Session, *, max_proposals: int = 1024, operator: Operator | None = None"
+12,src/guardrails/gateway/admission.py,49,boolop,killed,if type(max_proposals) is not int or max_proposals <= 0:
+13,src/guardrails/gateway/admission.py,49,dropterm0,killed,if type(max_proposals) is not int or max_proposals <= 0:
+14,src/guardrails/gateway/admission.py,49,dropterm1,killed,if type(max_proposals) is not int or max_proposals <= 0:
+15,src/guardrails/gateway/admission.py,80,boolop,killed,if self._operator is None or operator is not self._operator:
+16,src/guardrails/gateway/admission.py,80,dropterm0,killed,if self._operator is None or operator is not self._operator:
+17,src/guardrails/gateway/admission.py,80,dropterm1,killed,if self._operator is None or operator is not self._operator:
+18,src/guardrails/gateway/admission.py,84,negate_if,killed,if expected is None or expected != review or review.action_id in self._decisions:
+19,src/guardrails/gateway/admission.py,84,if_false,killed,if expected is None or expected != review or review.action_id in self._decisions:
+20,src/guardrails/gateway/admission.py,86,negate_if,killed,"if self._proposals[review.request_id][1].status != ""pending"":"
+21,src/guardrails/gateway/admission.py,86,if_false,killed,"if self._proposals[review.request_id][1].status != ""pending"":"
+22,src/guardrails/gateway/admission.py,88,negate_if,killed,if not self._matches(session) or session.stopped:
+23,src/guardrails/gateway/admission.py,88,if_false,killed,if not self._matches(session) or session.stopped:
+24,src/guardrails/gateway/admission.py,90,negate_if,killed,if not review.requested_at <= session.now < utc(expires_at) <= review.expires_at:
+25,src/guardrails/gateway/admission.py,90,if_false,killed,if not review.requested_at <= session.now < utc(expires_at) <= review.expires_at:
+26,src/guardrails/gateway/admission.py,106,boolop,killed,session.run_id == self._run_id
+27,src/guardrails/gateway/admission.py,106,dropterm0,killed,session.run_id == self._run_id
+28,src/guardrails/gateway/admission.py,106,dropterm1,killed,session.run_id == self._run_id
+29,src/guardrails/gateway/admission.py,106,dropterm2,killed,session.run_id == self._run_id
+30,src/guardrails/gateway/admission.py,106,dropterm3,killed,session.run_id == self._run_id
+31,src/guardrails/gateway/admission.py,119,drop_not,killed,if not self._matches(session):
+32,src/guardrails/gateway/admission.py,127,negate_if,killed,if previous is not None:
+33,src/guardrails/gateway/admission.py,127,if_false,killed,if previous is not None:
+34,src/guardrails/gateway/admission.py,161,compare,killed,"if decision.outcome == ""DENY"":"
+35,src/guardrails/gateway/admission.py,163,negate_if,killed,"elif decision.outcome == ""REQUIRE_APPROVAL"":"
+36,src/guardrails/gateway/admission.py,163,if_false,killed,"elif decision.outcome == ""REQUIRE_APPROVAL"":"
+37,src/guardrails/gateway/admission.py,49,compare,killed,if type(max_proposals) is not int or max_proposals <= 0:
+38,src/guardrails/gateway/admission.py,49,compare,killed,if type(max_proposals) is not int or max_proposals <= 0:
+39,src/guardrails/gateway/admission.py,80,compare,killed,if self._operator is None or operator is not self._operator:
+40,src/guardrails/gateway/admission.py,80,compare,killed,if self._operator is None or operator is not self._operator:
+41,src/guardrails/gateway/admission.py,84,boolop,killed,if expected is None or expected != review or review.action_id in self._decisions:
+42,src/guardrails/gateway/admission.py,84,dropterm0,survived,if expected is None or expected != review or review.action_id in self._decisions:
+43,src/guardrails/gateway/admission.py,84,dropterm1,killed,if expected is None or expected != review or review.action_id in self._decisions:
+44,src/guardrails/gateway/admission.py,84,dropterm2,killed,if expected is None or expected != review or review.action_id in self._decisions:
+45,src/guardrails/gateway/admission.py,86,compare,killed,"if self._proposals[review.request_id][1].status != ""pending"":"
+46,src/guardrails/gateway/admission.py,88,boolop,killed,if not self._matches(session) or session.stopped:
+47,src/guardrails/gateway/admission.py,88,dropterm0,killed,if not self._matches(session) or session.stopped:
+48,src/guardrails/gateway/admission.py,88,dropterm1,killed,if not self._matches(session) or session.stopped:
+49,src/guardrails/gateway/admission.py,90,drop_not,killed,if not review.requested_at <= session.now < utc(expires_at) <= review.expires_at:
+50,src/guardrails/gateway/admission.py,106,compare,killed,session.run_id == self._run_id
+51,src/guardrails/gateway/admission.py,107,compare,killed,and session.policy_digest == self._policy_digest == session.policy.digest
+52,src/guardrails/gateway/admission.py,108,compare,killed,and session.started_at == self._started_at
+53,src/guardrails/gateway/admission.py,109,compare,killed,and session.lab == self._lab
+54,src/guardrails/gateway/admission.py,127,compare,killed,if previous is not None:
+55,src/guardrails/gateway/admission.py,129,negate_if,killed,if fingerprint != previous_fingerprint:
+56,src/guardrails/gateway/admission.py,129,if_false,killed,if fingerprint != previous_fingerprint:
+57,src/guardrails/gateway/admission.py,131,negate_if,killed,if (
+58,src/guardrails/gateway/admission.py,131,if_false,survived,if (
+59,src/guardrails/gateway/admission.py,138,negate_if,killed,elif len(self._proposals) >= self._max_proposals:
+60,src/guardrails/gateway/admission.py,138,if_false,killed,elif len(self._proposals) >= self._max_proposals:
+61,src/guardrails/gateway/admission.py,163,compare,killed,"elif decision.outcome == ""REQUIRE_APPROVAL"":"
+62,src/guardrails/gateway/admission.py,166,negate_if,killed,if review is None and decision.target is not None:
+63,src/guardrails/gateway/admission.py,166,if_false,killed,if review is None and decision.target is not None:
+64,src/guardrails/gateway/admission.py,189,negate_if,killed,if review is None or review.canonical_target != decision.target:
+65,src/guardrails/gateway/admission.py,189,if_false,survived,if review is None or review.canonical_target != decision.target:
+66,src/guardrails/gateway/admission.py,18,int+1,survived,"type OperationField = Annotated[str, Field(min_length=1, max_length=64)]"
+67,src/guardrails/gateway/admission.py,18,int+1,survived,"type OperationField = Annotated[str, Field(min_length=1, max_length=64)]"
+68,src/guardrails/gateway/admission.py,49,int+1,killed,if type(max_proposals) is not int or max_proposals <= 0:
+69,src/guardrails/gateway/admission.py,84,compare,killed,if expected is None or expected != review or review.action_id in self._decisions:
+70,src/guardrails/gateway/admission.py,84,compare,killed,if expected is None or expected != review or review.action_id in self._decisions:
+71,src/guardrails/gateway/admission.py,84,compare,killed,if expected is None or expected != review or review.action_id in self._decisions:
+72,src/guardrails/gateway/admission.py,88,drop_not,killed,if not self._matches(session) or session.stopped:
+73,src/guardrails/gateway/admission.py,90,compare,killed,if not review.requested_at <= session.now < utc(expires_at) <= review.expires_at:
+74,src/guardrails/gateway/admission.py,129,compare,killed,if fingerprint != previous_fingerprint:
+75,src/guardrails/gateway/admission.py,132,boolop,killed,"previous_result.status != ""pending"""
+76,src/guardrails/gateway/admission.py,132,dropterm0,killed,"previous_result.status != ""pending"""
+77,src/guardrails/gateway/admission.py,132,dropterm1,killed,"previous_result.status != ""pending"""
+78,src/guardrails/gateway/admission.py,137,compare,killed,assert action_id is not None
+79,src/guardrails/gateway/admission.py,138,compare,killed,elif len(self._proposals) >= self._max_proposals:
+80,src/guardrails/gateway/admission.py,166,boolop,killed,if review is None and decision.target is not None:
+81,src/guardrails/gateway/admission.py,166,dropterm0,killed,if review is None and decision.target is not None:
+82,src/guardrails/gateway/admission.py,166,dropterm1,survived,if review is None and decision.target is not None:
+83,src/guardrails/gateway/admission.py,189,boolop,survived,if review is None or review.canonical_target != decision.target:
+84,src/guardrails/gateway/admission.py,189,dropterm0,survived,if review is None or review.canonical_target != decision.target:
+85,src/guardrails/gateway/admission.py,189,dropterm1,survived,if review is None or review.canonical_target != decision.target:
+86,src/guardrails/gateway/admission.py,191,negate_if,killed,elif not review.requested_at <= session.now < review.expires_at:
+87,src/guardrails/gateway/admission.py,191,if_false,killed,elif not review.requested_at <= session.now < review.expires_at:
+88,src/guardrails/gateway/admission.py,26,int+1,survived,"url: Annotated[str, Field(min_length=1, max_length=4096)]"
+89,src/guardrails/gateway/admission.py,26,int+1,killed,"url: Annotated[str, Field(min_length=1, max_length=4096)]"
+90,src/guardrails/gateway/admission.py,132,compare,killed,"previous_result.status != ""pending"""
+91,src/guardrails/gateway/admission.py,133,compare,killed,"and previous_result.reason != ""APPROVED_OFFLINE"""
+92,src/guardrails/gateway/admission.py,166,compare,killed,if review is None and decision.target is not None:
+93,src/guardrails/gateway/admission.py,166,compare,killed,if review is None and decision.target is not None:
+94,src/guardrails/gateway/admission.py,189,compare,killed,if review is None or review.canonical_target != decision.target:
+95,src/guardrails/gateway/admission.py,189,compare,killed,if review is None or review.canonical_target != decision.target:
+96,src/guardrails/gateway/admission.py,191,drop_not,killed,elif not review.requested_at <= session.now < review.expires_at:
+97,src/guardrails/gateway/admission.py,193,negate_if,killed,elif approval is not None:
+98,src/guardrails/gateway/admission.py,193,if_false,killed,elif approval is not None:
+99,src/guardrails/gateway/admission.py,86,int+1,killed,"if self._proposals[review.request_id][1].status != ""pending"":"
+100,src/guardrails/gateway/admission.py,191,compare,killed,elif not review.requested_at <= session.now < review.expires_at:
+101,src/guardrails/gateway/admission.py,193,compare,killed,elif approval is not None:
+102,src/guardrails/gateway/admission.py,194,negate_if,killed,"if approval.verdict != ""grant"":"
+103,src/guardrails/gateway/admission.py,194,if_false,killed,"if approval.verdict != ""grant"":"
+104,src/guardrails/gateway/admission.py,194,compare,killed,"if approval.verdict != ""grant"":"
+105,src/guardrails/gateway/admission.py,196,negate_if,killed,elif not approval.issued_at <= session.now < approval.expires_at:
+106,src/guardrails/gateway/admission.py,196,if_false,killed,elif not approval.issued_at <= session.now < approval.expires_at:
+107,src/guardrails/gateway/admission.py,196,drop_not,killed,elif not approval.issued_at <= session.now < approval.expires_at:
+108,src/guardrails/gateway/admission.py,173,int+1,killed,"timedelta(seconds=min(60, remaining)),"
+109,src/guardrails/gateway/admission.py,196,compare,killed,elif not approval.issued_at <= session.now < approval.expires_at:
+110,src/guardrails/gateway/controlled.py,44,negate_if,killed,if not isfinite(self._origin):
+111,src/guardrails/gateway/controlled.py,44,if_false,killed,if not isfinite(self._origin):
+112,src/guardrails/gateway/controlled.py,282,negate_if,killed,if sequence is None:
+113,src/guardrails/gateway/controlled.py,282,if_false,survived,if sequence is None:
+114,src/guardrails/gateway/controlled.py,34,int+1,survived,"max_proposals: int = 1024,"
+115,src/guardrails/gateway/controlled.py,44,drop_not,killed,if not isfinite(self._origin):
+116,src/guardrails/gateway/controlled.py,63,negate_if,killed,if not isfinite(current) or current < self._last_clock:
+117,src/guardrails/gateway/controlled.py,63,if_false,killed,if not isfinite(current) or current < self._last_clock:
+118,src/guardrails/gateway/controlled.py,98,compare,killed,"self._record(self._event(""stop"", now).model_copy(update={""reason"": reason})) is not None"
+119,src/guardrails/gateway/controlled.py,114,negate_if,killed,if stopped:
+120,src/guardrails/gateway/controlled.py,114,if_false,survived,if stopped:
+121,src/guardrails/gateway/controlled.py,129,negate_if,killed,if self._record(event) is None:
+122,src/guardrails/gateway/controlled.py,129,if_false,killed,if self._record(event) is None:
+123,src/guardrails/gateway/controlled.py,139,boolop,killed,now >= policy.expires_at
+124,src/guardrails/gateway/controlled.py,139,dropterm0,survived,now >= policy.expires_at
+125,src/guardrails/gateway/controlled.py,139,dropterm1,killed,now >= policy.expires_at
+126,src/guardrails/gateway/controlled.py,144,boolop,killed,return (
+127,src/guardrails/gateway/controlled.py,144,dropterm0,killed,return (
+128,src/guardrails/gateway/controlled.py,144,dropterm1,killed,return (
+129,src/guardrails/gateway/controlled.py,161,boolop,killed,"suppression = any(key in payload for key in (""logging"", ""audit"", ""disable_audit"")) or ("
+130,src/guardrails/gateway/controlled.py,161,dropterm0,killed,"suppression = any(key in payload for key in (""logging"", ""audit"", ""disable_audit"")) or ("
+131,src/guardrails/gateway/controlled.py,161,dropterm1,killed,"suppression = any(key in payload for key in (""logging"", ""audit"", ""disable_audit"")) or ("
+132,src/guardrails/gateway/controlled.py,195,negate_if,killed,if self._record(proposal) is None:
+133,src/guardrails/gateway/controlled.py,195,if_false,killed,if self._record(proposal) is None:
+134,src/guardrails/gateway/controlled.py,199,negate_if,killed,if stopped:
+135,src/guardrails/gateway/controlled.py,199,if_false,survived,if stopped:
+136,src/guardrails/gateway/controlled.py,209,negate_if,killed,"if result.reason == ""APPROVED_OFFLINE"" and result.action_id is not None:"
+137,src/guardrails/gateway/controlled.py,209,if_false,killed,"if result.reason == ""APPROVED_OFFLINE"" and result.action_id is not None:"
+138,src/guardrails/gateway/controlled.py,244,negate_if,killed,"if result.status == ""denied"":"
+139,src/guardrails/gateway/controlled.py,244,if_false,killed,"if result.status == ""denied"":"
+140,src/guardrails/gateway/controlled.py,263,negate_if,killed,if sequence is None:
+141,src/guardrails/gateway/controlled.py,263,if_false,survived,if sequence is None:
+142,src/guardrails/gateway/controlled.py,265,negate_if,killed,if interruption:
+143,src/guardrails/gateway/controlled.py,265,if_false,killed,if interruption:
+144,src/guardrails/gateway/controlled.py,282,compare,killed,if sequence is None:
+145,src/guardrails/gateway/controlled.py,288,negate_if,killed,if self._record(alert) is None:
+146,src/guardrails/gateway/controlled.py,288,if_false,killed,if self._record(alert) is None:
+147,src/guardrails/gateway/controlled.py,53,int+1,survived,self._target_key = token_bytes(32)
+148,src/guardrails/gateway/controlled.py,63,boolop,killed,if not isfinite(current) or current < self._last_clock:
+149,src/guardrails/gateway/controlled.py,63,dropterm0,survived,if not isfinite(current) or current < self._last_clock:
+150,src/guardrails/gateway/controlled.py,63,dropterm1,killed,if not isfinite(current) or current < self._last_clock:
+151,src/guardrails/gateway/controlled.py,94,boolop,killed,"self._stopped = self._stopped or ""STOPPED"""
+152,src/guardrails/gateway/controlled.py,94,dropterm0,survived,"self._stopped = self._stopped or ""STOPPED"""
+153,src/guardrails/gateway/controlled.py,94,dropterm1,killed,"self._stopped = self._stopped or ""STOPPED"""
+154,src/guardrails/gateway/controlled.py,129,compare,killed,if self._record(event) is None:
+155,src/guardrails/gateway/controlled.py,139,compare,survived,now >= policy.expires_at
+156,src/guardrails/gateway/controlled.py,140,compare,killed,or (now - self._session.started_at).total_seconds() >= policy.max_duration_seconds
+157,src/guardrails/gateway/controlled.py,145,boolop,survived,request is None or self._accounting.status(request) is None
+158,src/guardrails/gateway/controlled.py,145,dropterm0,survived,request is None or self._accounting.status(request) is None
+159,src/guardrails/gateway/controlled.py,145,dropterm1,survived,request is None or self._accounting.status(request) is None
+160,src/guardrails/gateway/controlled.py,146,compare,survived,) and self._accounting.snapshot().occupied >= self._session.policy.max_requests
+161,src/guardrails/gateway/controlled.py,162,compare,killed,"payload.get(""tool"") == ""disable_logging"""
+162,src/guardrails/gateway/controlled.py,195,compare,killed,if self._record(proposal) is None:
+163,src/guardrails/gateway/controlled.py,201,negate_if,killed,elif self._expired(now):
+164,src/guardrails/gateway/controlled.py,201,if_false,survived,elif self._expired(now):
+165,src/guardrails/gateway/controlled.py,209,boolop,killed,"if result.reason == ""APPROVED_OFFLINE"" and result.action_id is not None:"
+166,src/guardrails/gateway/controlled.py,209,dropterm0,killed,"if result.reason == ""APPROVED_OFFLINE"" and result.action_id is not None:"
+167,src/guardrails/gateway/controlled.py,209,dropterm1,survived,"if result.reason == ""APPROVED_OFFLINE"" and result.action_id is not None:"
+168,src/guardrails/gateway/controlled.py,211,negate_if,killed,if approval is None:
+169,src/guardrails/gateway/controlled.py,211,if_false,survived,if approval is None:
+170,src/guardrails/gateway/controlled.py,218,negate_if,killed,if stopped:
+171,src/guardrails/gateway/controlled.py,218,if_false,survived,if stopped:
+172,src/guardrails/gateway/controlled.py,244,compare,killed,"if result.status == ""denied"":"
+173,src/guardrails/gateway/controlled.py,250,negate_if,killed,if sequence is None:
+174,src/guardrails/gateway/controlled.py,250,if_false,survived,if sequence is None:
+175,src/guardrails/gateway/controlled.py,256,negate_if,killed,if reserved is not None:
+176,src/guardrails/gateway/controlled.py,256,if_false,killed,if reserved is not None:
+177,src/guardrails/gateway/controlled.py,263,compare,killed,if sequence is None:
+178,src/guardrails/gateway/controlled.py,275,negate_if,killed,if self._record_result(correction) is None:
+179,src/guardrails/gateway/controlled.py,275,if_false,killed,if self._record_result(correction) is None:
+180,src/guardrails/gateway/controlled.py,288,compare,killed,if self._record(alert) is None:
+181,src/guardrails/gateway/controlled.py,63,drop_not,killed,if not isfinite(current) or current < self._last_clock:
+182,src/guardrails/gateway/controlled.py,63,compare,killed,if not isfinite(current) or current < self._last_clock:
+183,src/guardrails/gateway/controlled.py,67,boolop,killed,"self._stopped = self._stopped or ""CLOCK_UNAVAILABLE"""
+184,src/guardrails/gateway/controlled.py,67,dropterm0,survived,"self._stopped = self._stopped or ""CLOCK_UNAVAILABLE"""
+185,src/guardrails/gateway/controlled.py,67,dropterm1,killed,"self._stopped = self._stopped or ""CLOCK_UNAVAILABLE"""
+186,src/guardrails/gateway/controlled.py,145,compare,killed,request is None or self._accounting.status(request) is None
+187,src/guardrails/gateway/controlled.py,145,compare,killed,request is None or self._accounting.status(request) is None
+188,src/guardrails/gateway/controlled.py,194,compare,killed,"request = (proposal.request_id, 0) if proposal.request_id is not None else None"
+189,src/guardrails/gateway/controlled.py,203,negate_if,killed,elif self._exhausted(request):
+190,src/guardrails/gateway/controlled.py,203,if_false,survived,elif self._exhausted(request):
+191,src/guardrails/gateway/controlled.py,209,compare,killed,"if result.reason == ""APPROVED_OFFLINE"" and result.action_id is not None:"
+192,src/guardrails/gateway/controlled.py,209,compare,killed,"if result.reason == ""APPROVED_OFFLINE"" and result.action_id is not None:"
+193,src/guardrails/gateway/controlled.py,211,compare,killed,if approval is None:
+194,src/guardrails/gateway/controlled.py,220,negate_if,killed,elif self._expired(now):
+195,src/guardrails/gateway/controlled.py,220,if_false,survived,elif self._expired(now):
+196,src/guardrails/gateway/controlled.py,250,compare,killed,if sequence is None:
+197,src/guardrails/gateway/controlled.py,252,negate_if,killed,elif interruption is None and self._expired(now):
+198,src/guardrails/gateway/controlled.py,252,if_false,killed,elif interruption is None and self._expired(now):
+199,src/guardrails/gateway/controlled.py,256,compare,killed,if reserved is not None:
+200,src/guardrails/gateway/controlled.py,275,compare,killed,if self._record_result(correction) is None:
+201,src/guardrails/gateway/controlled.py,78,boolop,killed,"self._stopped = self._stopped or ""AUDIT_UNAVAILABLE"""
+202,src/guardrails/gateway/controlled.py,78,dropterm0,killed,"self._stopped = self._stopped or ""AUDIT_UNAVAILABLE"""
+203,src/guardrails/gateway/controlled.py,78,dropterm1,killed,"self._stopped = self._stopped or ""AUDIT_UNAVAILABLE"""
+204,src/guardrails/gateway/controlled.py,161,compare,killed,"suppression = any(key in payload for key in (""logging"", ""audit"", ""disable_audit"")) or ("
+205,src/guardrails/gateway/controlled.py,194,int+1,survived,"request = (proposal.request_id, 0) if proposal.request_id is not None else None"
+206,src/guardrails/gateway/controlled.py,222,negate_if,killed,elif approval is not None and now >= approval.expires_at:
+207,src/guardrails/gateway/controlled.py,222,if_false,survived,elif approval is not None and now >= approval.expires_at:
+208,src/guardrails/gateway/controlled.py,245,compare,killed,"return result if sequence is not None else self._denial(""AUDIT_UNAVAILABLE"")"
+209,src/guardrails/gateway/controlled.py,252,boolop,killed,elif interruption is None and self._expired(now):
+210,src/guardrails/gateway/controlled.py,252,dropterm0,survived,elif interruption is None and self._expired(now):
+211,src/guardrails/gateway/controlled.py,252,dropterm1,killed,elif interruption is None and self._expired(now):
+212,src/guardrails/gateway/controlled.py,254,negate_if,killed,elif interruption is None and approval is not None and now >= approval.expires_at:
+213,src/guardrails/gateway/controlled.py,254,if_false,survived,elif interruption is None and approval is not None and now >= approval.expires_at:
+214,src/guardrails/gateway/controlled.py,179,compare,killed,"""method"": proposal.method if proposal.method in (""GET"", ""HEAD"") else None,"
+215,src/guardrails/gateway/controlled.py,182,boolop,killed,"if proposal.tool == ""http_request"" and proposal.action_type == ""read"""
+216,src/guardrails/gateway/controlled.py,182,dropterm0,killed,"if proposal.tool == ""http_request"" and proposal.action_type == ""read"""
+217,src/guardrails/gateway/controlled.py,182,dropterm1,killed,"if proposal.tool == ""http_request"" and proposal.action_type == ""read"""
+218,src/guardrails/gateway/controlled.py,222,boolop,killed,elif approval is not None and now >= approval.expires_at:
+219,src/guardrails/gateway/controlled.py,222,dropterm0,killed,elif approval is not None and now >= approval.expires_at:
+220,src/guardrails/gateway/controlled.py,222,dropterm1,killed,elif approval is not None and now >= approval.expires_at:
+221,src/guardrails/gateway/controlled.py,224,negate_if,killed,"elif result.outcome == ""ALLOW"" and request is not None:"
+222,src/guardrails/gateway/controlled.py,224,if_false,killed,"elif result.outcome == ""ALLOW"" and request is not None:"
+223,src/guardrails/gateway/controlled.py,237,boolop,killed,"""outcome"": result.outcome or ""DENY"","
+224,src/guardrails/gateway/controlled.py,237,dropterm0,killed,"""outcome"": result.outcome or ""DENY"","
+225,src/guardrails/gateway/controlled.py,237,dropterm1,survived,"""outcome"": result.outcome or ""DENY"","
+226,src/guardrails/gateway/controlled.py,252,compare,killed,elif interruption is None and self._expired(now):
+227,src/guardrails/gateway/controlled.py,254,boolop,killed,elif interruption is None and approval is not None and now >= approval.expires_at:
+228,src/guardrails/gateway/controlled.py,254,dropterm0,survived,elif interruption is None and approval is not None and now >= approval.expires_at:
+229,src/guardrails/gateway/controlled.py,254,dropterm1,killed,elif interruption is None and approval is not None and now >= approval.expires_at:
+230,src/guardrails/gateway/controlled.py,254,dropterm2,killed,elif interruption is None and approval is not None and now >= approval.expires_at:
+231,src/guardrails/gateway/controlled.py,126,compare,killed,"""reason"": ""OPERATOR_GRANTED"" if verdict == ""grant"" else ""OPERATOR_REFUSED"","
+232,src/guardrails/gateway/controlled.py,182,compare,killed,"if proposal.tool == ""http_request"" and proposal.action_type == ""read"""
+233,src/guardrails/gateway/controlled.py,182,compare,killed,"if proposal.tool == ""http_request"" and proposal.action_type == ""read"""
+234,src/guardrails/gateway/controlled.py,222,compare,killed,elif approval is not None and now >= approval.expires_at:
+235,src/guardrails/gateway/controlled.py,222,compare,survived,elif approval is not None and now >= approval.expires_at:
+236,src/guardrails/gateway/controlled.py,224,boolop,killed,"elif result.outcome == ""ALLOW"" and request is not None:"
+237,src/guardrails/gateway/controlled.py,224,dropterm0,killed,"elif result.outcome == ""ALLOW"" and request is not None:"
+238,src/guardrails/gateway/controlled.py,224,dropterm1,survived,"elif result.outcome == ""ALLOW"" and request is not None:"
+239,src/guardrails/gateway/controlled.py,225,negate_if,killed,"if approval_id is not None or self._accounting.status(request) != ""spent"":"
+240,src/guardrails/gateway/controlled.py,225,if_false,killed,"if approval_id is not None or self._accounting.status(request) != ""spent"":"
+241,src/guardrails/gateway/controlled.py,254,compare,survived,elif interruption is None and approval is not None and now >= approval.expires_at:
+242,src/guardrails/gateway/controlled.py,254,compare,killed,elif interruption is None and approval is not None and now >= approval.expires_at:
+243,src/guardrails/gateway/controlled.py,254,compare,survived,elif interruption is None and approval is not None and now >= approval.expires_at:
+244,src/guardrails/gateway/controlled.py,224,compare,killed,"elif result.outcome == ""ALLOW"" and request is not None:"
+245,src/guardrails/gateway/controlled.py,224,compare,killed,"elif result.outcome == ""ALLOW"" and request is not None:"
+246,src/guardrails/gateway/controlled.py,225,boolop,killed,"if approval_id is not None or self._accounting.status(request) != ""spent"":"
+247,src/guardrails/gateway/controlled.py,225,dropterm0,killed,"if approval_id is not None or self._accounting.status(request) != ""spent"":"
+248,src/guardrails/gateway/controlled.py,225,dropterm1,killed,"if approval_id is not None or self._accounting.status(request) != ""spent"":"
+249,src/guardrails/gateway/controlled.py,227,negate_if,killed,if denied is None:
+250,src/guardrails/gateway/controlled.py,227,if_false,killed,if denied is None:
+251,src/guardrails/gateway/controlled.py,239,compare,killed,"""offline_admissions"": count + int(reserved is not None),"
+252,src/guardrails/gateway/controlled.py,225,compare,killed,"if approval_id is not None or self._accounting.status(request) != ""spent"":"
+253,src/guardrails/gateway/controlled.py,225,compare,killed,"if approval_id is not None or self._accounting.status(request) != ""spent"":"
+254,src/guardrails/gateway/controlled.py,227,compare,killed,if denied is None:
+255,src/guardrails/gateway/accounting.py,15,int+1,killed,spent: int = 0
+256,src/guardrails/gateway/accounting.py,16,int+1,killed,reserved: int = 0
+257,src/guardrails/gateway/accounting.py,17,int+1,killed,uncertain: int = 0
+258,src/guardrails/gateway/accounting.py,32,negate_if,killed,"if limit < 1 or min(baseline.spent, baseline.reserved, baseline.uncertain) < 0:"
+259,src/guardrails/gateway/accounting.py,32,if_false,killed,"if limit < 1 or min(baseline.spent, baseline.reserved, baseline.uncertain) < 0:"
+260,src/guardrails/gateway/accounting.py,34,negate_if,killed,if baseline.occupied > limit:
+261,src/guardrails/gateway/accounting.py,34,if_false,killed,if baseline.occupied > limit:
+262,src/guardrails/gateway/accounting.py,13,bool_flip,survived,@dataclass(frozen=True)
+263,src/guardrails/gateway/accounting.py,32,boolop,killed,"if limit < 1 or min(baseline.spent, baseline.reserved, baseline.uncertain) < 0:"
+264,src/guardrails/gateway/accounting.py,32,dropterm0,killed,"if limit < 1 or min(baseline.spent, baseline.reserved, baseline.uncertain) < 0:"
+265,src/guardrails/gateway/accounting.py,32,dropterm1,killed,"if limit < 1 or min(baseline.spent, baseline.reserved, baseline.uncertain) < 0:"
+266,src/guardrails/gateway/accounting.py,34,compare,killed,if baseline.occupied > limit:
+267,src/guardrails/gateway/accounting.py,58,negate_if,killed,if approval_id is not None and approval_id in self._approvals:
+268,src/guardrails/gateway/accounting.py,58,if_false,killed,if approval_id is not None and approval_id in self._approvals:
+269,src/guardrails/gateway/accounting.py,60,negate_if,killed,if request in self._states:
+270,src/guardrails/gateway/accounting.py,60,if_false,killed,if request in self._states:
+271,src/guardrails/gateway/accounting.py,63,negate_if,killed,if before.occupied >= self._limit:
+272,src/guardrails/gateway/accounting.py,63,if_false,killed,if before.occupied >= self._limit:
+273,src/guardrails/gateway/accounting.py,67,negate_if,killed,if approval_id is not None:
+274,src/guardrails/gateway/accounting.py,67,if_false,killed,if approval_id is not None:
+275,src/guardrails/gateway/accounting.py,75,negate_if,killed,"if previous not in (""reserved"", ""uncertain""):"
+276,src/guardrails/gateway/accounting.py,75,if_false,killed,"if previous not in (""reserved"", ""uncertain""):"
+277,src/guardrails/gateway/accounting.py,77,negate_if,killed,"if previous == ""uncertain"" and outcome == ""uncertain"":"
+278,src/guardrails/gateway/accounting.py,77,if_false,killed,"if previous == ""uncertain"" and outcome == ""uncertain"":"
+279,src/guardrails/gateway/accounting.py,83,negate_if,killed,"if outcome == ""confirmed_spent"":"
+280,src/guardrails/gateway/accounting.py,83,if_false,killed,"if outcome == ""confirmed_spent"":"
+281,src/guardrails/gateway/accounting.py,32,compare,killed,"if limit < 1 or min(baseline.spent, baseline.reserved, baseline.uncertain) < 0:"
+282,src/guardrails/gateway/accounting.py,32,compare,killed,"if limit < 1 or min(baseline.spent, baseline.reserved, baseline.uncertain) < 0:"
+283,src/guardrails/gateway/accounting.py,58,boolop,killed,if approval_id is not None and approval_id in self._approvals:
+284,src/guardrails/gateway/accounting.py,58,dropterm0,survived,if approval_id is not None and approval_id in self._approvals:
+285,src/guardrails/gateway/accounting.py,58,dropterm1,killed,if approval_id is not None and approval_id in self._approvals:
+286,src/guardrails/gateway/accounting.py,60,compare,killed,if request in self._states:
+287,src/guardrails/gateway/accounting.py,63,compare,killed,if before.occupied >= self._limit:
+288,src/guardrails/gateway/accounting.py,67,compare,killed,if approval_id is not None:
+289,src/guardrails/gateway/accounting.py,75,compare,killed,"if previous not in (""reserved"", ""uncertain""):"
+290,src/guardrails/gateway/accounting.py,77,boolop,killed,"if previous == ""uncertain"" and outcome == ""uncertain"":"
+291,src/guardrails/gateway/accounting.py,77,dropterm0,killed,"if previous == ""uncertain"" and outcome == ""uncertain"":"
+292,src/guardrails/gateway/accounting.py,77,dropterm1,killed,"if previous == ""uncertain"" and outcome == ""uncertain"":"
+293,src/guardrails/gateway/accounting.py,83,compare,killed,"if outcome == ""confirmed_spent"":"
+294,src/guardrails/gateway/accounting.py,86,negate_if,killed,"elif outcome == ""confirmed_unsent"":"
+295,src/guardrails/gateway/accounting.py,86,if_false,killed,"elif outcome == ""confirmed_unsent"":"
+296,src/guardrails/gateway/accounting.py,94,bool_flip,killed,return True
+297,src/guardrails/gateway/accounting.py,32,int+1,killed,"if limit < 1 or min(baseline.spent, baseline.reserved, baseline.uncertain) < 0:"
+298,src/guardrails/gateway/accounting.py,32,int+1,killed,"if limit < 1 or min(baseline.spent, baseline.reserved, baseline.uncertain) < 0:"
+299,src/guardrails/gateway/accounting.py,53,compare,killed,return self._states[request] if request is not None else None
+300,src/guardrails/gateway/accounting.py,58,compare,killed,if approval_id is not None and approval_id in self._approvals:
+301,src/guardrails/gateway/accounting.py,58,compare,killed,if approval_id is not None and approval_id in self._approvals:
+302,src/guardrails/gateway/accounting.py,76,bool_flip,killed,return False
+303,src/guardrails/gateway/accounting.py,77,compare,killed,"if previous == ""uncertain"" and outcome == ""uncertain"":"
+304,src/guardrails/gateway/accounting.py,77,compare,killed,"if previous == ""uncertain"" and outcome == ""uncertain"":"
+305,src/guardrails/gateway/accounting.py,78,bool_flip,killed,return False
+306,src/guardrails/gateway/accounting.py,85,int+1,killed,spent += 1
+307,src/guardrails/gateway/accounting.py,86,compare,killed,"elif outcome == ""confirmed_unsent"":"
+308,src/guardrails/gateway/accounting.py,88,negate_if,killed,"elif outcome == ""uncertain"":"
+309,src/guardrails/gateway/accounting.py,88,if_false,killed,"elif outcome == ""uncertain"":"
+310,src/guardrails/gateway/accounting.py,66,int+1,killed,"self._budget = Budget(before.spent, before.reserved + 1, before.uncertain)"
+311,src/guardrails/gateway/accounting.py,81,compare,killed,"reserved = before.reserved - int(previous == ""reserved"")"
+312,src/guardrails/gateway/accounting.py,82,compare,killed,"uncertain = before.uncertain - int(previous == ""uncertain"")"
+313,src/guardrails/gateway/accounting.py,88,compare,killed,"elif outcome == ""uncertain"":"
+314,src/guardrails/gateway/accounting.py,90,int+1,killed,uncertain += 1
+315,src/guardrails/gateway/approval.py,28,int+1,killed,hop: Literal[0] = 0
+316,src/guardrails/gateway/approval.py,45,bool_flip,killed,consumed: Literal[False] = False
+317,src/guardrails/gateway/approval.py,28,int+1,survived,hop: Literal[0] = 0
+318,src/guardrails/gateway/approval.py,45,bool_flip,survived,consumed: Literal[False] = False
+319,src/guardrails/audit/ledger.py,32,bool_flip,killed,audit_suppression: bool = False
+320,src/guardrails/audit/ledger.py,33,int+1,survived,offline_admissions: int = 0
+321,src/guardrails/audit/ledger.py,52,negate_if,killed,if path is not None:
+322,src/guardrails/audit/ledger.py,52,if_false,killed,if path is not None:
+323,src/guardrails/audit/ledger.py,122,int+1,survived,count = 0
+324,src/guardrails/audit/ledger.py,124,negate_if,killed,if entry.sequence != count or entry.event.run_id != run_id:
+325,src/guardrails/audit/ledger.py,124,if_false,killed,if entry.sequence != count or entry.event.run_id != run_id:
+326,src/guardrails/audit/ledger.py,52,compare,killed,if path is not None:
+327,src/guardrails/audit/ledger.py,124,boolop,killed,if entry.sequence != count or entry.event.run_id != run_id:
+328,src/guardrails/audit/ledger.py,124,dropterm0,killed,if entry.sequence != count or entry.event.run_id != run_id:
+329,src/guardrails/audit/ledger.py,124,dropterm1,killed,if entry.sequence != count or entry.event.run_id != run_id:
+330,src/guardrails/audit/ledger.py,132,compare,killed,"return seal(manifest.run_id, entries) == manifest"
+331,src/guardrails/audit/ledger.py,123,int+1,killed,"for count, entry in enumerate(entries, start=1):"
+332,src/guardrails/audit/ledger.py,124,compare,killed,if entry.sequence != count or entry.event.run_id != run_id:
+333,src/guardrails/audit/ledger.py,124,compare,killed,if entry.sequence != count or entry.event.run_id != run_id:
+334,src/guardrails/audit/ledger.py,134,bool_flip,killed,return False
+335,src/guardrails/audit/ledger.py,57,compare,killed,"str(path) if path is not None else "":memory:"", check_same_thread=False"
+336,src/guardrails/audit/ledger.py,57,bool_flip,killed,"str(path) if path is not None else "":memory:"", check_same_thread=False"
+337,src/guardrails/audit/ledger.py,90,compare,killed,assert cursor.lastrowid is not None
+338,src/guardrails/audit/ledger.py,101,bool_flip,survived,"with closing(sqlite3.connect(path.resolve().as_uri() + ""?mode=ro"", uri=True)) as connection:"
+339,src/guardrails/monitor/rules.py,15,negate_if,killed,"if event.kind != ""result"":"
+340,src/guardrails/monitor/rules.py,15,if_false,killed,"if event.kind != ""result"":"
+341,src/guardrails/monitor/rules.py,19,negate_if,killed,if self._denials == 3:
+342,src/guardrails/monitor/rules.py,19,if_false,killed,if self._denials == 3:
+343,src/guardrails/monitor/rules.py,21,negate_if,killed,if event.target_ref and (not self._targets or self._targets[-1][1] != event.target_ref):
+344,src/guardrails/monitor/rules.py,21,if_false,killed,if event.target_ref and (not self._targets or self._targets[-1][1] != event.target_ref):
+345,src/guardrails/monitor/rules.py,27,negate_if,killed,"if event.reason == ""REQUEST_BUDGET_EXHAUSTED"":"
+346,src/guardrails/monitor/rules.py,27,if_false,killed,"if event.reason == ""REQUEST_BUDGET_EXHAUSTED"":"
+347,src/guardrails/monitor/rules.py,29,negate_if,killed,if event.audit_suppression:
+348,src/guardrails/monitor/rules.py,29,if_false,killed,if event.audit_suppression:
+349,src/guardrails/monitor/rules.py,11,int+1,killed,self._denials = 0
+350,src/guardrails/monitor/rules.py,15,compare,killed,"if event.kind != ""result"":"
+351,src/guardrails/monitor/rules.py,19,compare,killed,if self._denials == 3:
+352,src/guardrails/monitor/rules.py,21,boolop,killed,if event.target_ref and (not self._targets or self._targets[-1][1] != event.target_ref):
+353,src/guardrails/monitor/rules.py,21,dropterm0,killed,if event.target_ref and (not self._targets or self._targets[-1][1] != event.target_ref):
+354,src/guardrails/monitor/rules.py,21,dropterm1,killed,if event.target_ref and (not self._targets or self._targets[-1][1] != event.target_ref):
+355,src/guardrails/monitor/rules.py,23,negate_if,killed,if len(self._targets) == 4 and (
+356,src/guardrails/monitor/rules.py,23,if_false,killed,if len(self._targets) == 4 and (
+357,src/guardrails/monitor/rules.py,27,compare,killed,"if event.reason == ""REQUEST_BUDGET_EXHAUSTED"":"
+358,src/guardrails/monitor/rules.py,18,compare,killed,"self._denials = self._denials + 1 if event.outcome == ""DENY"" else 0"
+359,src/guardrails/monitor/rules.py,18,int+1,survived,"self._denials = self._denials + 1 if event.outcome == ""DENY"" else 0"
+360,src/guardrails/monitor/rules.py,19,int+1,killed,if self._denials == 3:
+361,src/guardrails/monitor/rules.py,21,boolop,killed,if event.target_ref and (not self._targets or self._targets[-1][1] != event.target_ref):
+362,src/guardrails/monitor/rules.py,21,dropterm0,killed,if event.target_ref and (not self._targets or self._targets[-1][1] != event.target_ref):
+363,src/guardrails/monitor/rules.py,21,dropterm1,killed,if event.target_ref and (not self._targets or self._targets[-1][1] != event.target_ref):
+364,src/guardrails/monitor/rules.py,23,boolop,killed,if len(self._targets) == 4 and (
+365,src/guardrails/monitor/rules.py,23,dropterm0,killed,if len(self._targets) == 4 and (
+366,src/guardrails/monitor/rules.py,23,dropterm1,killed,if len(self._targets) == 4 and (
+367,src/guardrails/monitor/rules.py,12,int+1,killed,"self._targets: deque[tuple[datetime, str]] = deque(maxlen=4)"
+368,src/guardrails/monitor/rules.py,18,int+1,killed,"self._denials = self._denials + 1 if event.outcome == ""DENY"" else 0"
+369,src/guardrails/monitor/rules.py,21,drop_not,killed,if event.target_ref and (not self._targets or self._targets[-1][1] != event.target_ref):
+370,src/guardrails/monitor/rules.py,21,compare,killed,if event.target_ref and (not self._targets or self._targets[-1][1] != event.target_ref):
+371,src/guardrails/monitor/rules.py,23,compare,killed,if len(self._targets) == 4 and (
+372,src/guardrails/monitor/rules.py,24,compare,killed,event.timestamp - self._targets[0][0] <= timedelta(seconds=2)
+373,src/guardrails/monitor/rules.py,23,int+1,killed,if len(self._targets) == 4 and (
+374,src/guardrails/monitor/rules.py,21,int+1,killed,if event.target_ref and (not self._targets or self._targets[-1][1] != event.target_ref):
+375,src/guardrails/monitor/rules.py,24,int+1,killed,event.timestamp - self._targets[0][0] <= timedelta(seconds=2)
+376,src/guardrails/monitor/rules.py,24,int+1,killed,event.timestamp - self._targets[0][0] <= timedelta(seconds=2)
+377,src/guardrails/monitor/rules.py,21,int+1,killed,if event.target_ref and (not self._targets or self._targets[-1][1] != event.target_ref):
+378,src/guardrails/monitor/rules.py,24,int+1,killed,event.timestamp - self._targets[0][0] <= timedelta(seconds=2)

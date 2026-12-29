@@ -1,0 +1,20 @@
+HOLDS AF1 proposal write fails -> deny | denied/DENY/AUDIT_UNAVAILABLE
+HOLDS AF2 and the run stays stopped | 
+HOLDS AF3 result write fails -> deny | denied/DENY/AUDIT_UNAVAILABLE; budget Budget(spent=0, reserved=0, uncertain=0)
+GAP   AF4 ledger never keeps an uncorrected ALLOW the caller did not get | caller got DENY/AUDIT_UNAVAILABLE; last ledger row=('result', 8, 'ALLOW', 'DISPATCH_DISABLED', None); ALLOW rows=2; budget Budget(spent=1, reserved=0, uncertain=0)
+GAP   AF5 non-AuditError during proposal write is contained | raised OSError; budget=Budget(spent=0, reserved=0, uncertain=0); next=OSError
+GAP   AF6 non-AuditError during result write is contained | raised OSError; budget=Budget(spent=0, reserved=1, uncertain=0); next=REQUEST_BUDGET_EXHAUSTED
+HOLDS LG0 clean ledger verifies | 6 rows
+      mode: 0o664
+HOLDS LG1 UPDATE rejected | IntegrityError: append only
+HOLDS LG2 DELETE rejected | IntegrityError: append only
+GAP   LG3 file edit (after DROP TRIGGER) is noticed without an external manifest | sql ok; recover returned 6 rows
+HOLDS LG4 edit is caught by a retained manifest | 
+GAP   LG5 tail truncation is noticed without an external manifest | 3 rows, contiguous
+HOLDS LG6 truncation is caught by a retained manifest | 
+GAP   LG7 a manifest cannot be recomputed for altered data | unkeyed SHA-256
+HOLDS LG8 a removed middle row is noticed | ValueError
+HOLDS LG9 corrupt file is reported, not read | raised DatabaseError
+HOLDS CR1 ledger recovers after SIGKILL (20 runs) | unreadable=0; rows 10-10
+
+GAPS: ['AF4', 'AF5', 'AF6', 'LG3', 'LG5', 'LG7']

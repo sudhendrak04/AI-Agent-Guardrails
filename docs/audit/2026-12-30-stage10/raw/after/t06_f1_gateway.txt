@@ -1,0 +1,8 @@
+n=  100 0.001s action_id=UUID('2393a83b-89d3-41e8-9b5d-5dca36b6d125') status='denied' outcome='DENY' reason='INVALID_URL' policy_version=1 policy_digest='046bc7450e14086c10e89c2cd6524bdbcb7df2c4b50cf0
+n= 1000 0.001s action_id=UUID('2a1aac30-d25c-42dc-8b75-6387695738f7') status='denied' outcome='DENY' reason='INVALID_URL' policy_version=1 policy_digest='046bc7450e14086c10e89c2cd6524bdbcb7df2c4b50cf0
+n= 4000 0.001s action_id=UUID('f2aa73c3-93f4-480f-961e-2d8ac4ebad36') status='denied' outcome='DENY' reason='INVALID_URL' policy_version=1 policy_digest='046bc7450e14086c10e89c2cd6524bdbcb7df2c4b50cf0
+n= 8000 0.000s action_id=None status='denied' outcome=None reason='INVALID_PROPOSAL' policy_version=None policy_digest=None network_dispatched=False
+katakana+han n=1000 0.001s reason=INVALID_URL
+arabic-digit n=1000 0.001s reason=INVALID_URL
+katakana+han n=4000 0.001s reason=INVALID_URL
+arabic-digit n=4000 0.002s reason=INVALID_URL

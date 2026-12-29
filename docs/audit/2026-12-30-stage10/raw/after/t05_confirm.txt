@@ -1,0 +1,6 @@
+before: Budget(spent=1, reserved=0, uncertain=0)
+try 0: ALLOW DISPATCH_DISABLED reads=0 new-action=True approved-request-id-in-ledger=False budget-spent=1
+try 1: ALLOW DISPATCH_DISABLED reads=0 new-action=True approved-request-id-in-ledger=False budget-spent=1
+try 2: ALLOW DISPATCH_DISABLED reads=0 new-action=True approved-request-id-in-ledger=False budget-spent=1
+last row: ALLOW DISPATCH_DISABLED request_id is original: True
+control: REQUEST_BUDGET_EXHAUSTED
